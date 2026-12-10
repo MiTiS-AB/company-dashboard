@@ -355,3 +355,11 @@
 - Radering använder en bekräftelsevy inne i bokfönstret i stället för webbläsarens standarddialog.
 - Radering uppdaterar boklistorna direkt och sparar ändringen utan sidomladdning.
 - Bokhyllan i det personliga kontoret har flyttats upp från golvlinjen och hover-/sväveffekten har tagits bort.
+
+## v1.31 – Bekvämare återöppning av personlig yta
+
+- Den personliga ytan kan automatiskt låsas upp igen efter omladdning i samma webbläsarflik.
+- Lösenordet hålls endast i flikens `sessionStorage` och används för att återskapa den befintliga krypteringsnyckeln.
+- Sessionsuppgiften rensas när användaren lämnar den personliga ytan via lås-/stängknappen.
+- Lösenordet sparas inte i `localStorage` eller i den krypterade arbetsytans innehåll.
+- Bekvämligheten innebär en säkerhetsavvägning: skript som körs på samma webbplatsorigin kan komma åt sessionsuppgiften under flikens livstid.
