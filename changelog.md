@@ -370,3 +370,10 @@
 - Om sessionsuppgiften saknas eller inte kan verifieras visas lösenordsinloggningen i stället för att lämna arbetsytan i ett felaktigt läge.
 - Bokhyllan har flyttats upp på väggen visuellt med en fast placering på desktop.
 - Hover- och fokusanimationer som flyttade bokhyllan har neutraliserats.
+
+## v1.33 – Korrigerad kontorsbakgrund och bokhylla
+
+- Kontorsbildens hela bildyta visas igen med `object-fit: fill`, så golvet inte beskärs bort.
+- Bokhyllan står nu med nederkanten mot golvlinjen och är placerad högre i bildens vägg-/golvkomposition genom justerad storlek, inte genom att lyftas från golvet.
+- Korrigerande CSS har flyttats in i dokumentets `<head>` i stället för att ligga efter den avslutande HTML-taggen.
+- Sessionsåterställning körs även vid `pageshow` och skyddas mot dubbla upplåsningar.
