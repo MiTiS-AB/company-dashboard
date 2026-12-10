@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.40
+- Restored the bookshelf hover glow in white, limited to the top and side edges with no bottom glow.
+
 ## v1.39
 - Renamed the book pattern selector to “Mönster”.
 - Reduced the book body field height and made the form scroll independently, keeping the create/save actions visible at the bottom.

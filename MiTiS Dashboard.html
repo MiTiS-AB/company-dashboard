@@ -342,6 +342,22 @@ button,input,textarea,select{font:inherit}button{color:inherit}.topbar{min-heigh
 .owner-book-reader-navigation button:disabled{opacity:.35;cursor:not-allowed}
 @media(max-width:700px){.owner-book-hovercard{display:none}.owner-book-reader{padding:5px}.owner-book-reader-shell{height:96dvh;padding:9px;border-radius:10px}.owner-book-reader-spread{grid-template-columns:1fr;gap:8px;overflow:auto}.owner-book-page{min-height:35vh;border-radius:7px;padding:16px;font-size:14px}.owner-book-page-left,.owner-book-page-right{border:0}.owner-book-reader-footer{flex-wrap:wrap}.owner-book-reader-header h2{font-size:21px}}
 </style>
+
+<style id="owner-bookcase-top-sides-glow-v140">
+/* Vit glow vid hovring: ovan- och sidkanter, ingen skugga under bokhyllan. */
+.owner-bookcase-object:hover,
+.owner-bookcase-object:focus-visible{
+  filter:drop-shadow(0 -5px 7px rgba(255,255,255,.92))
+         drop-shadow(-5px 0 7px rgba(255,255,255,.82))
+         drop-shadow(5px 0 7px rgba(255,255,255,.82))!important;
+  transform:none!important;
+}
+.owner-bookcase-object.bookcase-draggable.is-dragging:hover{
+  filter:drop-shadow(0 -5px 7px rgba(255,255,255,.92))
+         drop-shadow(-5px 0 7px rgba(255,255,255,.82))
+         drop-shadow(5px 0 7px rgba(255,255,255,.82))!important;
+}
+</style>
 </head>
 <body>
 <header class="topbar"><div class="brand"><div class="brand-title">MiTiS</div></div><nav class="owner-dock" aria-label="Personliga ytor"><button class="owner-dock-btn" type="button" data-owner="Lowe Flemström">Lowe Flemström</button><button class="owner-dock-btn" type="button" data-owner="Niclas Walter">Niclas Walter</button></nav>
