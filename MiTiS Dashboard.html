@@ -300,7 +300,7 @@ button,input,textarea,select{font:inherit}button{color:inherit}.topbar{min-heigh
 .owner-bookcase-object[data-pattern="plain"] .owner-bookcase-book-pattern{display:none}
 .owner-bookcase-bookmark-mask{position:absolute;left:55%;top:-7%;width:34%;height:34%;background:linear-gradient(90deg,var(--book-color,#31566b),color-mix(in srgb,var(--book-color,#31566b) 78%,#08151a));clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);pointer-events:none}
 .owner-bookcase-object[data-important="true"] .owner-bookcase-bookmark-mask{display:none}
-.owner-book-hovercard{position:absolute;z-index:8;left:27%;top:19%;width:min(250px,58vw);padding:13px 15px;display:flex;flex-direction:column;gap:5px;border:1px solid #d5aa5e;border-radius:11px;background:linear-gradient(145deg,#24170fef,#120d0af7);color:#f7ecd5;box-shadow:0 12px 30px #000b,0 0 16px #f4c46b25;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .16s ease,visibility .16s ease}
+.owner-book-hovercard{position:absolute;z-index:8;left:29%;top:19%;width:min(250px,58vw);padding:13px 15px;display:flex;flex-direction:column;gap:5px;border:1px solid #d5aa5e;border-radius:11px;background:linear-gradient(145deg,#24170fef,#120d0af7);color:#f7ecd5;box-shadow:0 12px 30px #000b,0 0 16px #f4c46b25;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .16s ease,visibility .16s ease}
 .owner-bookcase-book-hit:hover~.owner-book-hovercard,.owner-book-hovercard:hover{opacity:1;visibility:visible;pointer-events:auto}
 .owner-book-hover-eyebrow{font:600 9px/1.2 system-ui,sans-serif;letter-spacing:.18em;color:#d9b66f}
 .owner-book-hovercard strong{font:600 17px/1.2 Georgia,serif;color:#fff4db;overflow-wrap:anywhere}
@@ -468,6 +468,7 @@ function ownerInitBookcaseDrag(){
   save();
  }
  ownerBookcaseObject.addEventListener('pointerdown',event=>{
+  if(event.target.closest('.owner-bookcase-book-hit')||event.target.closest('.owner-book-hovercard'))return;
   if(event.button!==0||activeDrag||resizeMode)return;
   const rect=ownerBookcaseObject.getBoundingClientRect(),sceneBounds=scene.getBoundingClientRect();
   activeDrag={pointerId:event.pointerId,startX:event.clientX,startY:event.clientY,left:rect.left-sceneBounds.left,top:rect.top-sceneBounds.top,moved:false};
