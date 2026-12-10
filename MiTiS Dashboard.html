@@ -788,10 +788,10 @@ const aiChatPanel=document.getElementById('aiChatPanel'),aiChatToggle=document.g
  const books=(ownerSessionDoc?.books||[]).slice(0,4),host=document.getElementById('ownerBookcaseBookHit');
  if(!host)return;host.replaceChildren();
  const slots=[
-  {left:'18.5%',top:'20.0%',width:'7.0%',height:'17.2%'},
-  {left:'25.4%',top:'19.1%',width:'7.3%',height:'18.1%'},
-  {left:'32.5%',top:'20.5%',width:'7.1%',height:'16.7%'},
-  {left:'39.4%',top:'19.6%',width:'7.4%',height:'17.5%'}
+  {left:'18.1%',top:'19.8%',width:'8.0%',height:'18.0%'},
+  {left:'25.8%',top:'19.0%',width:'8.1%',height:'18.8%'},
+  {left:'33.5%',top:'20.3%',width:'8.0%',height:'17.4%'},
+  {left:'41.1%',top:'19.4%',width:'8.2%',height:'18.2%'}
  ];
  books.forEach((book,index)=>{
   const slot=slots[index],hit=document.createElement('button');hit.type='button';hit.className='owner-bookcase-book-hit';hit.dataset.bookId=book.id;hit.dataset.bookIndex=String(index+1);hit.dataset.material=book.material||'linen';hit.dataset.pattern=book.pattern||'plain';hit.dataset.important=String(!!book.important);hit.style.left=slot.left;hit.style.top=slot.top;hit.style.width=slot.width;hit.style.height=slot.height;hit.dataset.styled='true';hit.style.setProperty('--book-color',book.color||'#8f382f');hit.setAttribute('aria-label','Öppna '+(book.title||'bok'));hit.title='';
