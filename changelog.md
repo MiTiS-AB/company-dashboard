@@ -1,5 +1,12 @@
 # Ändringslogg – MiTiS Dashboard
 
+## v1.10 – Säker start av Gmail-anslutningen
+
+- Startnyckeln skickas inte längre som URL-parameter.
+- `GET /auth` visar ett lösenordsskyddat formulär och `POST /auth` skickar nyckeln i begärans body över HTTPS.
+- Workern kontrollerar begärans ursprung och formulärformat innan OAuth-flödet startar.
+- Startnyckeln visas inte i webbadressen och exponeras därmed inte i vanliga URL-loggar.
+
 ## v1.9 – Ändringsloggens kronologi
 
 - Ändringsloggen visar den senaste versionen överst och äldre versioner i fallande ordning.
