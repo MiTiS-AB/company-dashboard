@@ -378,6 +378,17 @@ button,input,textarea,select{font:inherit}button{color:inherit}.topbar{min-heigh
 #ownerBookForm .owner-book-color{flex:0 0 29px!important}
 #ownerBookForm .owner-book-window-actions{position:static!important;display:flex!important;align-items:center!important;flex-shrink:0!important;min-height:0!important;margin:8px 0 0!important;padding:8px 0 0!important;background:transparent!important;background-image:none!important;box-shadow:none!important;border:0!important}
 </style>
+
+<style id="owner-book-editor-layout-v143">
+/* v1.43: större skrivyta, men håll åtgärdsknapparna utanför rullområdet. */
+#ownerBookForm{display:flex!important;flex-direction:column!important;min-height:0!important;height:100%!important;max-height:100%!important;overflow:hidden!important;gap:8px!important;padding:0 12px 10px!important;box-sizing:border-box!important}
+#ownerBookForm .owner-book-fields{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-content:start!important;align-items:start!important;flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;gap:8px 14px!important;padding:2px 5px 8px 2px!important}
+#ownerBookForm #ownerBookBody{box-sizing:border-box!important;height:104px!important;min-height:104px!important;max-height:104px!important;padding:8px 10px!important;line-height:1.45!important;resize:none!important;overflow-y:auto!important}
+#ownerBookForm .owner-book-field{min-width:0!important;gap:4px!important}
+#ownerBookForm .owner-book-colors{padding:4px 5px 5px!important;margin-left:-5px!important;overflow:visible!important}
+#ownerBookForm .owner-book-color{flex:0 0 29px!important}
+#ownerBookForm .owner-book-window-actions{position:static!important;display:flex!important;align-items:center!important;flex:0 0 auto!important;min-height:0!important;margin:0!important;padding:8px 0 0!important;background:transparent!important;background-image:none!important;box-shadow:none!important;border:0!important}
+</style>
 </head>
 <body>
 <header class="topbar"><div class="brand"><div class="brand-title">MiTiS</div></div><nav class="owner-dock" aria-label="Personliga ytor"><button class="owner-dock-btn" type="button" data-owner="Lowe Flemström">Lowe Flemström</button><button class="owner-dock-btn" type="button" data-owner="Niclas Walter">Niclas Walter</button></nav>

@@ -411,3 +411,10 @@
 - Minskar brödtextfältet ytterligare till 56 px med intern rullning.
 - Lade till vänstermarginal och synlig overflow runt färgvalen så den första färgcirkeln och dess markeringsring inte kapas.
 - Knappfältet ligger nu i formulärets normala flöde utan sticky bakgrundsremsa.
+
+## v1.43 – Bättre balans mellan brödtext och knappar
+
+- Brödtextfältet har ökats från 56 till 104 px.
+- Bokformulärets innehåll har fått ett eget rullområde.
+- Skapa-/spara-knappen och övriga åtgärdsknappar ligger nu utanför rullområdet och ska alltid vara synliga.
+- Färgvalen har kvar extra marginal så markeringsringen inte kapas.
