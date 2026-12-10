@@ -1,5 +1,16 @@
 # Ändringslogg – MiTiS Dashboard
 
+## v1.12 – Konfiguration av Gmail OAuth och Cloudflare
+
+- Google Cloud-projektet `MiTiS Gmail Integration` är skapat och Gmail API är aktiverat.
+- Google Auth Platform använder målgruppen **External** och publiceringsstatusen **Testing**.
+- `mitis.central@gmail.com` är tillagt som OAuth-testanvändare och som det tillåtna Gmail-kontot.
+- En OAuth-klient av typen **Web application** använder Cloudflare Workers exakta återkopplingsadress `/oauth/callback`.
+- Cloudflare Worker har KV-bindningen `GMAIL_TOKENS` kopplad till namespace `MITIS_GMAIL_TOKENS`.
+- Worker-konfigurationen innehåller `DASHBOARD_ORIGIN` och `ALLOWED_GMAIL` som vanliga variabler samt `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` och `SETUP_KEY` som hemligheter.
+- OAuth-hemligheter och tokenvärden lagras i Cloudflare och dokumenteras inte i GitHub.
+- Gmail-anslutningen är ännu inte slutförd. OAuth-startformuläret behöver verifieras efter publicering av den senaste Worker-koden, och dashboardens e-postindikator är ännu inte inkopplad.
+
 ## v1.11 – Korrigering av OAuth-startformuläret
 
 - OAuth-startformuläret accepterar HTTPS POST-begäran utan att blockera den på grund av en avvikande eller ogenomskinlig Origin-header.
