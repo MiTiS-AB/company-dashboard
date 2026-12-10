@@ -1,5 +1,11 @@
 # Ändringslogg – MiTiS Dashboard
 
+## v1.17 – Blå namnstandard för e-postindikatorn
+
+- De fem e-postbilderna får filnamnen `assets/email-0-blue.webp` till `assets/email-4-blue.webp` för Lowes kontor.
+- E-postindikatorn använder de nya blå bildnamnen för samtliga fem olästa-nivåer.
+- Färgsuffixet skapar en tydlig namnstandard inför framtida kontorsvarianter med separata färgteman.
+
 ## v1.16 – Effektivare Gmail-avläsning
 
 - E-postindikatorn kontrollerar antalet olästa meddelanden var 30:e minut i stället för varje minut.
