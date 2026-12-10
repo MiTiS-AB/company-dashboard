@@ -998,6 +998,12 @@ button,input,textarea,select{font:inherit}button{color:inherit}.topbar{min-heigh
 .owner-book-slot-resize:after{content:"";position:absolute;inset:6px;border-right:2px solid white;border-bottom:2px solid white}
 .owner-book-slot-adjusting .owner-book-hovercard{display:none!important}
 </style>
+<style id="owner-book-slot-adjust-preview-v262">
+/* Keep the visible artwork aligned exactly with its adjustment frame while positioning. */
+.owner-bookcase-book-hit.book-slot-adjusting .owner-bookcase-book-art{
+ object-fit:fill!important;object-position:center center!important;
+}
+</style>
 </head>
 <body>
 <header class="topbar"><div class="brand"><div class="brand-title">MiTiS</div></div><nav class="owner-dock" aria-label="Personliga ytor"><button class="owner-dock-btn" type="button" data-owner="Lowe Flemström">Lowe Flemström</button><button class="owner-dock-btn" type="button" data-owner="Niclas Walter">Niclas Walter</button></nav>
