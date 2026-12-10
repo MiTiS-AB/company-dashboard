@@ -3,9 +3,10 @@
  * Cloudflare Worker – Gmail OAuth 2.0
  *
  * Endpoints:
- *   GET /auth?key=SETUP_KEY  Start Google authorization
- *   GET /oauth/callback      Google OAuth callback
- *   GET /unread              Return only { unread: number }
+ *   GET  /auth               Show a password-masked setup form
+ *   POST /auth               Validate SETUP_KEY from the POST body and start OAuth
+ *   GET  /oauth/callback     Google OAuth callback
+ *   GET  /unread             Return only { unread: number }
  *
  * Required Worker secrets:
  *   GOOGLE_CLIENT_ID
@@ -49,6 +50,42 @@ function allowedOrigin(request, env) {
   return request.headers.get("Origin") === env.DASHBOARD_ORIGIN;
 }
 
+function setupPage() {
+  return new Response(`<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <meta name="referrer" content="no-referrer">
+  <title>MiTiS – Anslut Gmail</title>
+  <style>
+    body{font:16px system-ui;max-width:560px;margin:12vh auto;padding:24px;color:#20343b}
+    label{display:block;margin:20px 0 8px}
+    input{box-sizing:border-box;width:100%;padding:12px;border:1px solid #8a9ba3;border-radius:8px;font:inherit}
+    button{margin-top:16px;padding:11px 18px;border:0;border-radius:8px;background:#1769aa;color:#fff;font:inherit;cursor:pointer}
+    p{line-height:1.5}
+  </style>
+</head>
+<body>
+  <h1>MiTiS – Anslut Gmail</h1>
+  <p>Ange startnyckeln för att fortsätta till Googles inloggning. Nyckeln skickas i ett skyddat POST-anrop och visas inte i webbadressen.</p>
+  <form method="post" action="/auth" autocomplete="off">
+    <label for="key">Startnyckel</label>
+    <input id="key" name="key" type="password" required autocomplete="new-password" spellcheck="false">
+    <button type="submit">Fortsätt till Google</button>
+  </form>
+</body>
+</html>`, {
+    headers: {
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": "no-store",
+      "Referrer-Policy": "no-referrer",
+      "X-Content-Type-Options": "nosniff",
+      "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
+    }
+  });
+}
+
 function required(env, key) {
   const value = env[key];
   if (!value) throw new Error(`Worker-inställningen ${key} saknas.`);
@@ -56,9 +93,18 @@ function required(env, key) {
 }
 
 async function startAuth(request, env, url) {
-  const suppliedKey = url.searchParams.get("key") || "";
+  const origin = request.headers.get("Origin");
+  if (origin && origin !== url.origin) return html("Ogiltig begäran.", 403);
+
+  const contentType = request.headers.get("Content-Type") || "";
+  if (!contentType.toLowerCase().includes("application/x-www-form-urlencoded")) {
+    return html("Ogiltigt formulärformat.", 415);
+  }
+
+  const form = await request.formData();
+  const suppliedKey = String(form.get("key") || "");
   const setupKey = required(env, "SETUP_KEY");
-  if (suppliedKey !== setupKey) return html("Åtkomst nekad.", 403);
+  if (!suppliedKey || suppliedKey !== setupKey) return html("Åtkomst nekad.", 403);
 
   const stateBytes = crypto.getRandomValues(new Uint8Array(32));
   const state = Array.from(stateBytes, b => b.toString(16).padStart(2, "0")).join("");
@@ -186,10 +232,11 @@ export default {
           }
         });
       }
+      if (url.pathname === "/auth" && request.method === "GET") return setupPage();
+      if (url.pathname === "/auth" && request.method === "POST") return await startAuth(request, env, url);
+      if (url.pathname === "/oauth/callback" && request.method === "GET") return await oauthCallback(request, env, url);
+      if (url.pathname === "/unread" && request.method === "GET") return await unreadCount(request, env);
       if (request.method !== "GET") return new Response("Method not allowed", { status: 405 });
-      if (url.pathname === "/auth") return await startAuth(request, env, url);
-      if (url.pathname === "/oauth/callback") return await oauthCallback(request, env, url);
-      if (url.pathname === "/unread") return await unreadCount(request, env);
       return new Response("MiTiS Email Service", { status: 200 });
     } catch (error) {
       // Skriv inte ut tokenvärden eller andra hemligheter i loggar.
