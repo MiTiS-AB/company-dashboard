@@ -1,5 +1,10 @@
 # Ändringslogg – MiTiS Dashboard
 
+## v1.18 – Anpassad storlek på e-postindikatorn
+
+- E-postbilden i Lowes kontor visas i 25 procent av kontorsytans bredd, så att fyra bilder ryms sida vid sida inom samma bredd.
+- Bildens proportioner bevaras och den tidigare separata storleksbegränsningen för mobilvy tas bort.
+
 ## v1.17 – Blå namnstandard för e-postindikatorn
 
 - De fem e-postbilderna får filnamnen `assets/email-0-blue.webp` till `assets/email-4-blue.webp` för Lowes kontor.
