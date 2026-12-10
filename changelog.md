@@ -125,10 +125,14 @@
 
 ## v1.2 – E-posttjänst
 
-- En separat Cloudflare Worker hanterar MiTiS-e-postintegrationen.
+- En separat Cloudflare Worker hanterar MiTiS e-postintegration.
 - Tjänsten heter `mitis-email-service`.
-- Workern är publicerad på Cloudflare och svarar med ”Hello World!” vid test.
-- Gmail-anslutning och e-postläsning är ännu inte aktiverade. E-postintegrationen är därför inte färdig.
+- Worker-koden för Gmail OAuth 2.0 finns i `cloudflare/mitis-email-service/worker.js`.
+- OAuth-flödet använder en säker återkopplingsadress, tillfällig state-kontroll och en förnyelsetoken som lagras i Cloudflare KV.
+- Gmail-behörigheten begränsas till metadata. Tjänsten hämtar endast olästa meddelande-ID:n i inkorgen och returnerar ett begränsat antal för dashboardens bildindikator.
+- Client Secret, startnyckel och förnyelsetoken hanteras som hemliga värden i Cloudflare och placeras inte i dashboardens HTML eller GitHub.
+- Anslutningen kräver att Worker-koden publiceras och att OAuth-klient, KV-bindning och hemliga variabler konfigureras.
+- Gmail är ännu inte anslutet och dashboardens e-postindikator är ännu inte inkopplad.
 
 ## v1.3 – Medarbetarprofiler
 
