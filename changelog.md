@@ -1,3 +1,7 @@
+## v1.54 – Fix archive/restore action visibility
+- Fixed the archive/restore button visibility so it reappears when a book is selected after opening the new-book form.
+- The action now follows the same selection/current-book visibility state as the delete button.
+
 ## v1.53 – Enhetliga bokåtgärder och separerade urval
 
 - En vald bok får åtgärderna Radera bok samt Arkivera bok eller Återställ bok, oavsett om den valts via kryssrutan eller genom att öppna boken.
