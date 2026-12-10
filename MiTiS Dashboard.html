@@ -625,6 +625,87 @@ button,input,textarea,select{font:inherit}button{color:inherit}.topbar{min-heigh
 .owner-bookcase-gilt-top{top:-1%!important}
 .owner-bookcase-gilt-bottom{bottom:-1%!important}
 </style>
+<style id="owner-bookcase-living-book-v210">
+/* v2.10 — bokrygg med synligt sidblock, rundad läderform och upphöjda präglade detaljer. */
+.owner-bookcase-book-hit{
+ border-radius:12% 13% 9% 10% / 3% 3% 2% 2%!important;
+ overflow:visible!important;
+ filter:
+  drop-shadow(2px 3px 2px #160a06cc)
+  drop-shadow(0 5px 3px #160a0677)!important;
+}
+.owner-bookcase-book-tint{
+ inset:0 5% 0 0!important;
+ border-radius:12% 13% 9% 10% / 3% 3% 2% 2%!important;
+ clip-path:none!important;
+ background:
+  linear-gradient(90deg,#fff1ce55 0%,#fff0cf1c 9%,transparent 24%,#160a0b12 60%,#13080655 93%,#09050388 100%),
+  radial-gradient(ellipse at 38% 18%,#fff1d42b,transparent 58%),
+  var(--book-color,#8f382f)!important;
+ box-shadow:
+  inset 2px 0 4px #fff3d677,
+  inset 5px 0 7px #fff1d522,
+  inset -5px 0 6px #160906bb,
+  inset 0 3px 4px #fff2d66b,
+  inset 0 -5px 6px #16090699,
+  1px 2px 2px #100704aa!important;
+}
+.owner-bookcase-book-pages{
+ position:absolute!important;z-index:1!important;right:0!important;top:3%!important;bottom:3%!important;width:12%!important;
+ border-radius:0 35% 30% 0 / 0 3% 3% 0!important;
+ background:
+  repeating-linear-gradient(180deg,#8c6844aa 0 1px,#f5dfb5 1px 3px,#d8bb8d 3px 4px),
+  linear-gradient(90deg,#fff3d5,#c8a878 65%,#6c482c)!important;
+ border:1px solid #6c4729!important;
+ box-shadow:inset 2px 0 2px #fff4d6,inset -2px 0 2px #4d301d,2px 1px 2px #160b08a8!important;
+ transform:skewY(-1deg)!important;
+}
+.owner-bookcase-book-pattern{
+ z-index:2!important;inset:4% 14% 4% 7%!important;
+ border-radius:10% 12% 8% 9% / 3% 3% 2% 2%!important;
+ clip-path:none!important;opacity:.5!important;
+}
+.owner-bookcase-spine-panel{
+ position:absolute!important;z-index:3!important;left:13%!important;right:19%!important;top:8%!important;bottom:8%!important;
+ border-radius:18% 18% 14% 14% / 4% 4% 3% 3%!important;
+ background:
+  linear-gradient(90deg,#fff2d45a 0%,#fff0d21a 13%,transparent 30%,#10070420 78%,#10070444 100%),
+  linear-gradient(180deg,#fff0cf30,#16090616 18%,transparent 48%,#16090622 82%,#fff0cf22)!important;
+ border:1px solid #f5dfb46b!important;
+ box-shadow:
+  inset 1px 0 2px #fff4d677,
+  inset -2px 0 3px #16090666,
+  inset 0 2px 2px #fff4d655,
+  0 1px 2px #16090666!important;
+ pointer-events:none!important;
+}
+.owner-bookcase-spine-medallion{
+ position:absolute!important;z-index:4!important;left:50%!important;top:50%!important;width:34%!important;aspect-ratio:1!important;
+ transform:translate(-50%,-50%)!important;border-radius:50%!important;
+ background:
+  radial-gradient(circle at 34% 28%,#fff4d9 0 4%,#e7c77f 8%,#a56b28 32%,#5e381b 57%,#d9b66d 72%,#684117 88%,#f8e6b5 96%)!important;
+ border:1px solid #f4dda5!important;
+ box-shadow:0 2px 2px #140905aa,inset 0 1px 2px #fff5d6,inset 0 -2px 2px #4d2d15!important;
+ pointer-events:none!important;
+}
+.owner-bookcase-spine-medallion::before{
+ content:"✿"!important;position:absolute!important;inset:0!important;display:grid!important;place-items:center!important;
+ color:#f8e5b2!important;font:700 clamp(7px,1vw,12px)/1 Georgia,serif!important;
+ text-shadow:0 1px 1px #684219,0 -1px 1px #fff0c4!important;
+}
+.owner-bookcase-book-frame{z-index:5!important;filter:drop-shadow(0 1px 1px #100805aa)!important}
+.owner-bookcase-gilt{z-index:6!important}
+.owner-bookcase-gilt-top{top:-1.5%!important}
+.owner-bookcase-gilt-bottom{bottom:-1.5%!important}
+.owner-bookcase-gilt[hidden]{display:none!important}
+.owner-bookcase-book-hit[data-book-index="1"] .owner-bookcase-spine-medallion{width:37%!important}
+.owner-bookcase-book-hit[data-book-index="2"] .owner-bookcase-spine-medallion{width:32%!important}
+.owner-bookcase-book-hit[data-book-index="3"] .owner-bookcase-spine-medallion{width:35%!important}
+.owner-bookcase-book-hit[data-book-index="4"] .owner-bookcase-spine-medallion{width:33%!important}
+@media(max-width:700px){
+ .owner-bookcase-spine-medallion::before{font-size:7px!important}
+}
+</style>
 </head>
 <body>
 <header class="topbar"><div class="brand"><div class="brand-title">MiTiS</div></div><nav class="owner-dock" aria-label="Personliga ytor"><button class="owner-dock-btn" type="button" data-owner="Lowe Flemström">Lowe Flemström</button><button class="owner-dock-btn" type="button" data-owner="Niclas Walter">Niclas Walter</button></nav>
@@ -678,15 +759,18 @@ const aiChatPanel=document.getElementById('aiChatPanel'),aiChatToggle=document.g
  const books=(ownerSessionDoc?.books||[]).slice(0,4),host=document.getElementById('ownerBookcaseBookHit');
  if(!host)return;host.replaceChildren();
  const slots=[
-  {left:'18.8%',top:'20.1%',width:'6.2%',height:'17.1%'},
-  {left:'25.0%',top:'19.2%',width:'6.8%',height:'18.0%'},
-  {left:'31.9%',top:'20.6%',width:'6.3%',height:'16.6%'},
-  {left:'38.3%',top:'19.7%',width:'7.0%',height:'17.4%'}
+  {left:'18.5%',top:'20.0%',width:'7.0%',height:'17.2%'},
+  {left:'25.4%',top:'19.1%',width:'7.3%',height:'18.1%'},
+  {left:'32.5%',top:'20.5%',width:'7.1%',height:'16.7%'},
+  {left:'39.4%',top:'19.6%',width:'7.4%',height:'17.5%'}
  ];
  books.forEach((book,index)=>{
   const slot=slots[index],hit=document.createElement('button');hit.type='button';hit.className='owner-bookcase-book-hit';hit.dataset.bookId=book.id;hit.dataset.bookIndex=String(index+1);hit.dataset.material=book.material||'linen';hit.dataset.pattern=book.pattern||'plain';hit.dataset.important=String(!!book.important);hit.style.left=slot.left;hit.style.top=slot.top;hit.style.width=slot.width;hit.style.height=slot.height;hit.dataset.styled='true';hit.style.setProperty('--book-color',book.color||'#8f382f');hit.setAttribute('aria-label','Öppna '+(book.title||'bok'));hit.title='';
   const tint=document.createElement('span');tint.className='owner-bookcase-book-tint';
+  const pages=document.createElement('span');pages.className='owner-bookcase-book-pages';pages.setAttribute('aria-hidden','true');
   const pattern=document.createElement('span');pattern.className='owner-bookcase-book-pattern';
+  const panel=document.createElement('span');panel.className='owner-bookcase-spine-panel';panel.setAttribute('aria-hidden','true');
+  const medallion=document.createElement('span');medallion.className='owner-bookcase-spine-medallion';medallion.setAttribute('aria-hidden','true');
   const frame=document.createElement('img');frame.className='owner-bookcase-book-frame';frame.src='assets/book-'+(index+1)+'-frame.svg';frame.alt='';frame.setAttribute('aria-hidden','true');
   const giltTop=document.createElement('span');giltTop.className='owner-bookcase-gilt owner-bookcase-gilt-top';giltTop.setAttribute('aria-hidden','true');giltTop.hidden=!book.important;
   const giltBottom=document.createElement('span');giltBottom.className='owner-bookcase-gilt owner-bookcase-gilt-bottom';giltBottom.setAttribute('aria-hidden','true');giltBottom.hidden=!book.important;
@@ -696,7 +780,7 @@ const aiChatPanel=document.getElementById('aiChatPanel'),aiChatToggle=document.g
   const summary=document.createElement('span');summary.textContent=book.subtitle||((book.body||'').trim().slice(0,150))||'En bok i ditt personliga bibliotek.';
   const meta=document.createElement('small');meta.textContent=book.lastOpened?'Senast öppnad · '+ownerFormatDate(book.lastOpened):'Inte öppnad ännu';
   const hint=document.createElement('span');hint.className='owner-book-hover-hint';hint.textContent='Klicka på boken för att läsa';
-  card.append(eyebrow,title,summary,meta,hint);hit.append(tint,pattern,frame,giltTop,giltBottom,card);host.append(hit);
+  card.append(eyebrow,title,summary,meta,hint);hit.append(tint,pages,pattern,panel,medallion,frame,giltTop,giltBottom,card);host.append(hit);
  });
 }function ownerRenderBooks(){const books=ownerSessionDoc.books||[],count=Math.min(12,books.length),image=document.getElementById('ownerBookcaseLevel'),addButton=document.getElementById('ownerBookNew');image.onerror=()=>{image.onerror=null;image.src='assets/bookshelf-0-wood.png'};image.src=count===0?'assets/bookshelf-0-wood.png':count<=4?'assets/bookshelf-1-4-wood.png':count<=8?'assets/bookshelf-5-wood.png':'assets/bookshelf-9-wood.png';image.alt='Bokhylla med '+count+' '+(count===1?'bok':'böcker');image.dataset.bookCount=String(count);addButton.disabled=count>=12;addButton.title=count>=12?'Bokhyllan är full (12 av 12 böcker)':'Skapa en bok';ownerRenderBookcaseBook();ownerUpdateBookCounter(false);ownerRenderBookLists()}let ownerSelectedBookIds=new Set(),ownerPendingDeleteKeys=[];function ownerBookKey(id,isArchived){return (isArchived?'archived:':'active:')+id}function ownerUpdateBulkDeleteButton(){const deleteAction=document.getElementById('ownerBookDelete'),archiveAction=document.getElementById('ownerBookArchive');const selected=[...ownerSelectedBookIds],hasSelection=selected.length>0,hasCurrent=!!ownerEditingBookId,show=hasSelection||hasCurrent,bulk=selected.length>1;const selectedArchived=hasSelection&&selected[0].startsWith('archived:'),targetArchived=hasSelection?selectedArchived:ownerEditingArchived;if(deleteAction){deleteAction.hidden=!show;deleteAction.style.setProperty('display',show?'inline-flex':'none','important');deleteAction.textContent=bulk?'Radera markerade':'Radera bok'}if(archiveAction){archiveAction.hidden=!show;archiveAction.style.setProperty('display',show?'inline-flex':'none','important');archiveAction.textContent=bulk?(targetArchived?'Återställ markerade':'Arkivera markerade'):(targetArchived?'Återställ bok':'Arkivera bok')}const activeList=document.getElementById('ownerBookList'),archiveList=document.getElementById('ownerArchivedBookList'),lockActive=hasSelection&&selectedArchived,lockArchived=hasSelection&&!selectedArchived;[activeList,archiveList].forEach((list,index)=>{if(!list)return;list.querySelectorAll('.owner-book-select').forEach(check=>{const disabled=index===0?lockActive:lockArchived;check.disabled=disabled;check.title=disabled?'Avmarkera urvalet i den andra vyn först':''})})}function ownerRenderBookLists(){ const active=document.getElementById('ownerBookList'),archived=document.getElementById('ownerArchivedBookList');if(!active||!archived)return; active.replaceChildren();archived.replaceChildren(); function addBookRow(container,book,isArchived){  const row=ownerEl('div','owner-book-list-row'),check=document.createElement('input');check.type='checkbox';check.className='owner-book-select';  check.checked=ownerSelectedBookIds.has(ownerBookKey(book.id,isArchived));  check.setAttribute('aria-label','Markera '+(book.title||'Namnlös bok')+' för åtgärd');  check.addEventListener('change',()=>{const key=ownerBookKey(book.id,isArchived);if(check.checked){const opposite=[...ownerSelectedBookIds].some(item=>item.startsWith(isArchived?'active:':'archived:'));if(opposite){check.checked=false;return}ownerSelectedBookIds.add(key)}else ownerSelectedBookIds.delete(key);ownerUpdateBulkDeleteButton()});  const b=ownerEl('button','owner-book-list-item',book.title||'Namnlös bok');b.type='button';  b.addEventListener('click',()=>{ownerSelectedBookIds.clear();ownerOpenBook(book.id,isArchived);ownerRenderBookLists()});  row.append(check,b);container.append(row) } (ownerSessionDoc?.books||[]).forEach(book=>addBookRow(active,book,false)); (ownerSessionDoc?.archivedBooks||[]).forEach(book=>addBookRow(archived,book,true)); if(!active.children.length)active.textContent='Inga böcker ännu'; if(!archived.children.length)archived.textContent='Arkivet är tomt'; ownerUpdateBulkDeleteButton()}function ownerAskDeleteBookKeys(keys){ownerPendingDeleteKeys=keys.slice();const count=keys.length,copy=document.getElementById('ownerBookDeleteConfirmText');copy.textContent=count===1?'Vill du radera den här boken?':'Vill du radera '+count+' markerade böcker?';document.getElementById('ownerBookDeleteConfirm').hidden=false;document.getElementById('ownerBookDeleteCancel').focus()}function ownerCancelDeleteBooks(){ownerPendingDeleteKeys=[];document.getElementById('ownerBookDeleteConfirm').hidden=true}async function ownerConfirmDeleteBooks(){if(!ownerSessionDoc||!ownerPendingDeleteKeys.length)return;const keys=new Set(ownerPendingDeleteKeys);let removed=0;ownerSessionDoc.books=(ownerSessionDoc.books||[]).filter(book=>{if(keys.has(ownerBookKey(book.id,false))){removed++;return false}return true});ownerSessionDoc.archivedBooks=(ownerSessionDoc.archivedBooks||[]).filter(book=>{if(keys.has(ownerBookKey(book.id,true))){removed++;return false}return true});const editingKey=ownerEditingBookId?ownerBookKey(ownerEditingBookId,ownerEditingArchived):null;const deletedCurrent=!!(editingKey&&keys.has(editingKey));ownerSelectedBookIds.clear();ownerPendingDeleteKeys=[];document.getElementById('ownerBookDeleteConfirm').hidden=true;ownerRenderBooks();if(deletedCurrent){ownerEditingBookId=null;ownerEditingArchived=false;document.getElementById('ownerBookEditorHeading').textContent='Skapa en bok';document.getElementById('ownerBookForm').reset();document.getElementById('ownerBookTitle').value='';document.getElementById('ownerBookSubtitle').value='';document.getElementById('ownerBookBody').value='';document.getElementById('ownerBookImportant').checked=false;ownerSelectBookColor(null);ownerSelectBookPattern(null);ownerSelectBookMaterial('linen');document.getElementById('ownerBookDelete').hidden=true;document.getElementById('ownerBookArchive').hidden=true;document.getElementById('ownerBookArchive').style.setProperty('display','none','important');document.getElementById('ownerBookSave').textContent='Skapa bok';ownerUpdateBookCounter(true);document.getElementById('ownerBookTitle').focus()}try{await saveOwnerDocumentNow();ownerStatus(removed===1?'Boken raderades.':removed+' böcker raderades.')}catch{ownerStatus('Böckerna kunde inte raderas från den krypterade arbetsytan.')}}let ownerEditingBookId=null,ownerEditingArchived=false,ownerSelectedBookColor=null,ownerSelectedBookPattern=null,ownerSelectedBookMaterial='linen';function ownerOpenBookWindow(){if(!ownerSessionDoc)return;if((ownerSessionDoc.books||[]).length>=12){ownerStatus('Bokhyllan är full. Du kan ha högst 12 böcker.');return}ownerEditingBookId=null;ownerEditingArchived=false;document.getElementById('ownerBookEditorHeading').textContent='Skapa en bok';document.getElementById('ownerBookForm').reset();document.getElementById('ownerBookTitle').value='';document.getElementById('ownerBookSubtitle').value='';document.getElementById('ownerBookBody').value='';document.getElementById('ownerBookImportant').checked=false;ownerSelectBookColor(null);ownerSelectBookPattern(null);document.getElementById('ownerBookDelete').hidden=true;document.getElementById('ownerBookArchive').hidden=true;document.getElementById('ownerBookArchive').style.setProperty('display','none','important');document.getElementById('ownerBookSave').textContent='Skapa bok';document.getElementById('ownerBookEditor').hidden=false;ownerRenderBookLists();ownerUpdateBookCounter(true);document.getElementById('ownerBookTitle').focus()}function ownerOpenBook(id,isArchived=false){const collection=isArchived?(ownerSessionDoc.archivedBooks||[]):(ownerSessionDoc.books||[]),book=collection.find(item=>item.id===id);if(!book)return;ownerEditingBookId=id;ownerEditingArchived=isArchived;document.getElementById('ownerBookEditorHeading').textContent=isArchived?'Arkiverad bok':'Redigera bok';document.getElementById('ownerBookTitle').value=book.title||'';document.getElementById('ownerBookSubtitle').value=book.subtitle||'';document.getElementById('ownerBookBody').value=book.body||'';document.getElementById('ownerBookImportant').checked=!!book.important;ownerSelectBookColor(book.color||null);ownerSelectBookPattern(book.pattern||null);ownerSelectBookMaterial(book.material||'linen');document.getElementById('ownerBookDelete').hidden=false;document.getElementById('ownerBookArchive').hidden=false;document.getElementById('ownerBookArchive').style.setProperty('display','inline-flex','important');document.getElementById('ownerBookArchive').textContent=isArchived?'Återställ bok':'Arkivera bok';document.getElementById('ownerBookSave').textContent='Spara ändringar';document.getElementById('ownerBookEditor').hidden=false;ownerUpdateBookCounter(false)}function ownerSelectBookColor(color){ownerSelectedBookColor=color;document.querySelectorAll('#ownerBookColors [data-color]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.color===color)))}function ownerSelectBookPattern(pattern){ownerSelectedBookPattern=pattern;document.querySelectorAll('#ownerBookPatterns [data-pattern]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.pattern===pattern)))}function ownerSelectBookMaterial(material){ownerSelectedBookMaterial=material||'linen';document.querySelectorAll('#ownerBookMaterials [data-material]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.material===ownerSelectedBookMaterial)))}function ownerCloseBookEditor(){document.getElementById('ownerBookEditor').hidden=true;ownerEditingBookId=null;ownerEditingArchived=false}document.getElementById('ownerBookNew').addEventListener('click',ownerOpenBookWindow);document.getElementById('ownerBookAdd').addEventListener('click',ownerOpenBookWindow);const ownerBookcaseObject=document.getElementById('ownerBookcaseObject');
 const ownerOfficeLayerItems=[{id:'ownerBookcaseObject',label:'Bokhylla'}];
