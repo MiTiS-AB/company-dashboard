@@ -1,5 +1,13 @@
 # Ändringslogg – MiTiS Dashboard
 
+## v1.15 – Visuell e-postindikator i kontoret
+
+- Kontoret visar en stopmotion-baserad indikator med fem visuella lägen för olästa mejl.
+- Indikatorn hämtar endast antalet olästa meddelanden från MiTiS e-posttjänst och uppdateras automatiskt varje minut.
+- Bildytan visar enbart pappersfacken utan antal, nivåtexter, biblioteksskylt eller informationsrutor.
+- En separat **Öppna e-post**-knapp under indikatorn leder direkt till Gmail-inkorgen.
+- De fem bildfilerna använder namnen `assets/email-0.webp` till `assets/email-4.webp`.
+
 ## v1.14 – Verifierad Gmail-anslutning
 
 - OAuth-auktoriseringen slutförs med Google-kontot `mitis.central@gmail.com`.
