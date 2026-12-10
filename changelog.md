@@ -1,3 +1,10 @@
+## v1.26 – Tom kontorscanvas och fristående e-postobjekt
+- Lowes personliga kontorsvy använder den nya tomma canvasen via `assets/office-canvas.webp`.
+- Den tidigare kompletta kontorsbilden, bokhyllan, skrivbordsinnehållet, pärmhyllorna, pappersfacket och den gamla mejlindikatorn visas inte längre i kontorsscenen.
+- Gmail-avläsningen och 30-minutersintervallet behålls; olästa antal och nivå kopplas till det nya logiska objektet `ownerEmailObject` och publiceras via `mitis:owner-email-updated`.
+- Anteckningar, bibliotek, uppgifter och den krypterade personliga datamodellen lämnas intakta.
+- Den nya canvasfilen ska ligga i `assets/` med exakt filnamn `office-canvas.webp`.
+
 ## v1.25 – Korrekt bildproportion och bokikon
 - Bokhyllans visningsyta anpassas till bildseriens stående proportion (375:488) så att hela bokhyllan visas utan att beskäras.
 - Knappen för att skapa en bok får en tydlig bokikon.
