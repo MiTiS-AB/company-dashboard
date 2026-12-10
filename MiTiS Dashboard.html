@@ -579,6 +579,52 @@ button,input,textarea,select{font:inherit}button{color:inherit}.topbar{min-heigh
 .owner-bookcase-gilt-top{top:0!important;border-radius:3px 3px 1px 1px!important}
 .owner-bookcase-gilt-bottom{bottom:0!important;border-radius:1px 1px 3px 3px!important}
 </style>
+<style id="owner-bookcase-ornate-spines-v200">
+/* v2.00 — bredare handgjorda böcker med ornament som hör ihop med bokhyllans samlarföremål. */
+.owner-bookcase-book-hit{
+ filter:
+  drop-shadow(1px 2px 1px #170b06cc)
+  drop-shadow(0 4px 3px #160a0677)!important;
+}
+.owner-bookcase-book-hit[data-book-index="1"]{--book-shape:polygon(10% 1%,89% 0,97% 4%,100% 98%,92% 100%,5% 99%,0 96%,3% 5%)!important}
+.owner-bookcase-book-hit[data-book-index="2"]{--book-shape:polygon(7% 0,93% 1%,100% 5%,99% 96%,92% 100%,7% 99%,0 95%,1% 7%)!important}
+.owner-bookcase-book-hit[data-book-index="3"]{--book-shape:polygon(12% 1%,88% 0,96% 5%,98% 97%,90% 100%,8% 99%,2% 95%,4% 5%)!important}
+.owner-bookcase-book-hit[data-book-index="4"]{--book-shape:polygon(5% 0,94% 1%,100% 6%,97% 98%,90% 100%,4% 99%,0 94%,2% 5%)!important}
+.owner-bookcase-book-tint{
+ box-shadow:
+  inset 3px 0 4px #fff3d66b,
+  inset 7px 0 5px #fff1d522,
+  inset -4px 0 6px #160906b8,
+  inset 0 3px 4px #fff2d65e,
+  inset 0 -5px 6px #16090688,
+  0 2px 2px #100704aa!important;
+}
+.owner-bookcase-book-hit[data-material="linen"] .owner-bookcase-book-tint,
+.owner-bookcase-book-hit[data-material="jacquard"] .owner-bookcase-book-tint{
+ background-blend-mode:soft-light,soft-light,normal!important;
+}
+.owner-bookcase-gilt{
+ height:8.5%!important;
+ left:-2%!important;width:104%!important;
+ border-width:1.5px!important;
+ border-radius:3px!important;
+ background:
+  linear-gradient(180deg,#fff8d9 0%,#f4d98e 12%,#c58b35 30%,#8d581e 52%,#e8bd62 72%,#fff0b5 88%,#80501b 100%)!important;
+ box-shadow:
+  0 2px 2px #120805bb,
+  0 0 2px #f7d88d88,
+  inset 0 2px 2px #fff8df,
+  inset 0 -2px 2px #694015!important;
+}
+.owner-bookcase-gilt::after{
+ inset:2px 5px!important;
+ border-top:1px solid #fff9dc!important;
+ border-bottom:1px solid #8a541b!important;
+ box-shadow:0 1px 1px #fff4c455!important;
+}
+.owner-bookcase-gilt-top{top:-1%!important}
+.owner-bookcase-gilt-bottom{bottom:-1%!important}
+</style>
 </head>
 <body>
 <header class="topbar"><div class="brand"><div class="brand-title">MiTiS</div></div><nav class="owner-dock" aria-label="Personliga ytor"><button class="owner-dock-btn" type="button" data-owner="Lowe Flemström">Lowe Flemström</button><button class="owner-dock-btn" type="button" data-owner="Niclas Walter">Niclas Walter</button></nav>
@@ -632,10 +678,10 @@ const aiChatPanel=document.getElementById('aiChatPanel'),aiChatToggle=document.g
  const books=(ownerSessionDoc?.books||[]).slice(0,4),host=document.getElementById('ownerBookcaseBookHit');
  if(!host)return;host.replaceChildren();
  const slots=[
-  {left:'19.1%',top:'20.3%',width:'5.3%',height:'16.8%'},
-  {left:'24.9%',top:'19.3%',width:'6.1%',height:'17.8%'},
-  {left:'31.4%',top:'20.8%',width:'5.6%',height:'16.3%'},
-  {left:'37.1%',top:'19.9%',width:'6.4%',height:'17.2%'}
+  {left:'18.8%',top:'20.1%',width:'6.2%',height:'17.1%'},
+  {left:'25.0%',top:'19.2%',width:'6.8%',height:'18.0%'},
+  {left:'31.9%',top:'20.6%',width:'6.3%',height:'16.6%'},
+  {left:'38.3%',top:'19.7%',width:'7.0%',height:'17.4%'}
  ];
  books.forEach((book,index)=>{
   const slot=slots[index],hit=document.createElement('button');hit.type='button';hit.className='owner-bookcase-book-hit';hit.dataset.bookId=book.id;hit.dataset.bookIndex=String(index+1);hit.dataset.material=book.material||'linen';hit.dataset.pattern=book.pattern||'plain';hit.dataset.important=String(!!book.important);hit.style.left=slot.left;hit.style.top=slot.top;hit.style.width=slot.width;hit.style.height=slot.height;hit.dataset.styled='true';hit.style.setProperty('--book-color',book.color||'#8f382f');hit.setAttribute('aria-label','Öppna '+(book.title||'bok'));hit.title='';
