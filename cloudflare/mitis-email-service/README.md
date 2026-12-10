@@ -4,7 +4,7 @@ Den här mappen innehåller vår egen Cloudflare Worker-kod för Gmail-anslutnin
 
 ## Funktion
 
-- `/auth?key=...` startar Googles inloggning och samtycke.
+- `GET /auth` visar ett formulär med maskerat lösenordsfält för startnyckeln. `POST /auth` tar emot nyckeln i begärans body och startar Googles inloggning vid korrekt nyckel.
 - `/oauth/callback` tar emot Googles svar, verifierar kontot och sparar förnyelsetoken i Cloudflare KV.
 - `/unread` hämtar högst 26 olästa meddelande-ID:n i inkorgen och returnerar endast `{ "connected": true, "unread": 0 }`.
 - Inga mejltexter, ämnesrader eller avsändare hämtas.
@@ -33,11 +33,11 @@ Den här mappen innehåller vår egen Cloudflare Worker-kod för Gmail-anslutnin
 
 ## Första anslutningen
 
-Öppna följande adress i webbläsaren, med Worker-adressen och din SETUP_KEY:
+Öppna Worker-adressen följt av `/auth` i webbläsaren:
 
-`https://DIN-WORKER-ADRESS/auth?key=DIN-SETUP-KEY`
+`https://DIN-WORKER-ADRESS/auth`
 
-Godkänn åtkomsten med det tillåtna Gmail-kontot. Worker kontrollerar att kontot är `mitis.central@gmail.com` innan förnyelsetoken sparas i KV.
+Skriv in SETUP_KEY i lösenordsfältet och välj **Fortsätt till Google**. Formuläret skickar nyckeln i en HTTPS POST-begärans body, inte i URL:en. Webbläsarens adressfält och vanliga URL-loggar får därmed inte nyckeln. Worker kontrollerar att kontot är `mitis.central@gmail.com` innan förnyelsetoken sparas i KV. Dela eller logga aldrig formulärets innehåll eller POST-body.
 
 ## API-svar
 
@@ -48,6 +48,7 @@ Godkänn åtkomsten med det tillåtna Gmail-kontot. Worker kontrollerar att kont
 ## Viktigt
 
 - Lägg aldrig Client Secret, SETUP_KEY eller refresh token i dashboardens HTML eller i GitHub.
+- SETUP_KEY skickas endast via HTTPS POST-body från formuläret på `/auth`, aldrig som URL-parameter.
 - KV-bindningen måste vara privat för Workern.
 - OAuth callback-URL måste matcha Googles registrerade URI exakt.
 - Den här koden behöver publiceras i Cloudflare och OAuth-inställningarna behöver fyllas i innan Gmail kan anslutas.
