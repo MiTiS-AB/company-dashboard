@@ -1,5 +1,12 @@
 # Ändringslogg – MiTiS Dashboard
 
+## v1.13 – Tillförlitligare navigering till Google OAuth
+
+- Efter godkänd `SETUP_KEY` visar Workern en mellanliggande sida som navigerar vidare till Googles OAuth-inloggning.
+- Automatisk navigering använder `window.location.replace()` i stället för att enbart förlita sig på webbläsarens hantering av en HTTP 302 efter formulär-POST.
+- En vanlig **Fortsätt till Google**-länk finns som reserv om automatisk navigering inte genomförs.
+- Startnyckeln skickas fortsatt i HTTPS POST-body och visas inte i webbadressen.
+
 ## v1.12 – Konfiguration av Gmail OAuth och Cloudflare
 
 - Google Cloud-projektet `MiTiS Gmail Integration` är skapat och Gmail API är aktiverat.
