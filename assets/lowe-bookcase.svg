@@ -1,11 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 900">
-<defs><linearGradient id="wall" x2="0" y2="1"><stop stop-color="#285b5a"/><stop offset="1" stop-color="#173d40"/></linearGradient><linearGradient id="wood" x2="1" y2="0"><stop stop-color="#8b4b22"/><stop offset=".18" stop-color="#c77b3c"/><stop offset=".55" stop-color="#a95e2b"/><stop offset=".85" stop-color="#d18a49"/><stop offset="1" stop-color="#78401f"/></linearGradient><linearGradient id="inside" x2="0" y2="1"><stop stop-color="#492714"/><stop offset="1" stop-color="#75401d"/></linearGradient><filter id="shadow"><feGaussianBlur stdDeviation="13"/></filter></defs>
-<rect width="760" height="900" fill="url(#wall)"/><rect y="820" width="760" height="80" fill="#75401f"/><path d="M0 820H760" stroke="#d08a4d" stroke-width="9"/><ellipse cx="380" cy="820" rx="300" ry="25" fill="#091e20" opacity=".35" filter="url(#shadow)"/>
-<rect x="65" y="58" width="630" height="765" rx="20" fill="#28170f" opacity=".5"/><rect x="45" y="35" width="670" height="785" rx="24" fill="url(#wood)" stroke="#6b391c" stroke-width="8"/>
-<rect x="98" y="115" width="564" height="650" rx="5" fill="url(#inside)" stroke="#6d3b1d" stroke-width="7"/>
-<path d="M100 332H660M100 548H660" stroke="#3c2114" stroke-width="26"/><path d="M95 316H665M95 532H665M95 748H665" stroke="#d18a55" stroke-width="18" stroke-linecap="round"/><path d="M98 326H662M98 542H662M98 758H662" stroke="#7b431f" stroke-width="6"/>
-<path d="M38 40H722V91H38Z" fill="url(#wood)" stroke="#6d3b1d" stroke-width="6"/><path d="M38 790H722V835H38Z" fill="url(#wood)" stroke="#6d3b1d" stroke-width="6"/>
-<rect x="105" y="780" width="550" height="8" rx="4" fill="#e1a266" opacity=".55"/>
-<rect x="104" y="115" width="15" height="645" fill="#d18a55" opacity=".45"/><rect x="641" y="115" width="15" height="645" fill="#d18a55" opacity=".4"/>
-<rect x="110" y="778" width="540" height="8" fill="#6a381b"/>
+<defs>
+ <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#285b5a"/><stop offset="1" stop-color="#173d40"/></linearGradient>
+ <linearGradient id="wood" x2="1" y2=".15"><stop stop-color="#74401f"/><stop offset=".2" stop-color="#bd7842"/><stop offset=".5" stop-color="#d49359"/><stop offset=".8" stop-color="#a65c2d"/><stop offset="1" stop-color="#6e391c"/></linearGradient>
+ <linearGradient id="inside" x2="0" y2="1"><stop stop-color="#402414"/><stop offset="1" stop-color="#70401f"/></linearGradient>
+ <filter id="soft"><feGaussianBlur stdDeviation="10"/></filter>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="9"/><feColorMatrix values="1 0 0 0 .45 0 1 0 0 .3 0 0 1 0 .15 0 0 0 .13 0"/></filter>
+</defs>
+<rect width="760" height="900" fill="url(#wall)"/>
+<ellipse cx="382" cy="835" rx="310" ry="28" fill="#081d1c" opacity=".42" filter="url(#soft)"/>
+<path d="M25 51 Q27 31 52 34 L704 30 Q735 31 733 57 L727 812 Q726 839 701 840 L53 837 Q28 835 29 811Z" fill="#24150f" opacity=".55"/>
+<path d="M42 47 Q48 30 70 36 L692 38 Q718 39 716 63 L712 800 Q711 822 687 820 L66 816 Q43 814 44 790Z" fill="url(#wood)" stroke="#623719" stroke-width="9"/>
+<path d="M91 111 Q96 101 111 105 L648 105 Q667 107 666 126 L661 752 Q660 770 642 769 L117 768 Q98 766 99 749Z" fill="url(#inside)" stroke="#70401f" stroke-width="8"/>
+<path d="M93 322 Q380 329 667 318 L665 349 Q380 357 94 347Z" fill="#3a2115" opacity=".9"/>
+<path d="M89 309 Q370 315 670 305 L670 337 Q376 346 91 338Z" fill="url(#wood)" stroke="#75411f" stroke-width="5"/>
+<path d="M93 539 Q390 546 666 534 L665 566 Q382 575 94 563Z" fill="#3a2115" opacity=".9"/>
+<path d="M88 526 Q380 533 671 522 L669 555 Q378 563 91 553Z" fill="url(#wood)" stroke="#75411f" stroke-width="5"/>
+<path d="M91 747 Q380 755 666 742 L666 778 Q380 786 92 773Z" fill="url(#wood)" stroke="#75411f" stroke-width="5"/>
+<path d="M36 39 Q190 43 370 36 T724 42 L720 96 Q390 89 39 96Z" fill="url(#wood)" stroke="#70401f" stroke-width="7"/>
+<path d="M35 790 Q370 801 724 786 L722 846 Q380 856 36 843Z" fill="url(#wood)" stroke="#70401f" stroke-width="7"/>
+<path d="M51 53 Q210 57 372 50 T705 55 M54 808 Q360 819 704 804" fill="none" stroke="#e4ad70" stroke-width="5" opacity=".48"/>
+<rect width="760" height="900" filter="url(#grain)" opacity=".18"/>
 </svg>
