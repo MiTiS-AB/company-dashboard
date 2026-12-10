@@ -1,3 +1,7 @@
+## v1.30 – Robustare öppning av personlig yta
+- Lade till skydd mot saknad felmeddelandereferens i lösenordsrutan, så öppningsfunktionen inte avbryts av ett null-element.
+- Ingen ändring av Niclas kontor eller mobilens layout.
+
 ## v1.27 – Fullskärmskontor med dörrknapp
 - Lowes personliga yta öppnas nu över hela dashboardens viewport; kontorscanvasen fyller hela ytan utan panelmarginaler eller rundade ytterkanter.
 - Texten ”Endast den här ägaren” och den separata rubrikraden tas bort från den öppnade kontorsytan.
