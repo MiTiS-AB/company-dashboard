@@ -504,6 +504,82 @@ button,input,textarea,select{font:inherit}button{color:inherit}.topbar{min-heigh
 .owner-book-material-choice[aria-pressed="true"]{border-color:#e5c27b;background:linear-gradient(145deg,#70552f,#3e3022);color:#fff2cf;box-shadow:0 0 0 1px #e5c27b44,inset 0 1px #fff5d633}
 @media(prefers-reduced-motion:reduce){.owner-bookcase-bookmark-mask::after{animation:none!important;opacity:.7}}
 </style>
+<style id="owner-books-stopmotion-depth-v180">
+/* v1.80 — mer taktil volym och handgjorda detaljer; endast bokplatserna 1–4. */
+.owner-bookcase-book-hit{
+ transform-origin:50% 100%!important;
+ filter:drop-shadow(1px 2px 1px #170d08aa) drop-shadow(0 3px 2px #1a0d0780)!important;
+}
+.owner-bookcase-book-hit[data-book-index="1"]{transform:rotate(-.45deg)!important}
+.owner-bookcase-book-hit[data-book-index="2"]{transform:rotate(.35deg)!important}
+.owner-bookcase-book-hit[data-book-index="3"]{transform:rotate(-.25deg)!important}
+.owner-bookcase-book-hit[data-book-index="4"]{transform:rotate(.5deg)!important}
+.owner-bookcase-book-tint{
+ background-color:var(--book-color,#8f382f)!important;
+ box-shadow:
+  inset 2px 0 3px #fff4d65c,
+  inset 5px 0 5px #fff1d51c,
+  inset -3px 0 5px #160a08a6,
+  inset 0 2px 3px #fff2d64a,
+  inset 0 -4px 5px #160a0877,
+  0 1px 1px #12090599!important;
+}
+.owner-bookcase-book-hit::before{
+ content:""!important;position:absolute!important;z-index:2!important;
+ left:13%!important;right:13%!important;top:-1.2%!important;height:2.8%!important;
+ border-radius:45% 45% 20% 20% / 70% 70% 30% 30%!important;
+ background:linear-gradient(180deg,#fff3d8d9 0%,#e6c995a8 42%,#6e482b66 100%)!important;
+ box-shadow:0 1px 1px #160c08aa,inset 0 1px 1px #fff8e4!important;
+ opacity:.8!important;pointer-events:none!important;
+}
+.owner-bookcase-book-hit::after{
+ content:""!important;position:absolute!important;z-index:2!important;
+ left:8%!important;top:5%!important;bottom:5%!important;width:3%!important;
+ border-radius:50%!important;
+ background:linear-gradient(90deg,#fff1ce88,#fff1ce20 55%,transparent)!important;
+ box-shadow:1px 0 1px #1b0e0877!important;
+ opacity:.7!important;pointer-events:none!important;
+}
+.owner-bookcase-book-hit[data-material="linen"] .owner-bookcase-book-tint{
+ background-image:
+  repeating-linear-gradient(0deg,#fff4df18 0 1px,#1c100b10 1px 3px),
+  repeating-linear-gradient(90deg,#fff4df12 0 1px,transparent 1px 3px),
+  linear-gradient(90deg,#fff8df35,transparent 24%,#160b0b38 100%)!important;
+}
+.owner-bookcase-book-hit[data-material="velvet"] .owner-bookcase-book-tint{
+ background-image:
+  radial-gradient(ellipse at 32% 14%,#fff5dc44,transparent 55%),
+  linear-gradient(105deg,#fff6df4a 0%,transparent 24%,#160b0b2b 61%,#08050455 100%)!important;
+}
+.owner-bookcase-book-hit[data-material="leather"] .owner-bookcase-book-tint{
+ background-image:
+  radial-gradient(ellipse at 22% 25%,#fff1d52b 0 1px,transparent 2px),
+  radial-gradient(ellipse at 76% 65%,#160b0b30 0 1px,transparent 2px),
+  linear-gradient(90deg,#fff4d52b,transparent 30%,#10080648 100%)!important;
+ background-size:7px 8px,9px 10px,100% 100%!important;
+}
+.owner-bookcase-book-hit[data-material="paper"] .owner-bookcase-book-tint{
+ background-image:
+  repeating-linear-gradient(13deg,#fff4d225 0 1px,transparent 1px 4px),
+  radial-gradient(ellipse at 18% 8%,#fff8e15c,transparent 58%),
+  linear-gradient(90deg,#fff4d52e,transparent 30%,#1b100b2c 100%)!important;
+}
+.owner-bookcase-book-hit[data-material="card"] .owner-bookcase-book-tint{
+ background-image:
+  repeating-linear-gradient(45deg,#fff4d522 0 1px,transparent 1px 4px),
+  linear-gradient(135deg,#fff5dc38,transparent 35%,#170b0b35 100%)!important;
+}
+.owner-bookcase-book-hit[data-material="jacquard"] .owner-bookcase-book-tint{
+ background-image:
+  repeating-linear-gradient(45deg,#fff2d52b 0 1px,transparent 1px 4px),
+  repeating-linear-gradient(-45deg,#160b0b24 0 1px,transparent 1px 4px),
+  linear-gradient(90deg,#fff4d52a,transparent 28%,#170b0b38 100%)!important;
+}
+.owner-bookcase-book-frame{filter:drop-shadow(0 1px 1px #100805aa)!important}
+@media(prefers-reduced-motion:reduce){
+ .owner-bookcase-book-hit{transform:none!important}
+}
+</style>
 </head>
 <body>
 <header class="topbar"><div class="brand"><div class="brand-title">MiTiS</div></div><nav class="owner-dock" aria-label="Personliga ytor"><button class="owner-dock-btn" type="button" data-owner="Lowe Flemström">Lowe Flemström</button><button class="owner-dock-btn" type="button" data-owner="Niclas Walter">Niclas Walter</button></nav>
