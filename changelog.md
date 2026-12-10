@@ -424,3 +424,9 @@
 - Lade till en tydlig plusknapp bredvid rubriken ”Böcker i hyllan”.
 - Plusknappen öppnar ett tomt bokformulär även när en befintlig bok är vald för redigering.
 - Befintlig maxgräns på 12 aktiva böcker gäller fortfarande.
+
+## v1.45 – Större brödtextyta med skapa/spara direkt under
+
+- Flyttade knappen Skapa bok/Spara ändringar direkt under brödtextfältet.
+- Ökade brödtextfältet till responsiv höjd på 240–420 px, med möjlighet att ändra storlek.
+- Övriga åtgärder för radera och arkivera ligger kvar i formulärets nedre knappområde.
