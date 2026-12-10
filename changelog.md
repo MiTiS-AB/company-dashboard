@@ -1,3 +1,8 @@
+## v1.32 – Behåll personligt kontor vid uppdatering
+- Den aktiva ägarens personliga yta återställs efter omladdning i samma webbläsarflik.
+- Efter uppdatering visas ägarens lösenordslås igen; krypteringsnyckeln och lösenordet sparas inte i webbläsarsessionen.
+- Dörrknappen rensar återställningsmarkeringen och återgår till dashboarden som tidigare.
+
 ## v1.31 – Bokhyllan som interaktivt kontorsobjekt
 - Bokhyllan flyttades in i kontorscanvasen på högersidan och placerades mot golvet/väggen.
 - Bokhyllan är klickbar och öppnar bokskrivaren; befintlig bokräkning och nivåbilder återanvänds.
