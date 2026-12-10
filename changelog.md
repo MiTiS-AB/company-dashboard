@@ -1,5 +1,12 @@
 # Ändringslogg – MiTiS Dashboard
 
+## v1.19 – Personlig bokhylla och bokskrivning
+
+- En separat bokhylla visas under kontorsbilden. Bokryggar visas först när böcker skapas.
+- **Skriv bok** öppnar ett formulär med överskrift, datum, färgval, markering för viktig bok och textinnehåll.
+- Sparade böcker placeras automatiskt i bokhyllans tre hyllplan och kan öppnas igen genom att välja bokryggen.
+- Bokuppgifter sparas tillsammans med den krypterade personliga arbetsytan.
+
 ## v1.18 – Anpassad storlek på e-postindikatorn
 
 - E-postbilden i Lowes kontor visas i 25 procent av kontorsytans bredd, så att fyra bilder ryms sida vid sida inom samma bredd.
