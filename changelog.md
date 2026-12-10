@@ -1,70 +1,119 @@
 # Ändringslogg – MiTiS Dashboard
 
-## v0.1 – Dashboardens visuella grunddesign
+## v1.9 – Ändringsloggens kronologi
 
-- Dashboarden har en mörk, sammanhållen visuell identitet.
-- Färgtemat utgår från mörk blågrå bakgrund (`#18272e`), mörka paneler (`#21373f` och `#294650`) och en dämpad blågrön accentfärg (`#85b7c5`).
-- Textfärger, dämpad text, kantlinjer och skuggor är anpassade till mörkerläget för tydlig kontrast utan ett hårt eller ljust gränssnitt.
-- Paneler och widgets har rundade hörn, diskreta ramar, transparenta ytor och skuggor som skiljer innehållet från arbetsytan.
-- Arbetsytan har en diskret prickad bakgrund och en mjuk radial toning upptill.
-- Systemtypsnitt, återhållsam typografi och konsekventa mellanrum ger för att hålla gränssnittet kompakt och lättöverskådligt.
+- Ändringsloggen visar den senaste versionen överst och äldre versioner i fallande ordning.
+- Varje ny arbetsomgång får en egen versionspost när en tidigare funktion eller ett tidigare område åter blir föremål för ändringar.
+- Ändringar grupperas efter sammanhang inom respektive version, utan att senare arbete förs in i en äldre versionspost.
 
-## v0.2 – Dashboardens grundstruktur och navigering
+## v1.8 – E-postintegration och Gmail-konto
 
-- Dashboarden är en fristående HTML-baserad arbetsyta.
-- En fast, horisontell header visar med MiTiS-varumärket och navigering till dashboardens funktioner.
-- Arbetsytan är en fri yta där separata fönster kan öppnas, flyttas och placeras oberoende av varandra.
-- Funktionerna är organiserade i grupper för arbetsyta, AI-team, planering och verktyg.
-- Headern fungerar som gemensam ingång till widgets och externa verktyg.
-- Gränssnittet har responsiv anpassning så att navigering och arbetsyta kan användas även på mindre skärmar.
+- Gmail-kontot för MiTiS e-postintegration är `mitis.central@gmail.com`.
+- Worker-koden och installationsanvisningarna använder den nya adressen vid kontokontrollen.
+- Gmail är ännu inte anslutet och dashboardens e-postindikator är ännu inte inkopplad.
 
-## v0.3 – Grundläggande widgets och arbetsflöden
+## v1.7 – CRM-sida
 
-- De centrala arbetsytorna finns som separata widgets i dashboarden.
-- **Att göra** ger en enkel lista för uppgifter.
-- **Anteckningar** ger en yta för löpande text och noteringar.
-- **Projekt** samlar uppgifter, ansvarig person och status.
-- **Organisationsschema** visar personer och roller i en hierarkisk struktur.
-- Widgetarna har gemensamma grundelement: rubrikrad, innehållsyta, kontroller och möjlighet att flytta och ändra storlek.
-- Formulär och listor använder samma färger, knappar, fält, ramar och mellanrum som övriga dashboarden.
+- En separat CRM-sida finns tillgänglig via **CRM** i dashboardens header.
+- CRM-sidan innehåller kundkort, sökning, kontaktuppgifter, säljstatus, affärsvärde, nästa steg, uppföljning och samtalsnoteringar.
+- Kunddata sparas lokalt i webbläsaren.
+- Fält för intressen och födelsedag är frivilliga. Födelsedag kan sparas när kunden vill få en hälsning.
+- Automatisk ifyllnad från säljsamtal är planerad men inte inkopplad.
+- CRM-sidan sparar inte ljudfiler eller fullständiga samtalstranskript.
+- Integritetsprincipen är att bara relevanta kunduppgifter noteras, att kunden informeras om behandlingen och att en människa granskar automatiska förslag innan de sparas. Automatisk samtalsfunktion ingår inte.
+## v1.6 – Personlig arbetsyta
 
-## v0.4 – Planerings- och informationswidgets
+- Den personliga ytan är en lokal arbetsyta med översikt, anteckningar, bibliotek, mappar, uppladdade filer och en egen att göra-lista.
+- Översikten visar antal filer, mappar och öppna uppgifter samt nyligen tillagda filer och öppna uppgifter.
+- Biblioteket har stöd för mappar och uppladdning av filer.
+- Filer kan hämtas och tas bort från biblioteket.
+- Översikten visar bland annat antal filer, mappar och öppna uppgifter samt senast tillagda filer och öppna uppgifter.
+- Anteckningar och filinnehåll krypteras lokalt i webbläsaren med lösenordsbaserad nyckelhärledning och AES-GCM.
+- Den personliga ytan är lösenordsskyddad. Funktionen sparar inte lösenordet; ett glömt lösenord kan inte återskapas.
+- Filerna lagras lokalt i webbläsarens filarkiv och har en storleksgräns på 25 MB per fil.
+- Innehållet synkas inte automatiskt mellan enheter eller webbläsare.
+- Funktionen använder den personliga ytans befintliga skydd och placerar inte filerna i en oskyddad lagringsyta.
 
-- Dashboardens verktygsutbud omfattar flera fristående widgets.
-- **Kalender** fungerar som planeringsyta.
-- **Nyheter** samlar länkar och nyhetskällor i kategorier.
-- **Säljsamtal** fungerar som stöd för försäljningsarbetet.
-- **Prenumerationer** registrerar tjänster, perioder och kostnader.
-- **PT** hanterar träningsplaner, pass och variationer.
-- **Mötesinspelare** finns som en separat funktion i planeringsgruppen.
-- Widgetarna nås via dashboardens header och kan öppnas var för sig på arbetsytan.
+## v1.5 – Organisationsschema
 
-## v0.5 – AI Team och de 17 medarbetarna
+- Organisationsschemats nivåer ligger så att den översta nivån är i linje med plusknappen.
+- Plusknappen ligger fristående uppe till höger.
+- Formuläret för att lägga till en person visas ovanför schemat när det öppnas.
+- Avståndet till plusknappen och formulärets placering ger ett tydligare gränssnitt.
 
-- En särskild **AI Team**-widget samlar för att samla dashboardens AI-medarbetare.
-- Teamet består av 17 namngivna medarbetare och individuella roller: Ice (Controller), Leif (Jurist), Mila (Sekreterare), Paolo (Dietist), Arnold (PT), Logan (Brand Manager), Stephen (Research), Victor (Säljchef), Katie (Journalist), Theo (Ekonomiassistent), John (IT-Säkerhet), Anders (Drill Sergeant), Vila (Sömncoach), Magnus (GM), Julia (Projektledare), Göran (Redovisningsekonom) och Björn (Google Analytiker).
-- Medarbetarna har individuella poster i teamet med namn, roll och aktiv/inaktiv status.
-- Ett formulär gör det möjligt att lägga till medarbetare.
-- Medarbetarlistan utgör grunden för de individuella karaktärsbladen och den fortsatta utbildningen av teamet.
+## v1.4 – Widgetsystem och gränssnitt
 
-## v0.6 – AI-utbildning och individuella karaktärsblad
+- Nya widgets öppnas i ett kompakt, innehållsanpassat format. Bredden anpassas efter widgettypen och höjden efter innehållet.
+- Widgetinnehåll, formulärutkast och ändringar autosparas så att innehållet bevaras när en widget stängs eller sidan lämnas.
+- Stängda widgets kan öppnas igen från huvudmenyn. Innehåll och storlek bevaras.
+- Chattfönstret ligger ovanpå widgets, även när användaren klickar på en widget.
+- Avståndet mellan namn- och rollfälten i medarbetarformuläret och plusknappen är anpassat även för smala widgetlägen.
+- Prenumerationswidgeten heter **Prenumerationer** i headern, widgetens titel och listan över stängda widgets.
 
-- En separat **AI-utbildning**-widget samlar för att samla utbildningsmoment.
-- De individuella karaktärsbladen innehåller fält för personlighet, beteende, utbildning, färdigheter, uppdrag, instruktioner och övriga anteckningar.
-- Ice och Leif har utförliga profiler och utbildningsunderlag.
-- Leifs inriktning omfattar svensk företagsjuridik, bolagsrätt, lagtext, förarbeten och källunderbyggda slutsatser.
-- Ice profil och utbildningsunderlag utvecklades vidare utifrån hans befintliga egenskaper.
-- Profilerna utgör en grund för att ge medarbetarna tydligare ansvarsområden och arbetssätt.
+## v1.3 – Medarbetarprofiler
 
-## v0.7 – Dashboardens visuella detaljer och medarbetarnas bildmaterial
-
-- Individuella avatarer och headerbilder används för att ge karaktärsbladen en tydligare visuell identitet.
-- Paolo fick en stop-motion-inspirerad avatar med den svenske boxaren Paolo Roberto som visuell referens för dietistprofilen.
-- Paolos headerbild visar en skrivbordsmiljö med mahognybord, lagbok, papper, penna, kaffefläck och skrynklade papper.
-- Paolos bild ligger i linje med det första namnfältet.
+- Leifs profil och utbildningsunderlag omfattar svensk bolagsrätt, lagtext, förarbeten och källunderbyggda slutsatser. Ice profil och utbildningsunderlag bygger vidare på hans befintliga egenskaper.
+- Paolo har en stop-motion-inspirerad avatar med den svenske boxaren Paolo Roberto som visuell referens för dashboardens dietistprofil.
+- Paolos profilbild och headerbild hör till profilen. Headerbilden visar en skrivbordsmiljö med lagbok, papper, penna och kaffefläck i stället för det tidigare pastatemat.
 - Karaktärsbladen saknar ramar runt avatarerna.
-- Arnold har en avatar och en gymrelaterad headerbild. Mila har också eget bildmaterial.
-- Den personliga arbetsytan har en egen stop-motion-inspirerad kontorsmiljö.
+- Profilformuläret visar namnet i rubriken i stället för i ett separat fält. Rollfältet ligger under avataren och övriga skrivfält ligger vertikalt.
+- Profilens layout består av två tydliga kolumner: avatar och roll till vänster, skrivfält till höger.
+- Profilernas startdata använder enhetliga deklarationer så att sidan laddas korrekt.
+
+## v1.2 – E-posttjänst
+
+- En separat Cloudflare Worker hanterar MiTiS e-postintegration.
+- Tjänsten heter `mitis-email-service`.
+- Worker-koden för Gmail OAuth 2.0 finns i `cloudflare/mitis-email-service/worker.js`.
+- OAuth-flödet använder en säker återkopplingsadress, tillfällig state-kontroll och en förnyelsetoken som lagras i Cloudflare KV.
+- Gmail-behörigheten begränsas till metadata. Tjänsten hämtar endast olästa meddelande-ID:n i inkorgen och returnerar ett begränsat antal för dashboardens bildindikator.
+- Client Secret, startnyckel och förnyelsetoken hanteras som hemliga värden i Cloudflare och placeras inte i dashboardens HTML eller GitHub.
+- Anslutningen kräver att Worker-koden publiceras och att OAuth-klient, KV-bindning och hemliga variabler konfigureras.
+- Det tillåtna Gmail-kontot för anslutningen är `mitis.central@gmail.com`.
+- Gmail är ännu inte anslutet och dashboardens e-postindikator är ännu inte inkopplad.
+
+## v1.1 – Ändringslogg
+
+- En svensk ändringslogg finns i projektets rotmapp.
+- Ändringsloggen dokumenterar projektets versioner och funktionella förändringar.
+
+## v1.0 – GitHub och publicering
+
+- Dashboarden ligger i GitHub-repot `MiTiS-AB/company-dashboard`.
+- Projektets filer och tillhörande resurser finns samlade i repot.
+- En `index.html`-startsida öppnar dashboarden via projektets huvudadress.
+- GitHub Pages publicerar projektet.
+- Projektet versionshanteras och uppdateras via GitHub.
+
+## v0.12 – 17 medarbetare som standard
+
+- De 17 AI-medarbetarna utgör dashboardens standardteam.
+- Medarbetarlistan sparas i webbläsarens lokala lagring så att den finns kvar när sidan laddas om.
+- Ändringen genomfördes i commit `ab642f0a`.
+
+## v0.11 – Säkrare dataimport
+
+- Importen kan annars ersätta arbetsytan med en äldre standardlista med 12 medarbetare.
+- En säkrare återställning körs vid uppstart.
+- Importerad data läses från en tillfällig sparad nyckel innan den vanliga arbetsytan startar.
+- Ändringen genomfördes i commit `bf95bfd4`.
+
+## v0.10 – Säkerhetskopiering och återställning av dashboarddata
+
+- Dashboardens sparade webbläsardata finns i en säkerhetskopia.
+- Säkerhetskopian innehöll 17 AI-medarbetare.
+- Profilerna för Ice, Leif, Mila, Paolo och Arnold innehöll redan mer utförlig information.
+- Övriga medarbetare fanns med i listan, men flera profilfält var ännu tomma.
+- Den sparade informationen finns i dashboarden.
+
+## v0.9 – Widgetarnas beteende och datalagring
+
+- Nya widgets öppnas i ett kompakt, innehållsanpassat format utan onödiga rullister. Startbredden anpassas efter widgettypen och höjden efter innehållet.
+- Tidigare manuellt valda widgetstorlekar bevaras i stället för att återställas till standardstorlek.
+- Widgetinnehåll, oskickade formulärutkast och ändringar autosparas lokalt, även när en widget stängs eller sidan lämnas.
+- Huvudmenyn öppnar åter stängda widgets i stället för att enbart fokusera dem och bevarar dess innehåll och storlek.
+- Chattfönstrets lagerordning justerades så att chatten öppnas ovanpå alla widgets och fortsätter ligga över dem även när användaren aktiverar en annan widget.
+- Prenumerationswidgeten heter **Prenumerationer** i headern, widgetens titel och listan över stängda widgets.
 
 ## v0.8 – Medarbetarformulär och organisationsschema förfinades
 
@@ -80,106 +129,69 @@
 - Plusknappen ligger fristående uppe till höger, 10 px från högerkanten, med motsvarande marginal som i AI Team.
 - Formuläret för att lägga till en person visas ovanför schemat när det öppnas.
 
-## v0.9 – Widgetarnas beteende och datalagring
+## v0.7 – Dashboardens visuella detaljer och medarbetarnas bildmaterial
 
-- Nya widgets öppnas i ett kompakt, innehållsanpassat format utan onödiga rullister. Startbredden anpassas efter widgettypen och höjden efter innehållet.
-- Tidigare manuellt valda widgetstorlekar bevaras i stället för att återställas till standardstorlek.
-- Widgetinnehåll, oskickade formulärutkast och ändringar autosparas lokalt, även när en widget stängs eller sidan lämnas.
-- Huvudmenyn öppnar åter stängda widgets i stället för att enbart fokusera dem och bevarar dess innehåll och storlek.
-- Chattfönstrets lagerordning justerades så att chatten öppnas ovanpå alla widgets och fortsätter ligga över dem även när användaren aktiverar en annan widget.
-- Prenumerationswidgeten heter **Prenumerationer** i headern, widgetens titel och listan över stängda widgets.
-
-## v0.10 – Säkerhetskopiering och återställning av dashboarddata
-
-- Dashboardens sparade webbläsardata finns i en säkerhetskopia.
-- Säkerhetskopian innehöll 17 AI-medarbetare.
-- Profilerna för Ice, Leif, Mila, Paolo och Arnold innehöll redan mer utförlig information.
-- Övriga medarbetare fanns med i listan, men flera profilfält var ännu tomma.
-- Den sparade informationen finns i dashboarden.
-
-## v0.11 – Säkrare dataimport
-
-- Importen kan annars ersätta arbetsytan med en äldre standardlista med 12 medarbetare.
-- En säkrare återställning körs vid uppstart.
-- Importerad data läses från en tillfällig sparad nyckel innan den vanliga arbetsytan startar.
-- Ändringen genomfördes i commit `bf95bfd4`.
-
-## v0.12 – 17 medarbetare som standard
-
-- De 17 AI-medarbetarna utgör dashboardens standardteam.
-- Medarbetarlistan sparas i webbläsarens lokala lagring så att den finns kvar när sidan laddas om.
-- Ändringen genomfördes i commit `ab642f0a`.
-
-## v1.0 – GitHub och publicering
-
-- Dashboarden ligger i GitHub-repot `MiTiS-AB/company-dashboard`.
-- Projektets filer och tillhörande resurser finns samlade i repot.
-- En `index.html`-startsida öppnar dashboarden via projektets huvudadress.
-- GitHub Pages publicerar projektet.
-- Projektet versionshanteras och uppdateras via GitHub.
-
-## v1.1 – Ändringslogg
-
-- En svensk ändringslogg finns i projektets rotmapp.
-- Ändringsloggen dokumenterar projektets versioner och funktionella förändringar.
-
-## v1.2 – E-posttjänst
-
-- En separat Cloudflare Worker hanterar MiTiS e-postintegration.
-- Tjänsten heter `mitis-email-service`.
-- Worker-koden för Gmail OAuth 2.0 finns i `cloudflare/mitis-email-service/worker.js`.
-- OAuth-flödet använder en säker återkopplingsadress, tillfällig state-kontroll och en förnyelsetoken som lagras i Cloudflare KV.
-- Gmail-behörigheten begränsas till metadata. Tjänsten hämtar endast olästa meddelande-ID:n i inkorgen och returnerar ett begränsat antal för dashboardens bildindikator.
-- Client Secret, startnyckel och förnyelsetoken hanteras som hemliga värden i Cloudflare och placeras inte i dashboardens HTML eller GitHub.
-- Anslutningen kräver att Worker-koden publiceras och att OAuth-klient, KV-bindning och hemliga variabler konfigureras.
-- Det tillåtna Gmail-kontot för anslutningen är `mitis.central@gmail.com`.
-- Gmail är ännu inte anslutet och dashboardens e-postindikator är ännu inte inkopplad.
-
-## v1.3 – Medarbetarprofiler
-
-- Leifs profil och utbildningsunderlag omfattar svensk bolagsrätt, lagtext, förarbeten och källunderbyggda slutsatser. Ice profil och utbildningsunderlag bygger vidare på hans befintliga egenskaper.
-- Paolo har en stop-motion-inspirerad avatar med den svenske boxaren Paolo Roberto som visuell referens för dashboardens dietistprofil.
-- Paolos profilbild och headerbild hör till profilen. Headerbilden visar en skrivbordsmiljö med lagbok, papper, penna och kaffefläck i stället för det tidigare pastatemat.
+- Individuella avatarer och headerbilder används för att ge karaktärsbladen en tydligare visuell identitet.
+- Paolo fick en stop-motion-inspirerad avatar med den svenske boxaren Paolo Roberto som visuell referens för dietistprofilen.
+- Paolos headerbild visar en skrivbordsmiljö med mahognybord, lagbok, papper, penna, kaffefläck och skrynklade papper.
+- Paolos bild ligger i linje med det första namnfältet.
 - Karaktärsbladen saknar ramar runt avatarerna.
-- Profilformuläret visar namnet i rubriken i stället för i ett separat fält. Rollfältet ligger under avataren och övriga skrivfält ligger vertikalt.
-- Profilens layout består av två tydliga kolumner: avatar och roll till vänster, skrivfält till höger.
-- Profilernas startdata använder enhetliga deklarationer så att sidan laddas korrekt.
+- Arnold har en avatar och en gymrelaterad headerbild. Mila har också eget bildmaterial.
+- Den personliga arbetsytan har en egen stop-motion-inspirerad kontorsmiljö.
 
-## v1.4 – Widgetsystem och gränssnitt
+## v0.6 – AI-utbildning och individuella karaktärsblad
 
-- Nya widgets öppnas i ett kompakt, innehållsanpassat format. Bredden anpassas efter widgettypen och höjden efter innehållet.
-- Widgetinnehåll, formulärutkast och ändringar autosparas så att innehållet bevaras när en widget stängs eller sidan lämnas.
-- Stängda widgets kan öppnas igen från huvudmenyn. Innehåll och storlek bevaras.
-- Chattfönstret ligger ovanpå widgets, även när användaren klickar på en widget.
-- Avståndet mellan namn- och rollfälten i medarbetarformuläret och plusknappen är anpassat även för smala widgetlägen.
-- Prenumerationswidgeten heter **Prenumerationer** i headern, widgetens titel och listan över stängda widgets.
+- En separat **AI-utbildning**-widget samlar för att samla utbildningsmoment.
+- De individuella karaktärsbladen innehåller fält för personlighet, beteende, utbildning, färdigheter, uppdrag, instruktioner och övriga anteckningar.
+- Ice och Leif har utförliga profiler och utbildningsunderlag.
+- Leifs inriktning omfattar svensk företagsjuridik, bolagsrätt, lagtext, förarbeten och källunderbyggda slutsatser.
+- Ice profil och utbildningsunderlag utvecklades vidare utifrån hans befintliga egenskaper.
+- Profilerna utgör en grund för att ge medarbetarna tydligare ansvarsområden och arbetssätt.
 
-## v1.5 – Organisationsschema
+## v0.5 – AI Team och de 17 medarbetarna
 
-- Organisationsschemats nivåer ligger så att den översta nivån är i linje med plusknappen.
-- Plusknappen ligger fristående uppe till höger.
-- Formuläret för att lägga till en person visas ovanför schemat när det öppnas.
-- Avståndet till plusknappen och formulärets placering ger ett tydligare gränssnitt.
+- En särskild **AI Team**-widget samlar för att samla dashboardens AI-medarbetare.
+- Teamet består av 17 namngivna medarbetare och individuella roller: Ice (Controller), Leif (Jurist), Mila (Sekreterare), Paolo (Dietist), Arnold (PT), Logan (Brand Manager), Stephen (Research), Victor (Säljchef), Katie (Journalist), Theo (Ekonomiassistent), John (IT-Säkerhet), Anders (Drill Sergeant), Vila (Sömncoach), Magnus (GM), Julia (Projektledare), Göran (Redovisningsekonom) och Björn (Google Analytiker).
+- Medarbetarna har individuella poster i teamet med namn, roll och aktiv/inaktiv status.
+- Ett formulär gör det möjligt att lägga till medarbetare.
+- Medarbetarlistan utgör grunden för de individuella karaktärsbladen och den fortsatta utbildningen av teamet.
 
-## v1.6 – Personlig arbetsyta
+## v0.4 – Planerings- och informationswidgets
 
-- Den personliga ytan är en lokal arbetsyta med översikt, anteckningar, bibliotek, mappar, uppladdade filer och en egen att göra-lista.
-- Översikten visar antal filer, mappar och öppna uppgifter samt nyligen tillagda filer och öppna uppgifter.
-- Biblioteket har stöd för mappar och uppladdning av filer.
-- Filer kan hämtas och tas bort från biblioteket.
-- Översikten visar bland annat antal filer, mappar och öppna uppgifter samt senast tillagda filer och öppna uppgifter.
-- Anteckningar och filinnehåll krypteras lokalt i webbläsaren med lösenordsbaserad nyckelhärledning och AES-GCM.
-- Den personliga ytan är lösenordsskyddad. Funktionen sparar inte lösenordet; ett glömt lösenord kan inte återskapas.
-- Filerna lagras lokalt i webbläsarens filarkiv och har en storleksgräns på 25 MB per fil.
-- Innehållet synkas inte automatiskt mellan enheter eller webbläsare.
-- Funktionen använder den personliga ytans befintliga skydd och placerar inte filerna i en oskyddad lagringsyta.
+- Dashboardens verktygsutbud omfattar flera fristående widgets.
+- **Kalender** fungerar som planeringsyta.
+- **Nyheter** samlar länkar och nyhetskällor i kategorier.
+- **Säljsamtal** fungerar som stöd för försäljningsarbetet.
+- **Prenumerationer** registrerar tjänster, perioder och kostnader.
+- **PT** hanterar träningsplaner, pass och variationer.
+- **Mötesinspelare** finns som en separat funktion i planeringsgruppen.
+- Widgetarna nås via dashboardens header och kan öppnas var för sig på arbetsytan.
 
-## v1.7 – CRM-sida
+## v0.3 – Grundläggande widgets och arbetsflöden
 
-- En separat CRM-sida finns tillgänglig via **CRM** i dashboardens header.
-- CRM-sidan innehåller kundkort, sökning, kontaktuppgifter, säljstatus, affärsvärde, nästa steg, uppföljning och samtalsnoteringar.
-- Kunddata sparas lokalt i webbläsaren.
-- Fält för intressen och födelsedag är frivilliga. Födelsedag kan sparas när kunden vill få en hälsning.
-- Automatisk ifyllnad från säljsamtal är planerad men inte inkopplad.
-- CRM-sidan sparar inte ljudfiler eller fullständiga samtalstranskript.
-- Integritetsprincipen är att bara relevanta kunduppgifter noteras, att kunden informeras om behandlingen och att en människa granskar automatiska förslag innan de sparas. Automatisk samtalsfunktion ingår inte.
+- De centrala arbetsytorna finns som separata widgets i dashboarden.
+- **Att göra** ger en enkel lista för uppgifter.
+- **Anteckningar** ger en yta för löpande text och noteringar.
+- **Projekt** samlar uppgifter, ansvarig person och status.
+- **Organisationsschema** visar personer och roller i en hierarkisk struktur.
+- Widgetarna har gemensamma grundelement: rubrikrad, innehållsyta, kontroller och möjlighet att flytta och ändra storlek.
+- Formulär och listor använder samma färger, knappar, fält, ramar och mellanrum som övriga dashboarden.
+
+## v0.2 – Dashboardens grundstruktur och navigering
+
+- Dashboarden är en fristående HTML-baserad arbetsyta.
+- En fast, horisontell header visar med MiTiS-varumärket och navigering till dashboardens funktioner.
+- Arbetsytan är en fri yta där separata fönster kan öppnas, flyttas och placeras oberoende av varandra.
+- Funktionerna är organiserade i grupper för arbetsyta, AI-team, planering och verktyg.
+- Headern fungerar som gemensam ingång till widgets och externa verktyg.
+- Gränssnittet har responsiv anpassning så att navigering och arbetsyta kan användas även på mindre skärmar.
+
+## v0.1 – Dashboardens visuella grunddesign
+
+- Dashboarden har en mörk, sammanhållen visuell identitet.
+- Färgtemat utgår från mörk blågrå bakgrund (`#18272e`), mörka paneler (`#21373f` och `#294650`) och en dämpad blågrön accentfärg (`#85b7c5`).
+- Textfärger, dämpad text, kantlinjer och skuggor är anpassade till mörkerläget för tydlig kontrast utan ett hårt eller ljust gränssnitt.
+- Paneler och widgets har rundade hörn, diskreta ramar, transparenta ytor och skuggor som skiljer innehållet från arbetsytan.
+- Arbetsytan har en diskret prickad bakgrund och en mjuk radial toning upptill.
+- Systemtypsnitt, återhållsam typografi och konsekventa mellanrum ger för att hålla gränssnittet kompakt och lättöverskådligt.
+
