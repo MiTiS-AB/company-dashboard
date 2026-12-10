@@ -1,23 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 240" preserveAspectRatio="none">
-  <defs>
-    <linearGradient id="edge" x1="0" x2="1">
-      <stop offset="0" stop-color="#f2d18a"/>
-      <stop offset=".12" stop-color="#6e431b"/>
-      <stop offset=".28" stop-color="#f6df9e"/>
-      <stop offset=".78" stop-color="#8d5a22"/>
-      <stop offset="1" stop-color="#f5d88d"/>
-    </linearGradient>
-    <linearGradient id="top" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fff0bd"/>
-      <stop offset=".5" stop-color="#9a6a2a"/>
-      <stop offset="1" stop-color="#f2d28a"/>
-    </linearGradient>
-  </defs>
-  <path d="M8 5 L91 3 L96 235 L4 239 Z" fill="none" stroke="#1b1009" stroke-width="5" stroke-linejoin="round" opacity=".8"/>
-  <path d="M8 5 L91 3 L96 235 L4 239 Z" fill="none" stroke="url(#edge)" stroke-width="2.2" stroke-linejoin="round"/>
-  <path d="M13 11 L86 9 L90 228 L10 232 Z" fill="none" stroke="#f6dfaa" stroke-width="1" opacity=".72"/>
-  <path d="M10 15 L88 13" fill="none" stroke="url(#top)" stroke-width="2"/>
-  <path d="M7 229 L93 225" fill="none" stroke="url(#top)" stroke-width="2"/>
-  <path d="M10 10 L14 229" fill="none" stroke="#fff0c4" stroke-width="1.5" opacity=".55"/>
-  <path d="M90 8 L94 229" fill="none" stroke="#2b170d" stroke-width="2" opacity=".45"/>
+ <defs><linearGradient id="g1" x2="1"><stop stop-color="#f8dfaa"/><stop offset=".18" stop-color="#70451f"/><stop offset=".38" stop-color="#f5d99b"/><stop offset=".82" stop-color="#8a5727"/><stop offset="1" stop-color="#f4d28c"/></linearGradient></defs>
+ <path d="M8 4 Q12 6 16 4 L88 3 Q93 4 93 10 L97 230 Q96 236 90 236 L9 239 Q3 237 4 231 L6 11 Q6 6 8 4Z" fill="none" stroke="#1b1009" stroke-width="5" opacity=".8"/>
+ <path d="M8 4 Q12 6 16 4 L88 3 Q93 4 93 10 L97 230 Q96 236 90 236 L9 239 Q3 237 4 231 L6 11 Q6 6 8 4Z" fill="none" stroke="url(#g1)" stroke-width="2.5"/>
+ <path d="M13 12 L86 10 L90 228 L10 232Z" fill="none" stroke="#f8e4b7" stroke-width="1.1" opacity=".8"/>
+ <path d="M15 17 L24 17 M76 16 L85 16 M12 222 L22 222 M78 222 L88 221" stroke="#f5dfb2" stroke-width="2" stroke-linecap="round"/>
+ <path d="M15 24 Q50 19 85 23 M13 216 Q50 221 87 215" fill="none" stroke="#5d351a" stroke-width="1" opacity=".6"/>
+ <path d="M10 10 L14 229" stroke="#fff1cb" stroke-width="1.6" opacity=".55"/><path d="M91 9 L95 229" stroke="#2b170d" stroke-width="2" opacity=".5"/>
 </svg>
