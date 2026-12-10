@@ -1,4 +1,4 @@
-## v1.18 – Bokhylla och e-post i gemensam kontorslayout
+## v1.21 – Bokhylla och e-post i gemensam kontorslayout
 - Bokhyllan och e-postindikatorn placeras bredvid varandra i Lowes personliga kontor.
 - E-postindikatorn och knappen för att öppna e-post får en egen kolumn bredvid bokhyllan.
 - Layouten växlar till en vertikal placering på smalare skärmar.
