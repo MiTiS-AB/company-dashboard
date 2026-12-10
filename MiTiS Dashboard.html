@@ -860,6 +860,30 @@ button,input,textarea,select{font:inherit}button{color:inherit}.topbar{min-heigh
 .owner-bookcase-book-hit .owner-bookcase-important-gem{z-index:6!important}
 .owner-book-style-pending{display:none!important}
 </style>
+<style id="owner-bookcase-visual-artifact-fix-v241">
+/* v2.41 — disable legacy pseudo-element highlights that render as a floating cap/strip over the new artwork. */
+.owner-bookcase-book-hit::before,
+.owner-bookcase-book-hit::after{
+ content:none!important;display:none!important;opacity:0!important;
+ box-shadow:none!important;background:none!important;
+}
+.owner-bookcase-book-hit .owner-bookcase-book-art{
+ display:block!important;position:absolute!important;
+ left:0!important;right:0!important;top:0!important;bottom:0!important;
+ width:100%!important;height:100%!important;
+ object-fit:contain!important;object-position:center bottom!important;z-index:1!important;
+}
+.owner-bookcase-book-hit .owner-bookcase-contact-shadow{
+ z-index:0!important;left:3%!important;right:3%!important;
+ bottom:-1.6%!important;height:4.2%!important;filter:blur(2.5px)!important;
+}
+.owner-bookcase-book-hit .owner-bookcase-book-tint,
+.owner-bookcase-book-hit .owner-bookcase-book-material,
+.owner-bookcase-book-hit .owner-bookcase-book-pattern{
+ -webkit-mask-position:center bottom!important;mask-position:center bottom!important;
+ -webkit-mask-size:auto 100%!important;mask-size:auto 100%!important;
+}
+</style>
 </head>
 <body>
 <header class="topbar"><div class="brand"><div class="brand-title">MiTiS</div></div><nav class="owner-dock" aria-label="Personliga ytor"><button class="owner-dock-btn" type="button" data-owner="Lowe Flemström">Lowe Flemström</button><button class="owner-dock-btn" type="button" data-owner="Niclas Walter">Niclas Walter</button></nav>
