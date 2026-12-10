@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.39
+- Renamed the book pattern selector to “Mönster”.
+- Reduced the book body field height and made the form scroll independently, keeping the create/save actions visible at the bottom.
+
 ## v1.38
 - Removed the book spine text field and vertical spine lettering from the bookshelf.
 - Books retain selectable colors and patterns, with the shimmering gold bookmark reserved for books marked as important.
