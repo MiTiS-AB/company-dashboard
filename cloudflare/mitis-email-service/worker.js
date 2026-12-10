@@ -123,7 +123,41 @@ async function startAuth(request, env, url) {
     state
   }).toString();
 
-  return Response.redirect(google.toString(), 302);
+  // Return a small navigation page instead of relying on the browser to
+  // follow a 302 after a password-form POST. Keep a normal link as fallback.
+  const authorizationUrl = google.toString();
+  const scriptUrl = JSON.stringify(authorizationUrl).replace(/</g, "\\u003c");
+  const linkUrl = authorizationUrl.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+  return new Response(`<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Cache-Control" content="no-store">
+  <title>MiTiS – Öppnar Google</title>
+  <style>
+    body{font:16px system-ui;max-width:560px;margin:12vh auto;padding:24px;color:#20343b}
+    a{display:inline-block;margin-top:12px;padding:11px 18px;border-radius:8px;background:#1769aa;color:#fff;text-decoration:none}
+  </style>
+</head>
+<body>
+  <h1>Öppnar Google…</h1>
+  <p>Du skickas vidare till Googles säkra inloggning.</p>
+  <p>Om sidan inte går vidare automatiskt väljer du knappen nedan.</p>
+  <a href="${linkUrl}">Fortsätt till Google</a>
+  <script>window.location.replace(${scriptUrl});</script>
+</body>
+</html>`, {
+    status: 200,
+    headers: {
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": "no-store",
+      "Referrer-Policy": "no-referrer",
+      "X-Content-Type-Options": "nosniff",
+      "Content-Security-Policy": "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'"
+    }
+  });
 }
 
 async function oauthCallback(request, env, url) {
