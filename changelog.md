@@ -1,5 +1,11 @@
 # Ändringslogg – MiTiS Dashboard
 
+## v1.11 – Korrigering av OAuth-startformuläret
+
+- OAuth-startformuläret accepterar HTTPS POST-begäran utan att blockera den på grund av en avvikande eller ogenomskinlig Origin-header.
+- Startnyckeln skickas fortsatt endast i POST-begärans body och visas inte i webbadressen.
+- Kontroll av startnyckeln och formulärformatet finns kvar.
+
 ## v1.10 – Säker start av Gmail-anslutningen
 
 - Startnyckeln skickas inte längre som URL-parameter.
