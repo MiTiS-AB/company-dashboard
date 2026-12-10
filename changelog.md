@@ -1,3 +1,11 @@
+## v1.53 – Enhetliga bokåtgärder och separerade urval
+
+- En vald bok får åtgärderna Radera bok samt Arkivera bok eller Återställ bok, oavsett om den valts via kryssrutan eller genom att öppna boken.
+- När flera böcker markeras byter åtgärderna namn till Radera markerade samt Arkivera markerade eller Återställ markerade.
+- Den separata extraknappen för massradering har tagits bort.
+- Urval kan endast göras i antingen bokhyllan eller arkivet åt gången. Den motsatta vyns kryssrutor gråmarkeras och inaktiveras tills urvalet avmarkeras.
+- Att öppna en bok rensar tidigare kryssruteurval så att åtgärderna alltid gäller den öppnade boken.
+
 ## v1.52 – Samlad layout för bokinställningar
 
 - Markeringen ”Markera som viktig” och knappen Skapa bok/Spara ändringar ligger på samma rad under brödtextfältet.
