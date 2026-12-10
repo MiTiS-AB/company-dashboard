@@ -1,5 +1,12 @@
 # Ändringslogg – MiTiS Dashboard
 
+## v1.20 – Förfinade bokryggar och kontorsvisning
+
+- Knappen **Skriv bok** får samma storlek, färgsättning och visuella utformning som knappen **Öppna e-post**.
+- Viktiga böcker markeras med ett tydligt guldfärgat bokmärke på bokryggen.
+- Boktitlar visas vertikalt med högst 12 tecken. Längre titlar kortas med ellips.
+- De fyra senast tillagda böckerna visas även som miniatyrböcker på skrivbordet i kontorsvyn.
+
 ## v1.19 – Personlig bokhylla och bokskrivning
 
 - En separat bokhylla visas under kontorsbilden. Bokryggar visas först när böcker skapas.
