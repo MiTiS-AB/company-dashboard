@@ -884,23 +884,6 @@ button,input,textarea,select{font:inherit}button{color:inherit}.topbar{min-heigh
  -webkit-mask-size:auto 100%!important;mask-size:auto 100%!important;
 }
 </style>
-<style id="owner-bookcase-existing-shelf-lip-v261">
-/* v2.61 — use the exact shelf pixels from the background image as a narrow foreground overlap.
-   This hides only the lowest part of the book; no new/drawn shelf edge is introduced. */
-.owner-bookcase-books::after{
- content:""!important;
- position:absolute!important;
- z-index:30!important;
- pointer-events:none!important;
- inset:0!important;
- background-image:url('assets/bookshelf-1-4-wood.png')!important;
- background-size:100% 100%!important;
- background-position:center!important;
- background-repeat:no-repeat!important;
- clip-path:inset(38.0% 0 60.65% 0)!important;
-}
-.owner-bookcase-books::before{content:none!important;display:none!important}
-</style>
 <style id="owner-bookcase-white-panel-color-material-v260">
 /* v2.60 — neutral ivory leather fields; preserve gold tooling, seams, page edge and book silhouette. */
 .owner-bookcase-book-hit .owner-bookcase-book-white-base,
