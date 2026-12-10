@@ -21,7 +21,7 @@ Den här mappen innehåller vår egen Cloudflare Worker-kod för Gmail-anslutnin
    - `GOOGLE_CLIENT_SECRET`: OAuth Client Secret från Google.
    - `SETUP_KEY`: en egen lång, slumpmässig engångsnyckel för att starta anslutningen.
    - `DASHBOARD_ORIGIN`: `https://mitis-ab.github.io`
-   - `ALLOWED_GMAIL`: `lowe.flemstrom@gmail.com`
+   - `ALLOWED_GMAIL`: `mitis.central@gmail.com`
 
 ## Google OAuth-konfiguration
 
@@ -37,7 +37,7 @@ Den här mappen innehåller vår egen Cloudflare Worker-kod för Gmail-anslutnin
 
 `https://DIN-WORKER-ADRESS/auth?key=DIN-SETUP-KEY`
 
-Godkänn åtkomsten med det tillåtna Gmail-kontot. Worker kontrollerar att kontot är `lowe.flemstrom@gmail.com` innan förnyelsetoken sparas i KV.
+Godkänn åtkomsten med det tillåtna Gmail-kontot. Worker kontrollerar att kontot är `mitis.central@gmail.com` innan förnyelsetoken sparas i KV.
 
 ## API-svar
 
