@@ -291,22 +291,6 @@ button,input,textarea,select{font:inherit}button{color:inherit}.topbar{min-heigh
 .owner-book-action.archive:not([hidden]){display:inline-flex!important;visibility:visible!important;opacity:1!important}
 </style>
 <style id="owner-bookshelf-interaction-v135">
-.owner-bookcase-object{cursor:pointer!important;position:absolute!important}
-.owner-bookcase-book-hit{position:absolute;z-index:3;left:18.3%;top:19.2%;width:11.5%;height:18.7%;display:block;cursor:pointer;border-radius:4px;outline:none}
-.owner-bookcase-book-hit[hidden],.owner-book-hovercard[hidden]{display:none!important}
-.owner-bookcase-book-hit:focus-visible{outline:2px solid #ffe6a4;outline-offset:3px;filter:drop-shadow(0 0 7px #ffe6a4)}
-.owner-bookcase-book-tint{position:absolute;inset:14% 7% 10%;background:var(--book-color,#31566b);mix-blend-mode:color;opacity:.82;clip-path:polygon(8% 0,92% 0,100% 100%,0 100%);pointer-events:none}
-.owner-bookcase-book-pattern{position:absolute;inset:17% 10% 12%;opacity:.25;pointer-events:none;clip-path:polygon(8% 0,92% 0,100% 100%,0 100%)}
-.owner-bookcase-object[data-pattern="stripes"] .owner-bookcase-book-pattern{background:repeating-linear-gradient(90deg,transparent 0 7px,#f6dfb4 7px 9px)}
-.owner-bookcase-object[data-pattern="diamond"] .owner-bookcase-book-pattern{background:repeating-linear-gradient(45deg,transparent 0 9px,#f6dfb4 9px 10px,transparent 10px 18px),repeating-linear-gradient(-45deg,transparent 0 9px,#f6dfb4 9px 10px,transparent 10px 18px)}
-.owner-bookcase-object[data-pattern="floral"] .owner-bookcase-book-pattern{background:radial-gradient(circle at 50% 50%,#f8e6bd 0 2px,transparent 3px),radial-gradient(circle at 25% 28%,#f8e6bd 0 1px,transparent 3px),radial-gradient(circle at 75% 72%,#f8e6bd 0 1px,transparent 3px);background-size:22px 26px}
-.owner-bookcase-object[data-pattern="stars"] .owner-bookcase-book-pattern{background:radial-gradient(circle,#f8e6bd 0 1.5px,transparent 2px);background-size:13px 15px}
-.owner-bookcase-object[data-pattern="leaves"] .owner-bookcase-book-pattern{background:repeating-linear-gradient(135deg,transparent 0 9px,#f8e6bd66 9px 10px,transparent 10px 18px)}
-.owner-bookcase-object[data-pattern="plain"] .owner-bookcase-book-pattern{display:none}
-.owner-bookcase-bookmark-mask{display:none;position:absolute;left:55%;top:-7%;width:34%;height:34%;background:linear-gradient(90deg,#f9df92,#b67a22 48%,#ffe8a6 72%,#9a651b);box-shadow:0 0 5px #f6d17b99;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);pointer-events:none}
-.owner-bookcase-object[data-important="true"] .owner-bookcase-bookmark-mask{display:block}
-.owner-book-hovercard{position:absolute;z-index:8;left:27.5%;top:19%;width:min(250px,58vw);padding:13px 15px;display:flex;flex-direction:column;gap:5px;border:1px solid #d5aa5e;border-radius:11px;background:linear-gradient(145deg,#24170fef,#120d0af7);color:#f7ecd5;box-shadow:0 12px 30px #000b,0 0 16px #f4c46b25;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .16s ease,visibility .16s ease}
-.owner-bookcase-book-hit:hover~.owner-book-hovercard,.owner-book-hovercard:hover{opacity:1;visibility:visible;pointer-events:auto}
 .owner-book-hover-eyebrow{font:600 9px/1.2 system-ui,sans-serif;letter-spacing:.18em;color:#d9b66f}
 .owner-book-hovercard strong{font:600 17px/1.2 Georgia,serif;color:#fff4db;overflow-wrap:anywhere}
 .owner-book-hovercard>span:not(.owner-book-hover-eyebrow):not(.owner-book-hover-hint){font:12px/1.4 Georgia,serif;color:#d9c8a9;max-height:3.9em;overflow:hidden}
@@ -437,116 +421,15 @@ button,input,textarea,select{font:inherit}button{color:inherit}.topbar{min-heigh
 .owner-book-sidebar-actions .owner-book-action:disabled{opacity:.4;cursor:not-allowed}
 </style>
 
-<style id="owner-bookshelf-visual-refinement-v155">
-/* Begränsa bildens mörka arbetsyta till själva möbelns silhuett. */
-.owner-bookcase-object-image{
- clip-path:polygon(39% 0,48% 0,58% 0,68% 2%,78% 5%,86% 9%,90% 13%,90% 20%,90% 88%,89% 93%,86% 97%,80% 99%,20% 99%,14% 97%,11% 93%,10% 88%,10% 20%,11% 14%,16% 12%,25% 12%,32% 7%);
-}
-/* Träffyta och färglager följer den faktiska, smalare bokryggen i hyllbilden. */
-.owner-bookcase-book-hit{left:19.1%!important;top:19.7%!important;width:9.2%!important;height:17.6%!important}
-.owner-bookcase-book-tint{inset:5% 3% 4%!important;clip-path:polygon(9% 0,91% 0,100% 100%,0 100%)!important;opacity:.72!important}
-.owner-bookcase-book-pattern{inset:8% 7% 7%!important;clip-path:polygon(9% 0,91% 0,100% 100%,0 100%)!important;opacity:.32!important}
-.owner-bookcase-bookmark-mask{
- left:55%!important;top:-3%!important;width:31%!important;height:32%!important;
- filter:drop-shadow(0 0 3px #ffe7a0) drop-shadow(0 0 7px #f4c45c);
- animation:owner-bookmark-glimmer 2.4s ease-in-out infinite;
-}
-.owner-bookcase-object[data-important="true"] .owner-bookcase-bookmark-mask::after{
- content:"";position:absolute;inset:-15% -35%;
- background:linear-gradient(115deg,transparent 35%,#fff9d8 47%,#fff 51%,#ffe8a0 55%,transparent 68%);
- transform:translateX(-130%);animation:owner-bookmark-shine 3.2s ease-in-out infinite;
-}
-@keyframes owner-bookmark-glimmer{
- 0%,100%{filter:drop-shadow(0 0 2px #f7d77b) drop-shadow(0 0 4px #f4c45c);opacity:.94}
- 50%{filter:drop-shadow(0 0 5px #fff0ae) drop-shadow(0 0 12px #f6c64e);opacity:1}
-}
-@keyframes owner-bookmark-shine{
- 0%,58%{transform:translateX(-130%);opacity:0}
- 66%{opacity:1}
- 84%,100%{transform:translateX(130%);opacity:0}
-}
-@media(prefers-reduced-motion:reduce){
- .owner-bookcase-bookmark-mask,.owner-bookcase-object[data-important="true"] .owner-bookcase-bookmark-mask::after{animation:none!important}
-}
-</style>
-
-<style id="owner-bookshelf-cleanup-v156">
-/* v1.56: använd bokhyllans faktiska bildkontur; färg och etikett ska bara ligga på bokryggen. */
-.owner-bookcase-object-image{clip-path:none!important}
-.owner-bookcase-book-hit{isolation:isolate!important;overflow:visible!important}
-.owner-bookcase-book-tint{
-  mix-blend-mode:multiply!important;
-  opacity:.56!important;
-}
-.owner-bookcase-book-pattern{opacity:.24!important}
-.owner-bookcase-book-spine-label{
-  position:absolute!important;z-index:3!important;inset:5% 0 5%!important;
-  display:grid!important;place-items:center!important;
-  writing-mode:vertical-rl!important;text-orientation:upright!important;
-  overflow:hidden!important;pointer-events:none!important;
-  color:#f1dfbd!important;
-  font:600 clamp(7px,.72vw,11px)/1.08 Georgia,serif!important;
-  letter-spacing:.045em!important;
-  text-shadow:0 1px 2px #24170f,0 0 3px #24170f!important;
-  white-space:nowrap!important;
-}
-.owner-bookcase-bookmark-mask{
-  z-index:4!important;
-  filter:drop-shadow(0 0 3px #ffe7a0) drop-shadow(0 0 8px #f4c45c)!important;
-  will-change:filter,opacity!important;
-}
-.owner-book-hovercard{z-index:12!important}
-.owner-book-sidebar-actions .owner-book-action[hidden]{display:none!important}
-</style>
 
 
-<style id="owner-bookcase-empty-slot-v157">
-/* v1.57: bookshelf-1 has an empty wooden compartment; render the chosen book as a separate layer. */
-.owner-bookcase-book-hit{
-  left:18.9%!important;top:19.8%!important;width:10.1%!important;height:17.3%!important;
-  overflow:hidden!important;border:1px solid #29180f!important;border-radius:4px 3px 2px 3px!important;
-  background:var(--book-color,#5b4530)!important;
-  box-shadow:2px 2px 4px #160e0a99,inset 3px 0 4px #ffffff38,inset -3px 0 4px #160e0a55!important;
-}
-.owner-bookcase-book-tint{
-  inset:0!important;clip-path:polygon(7% 0,93% 0,100% 100%,0 100%)!important;
-  background:linear-gradient(90deg,#ffffff26 0%,transparent 23%,#00000012 78%,#00000025 100%)!important;
-  mix-blend-mode:normal!important;opacity:1!important;
-}
-.owner-bookcase-book-pattern{
-  inset:2% 4% 3%!important;clip-path:polygon(7% 0,93% 0,100% 100%,0 100%)!important;opacity:.34!important;
-}
-.owner-bookcase-book-spine-label{inset:5% 0 5%!important}
-</style>
 
-<style id="owner-bookcase-book-frame-v158">
-.owner-bookcase-book-hit{clip-path:polygon(7% 0,93% 0,100% 100%,0 100%)!important}
-.owner-bookcase-book-tint{z-index:0!important}
-.owner-bookcase-book-pattern{z-index:1!important}
-.owner-bookcase-book-frame{position:absolute!important;z-index:2!important;inset:0!important;width:100%!important;height:100%!important;display:block!important;object-fit:fill!important;pointer-events:none!important}
-.owner-bookcase-book-spine-label{z-index:3!important}
-.owner-bookcase-bookmark-mask{z-index:4!important}
-</style>
-<style id="owner-bookshelf-multi-book-v159">
-/* 1–4 böcker delar samma rena grundhylla; varje bok är ett separat lager. */
-.owner-bookcase-books{position:absolute;inset:0;z-index:4;pointer-events:none}
-.owner-bookcase-book-hit{position:absolute!important;display:block!important;pointer-events:auto!important;padding:0!important;margin:0!important;border:1px solid #29180f!important;border-radius:4px 3px 2px 3px!important;overflow:visible!important;background:var(--book-color,#5b4530)!important;box-shadow:2px 2px 4px #160e0a99,inset 3px 0 4px #ffffff38,inset -3px 0 4px #160e0a55!important;clip-path:polygon(7% 0,93% 0,100% 100%,0 100%)!important}
-.owner-bookcase-book-tint{position:absolute!important;z-index:0!important;inset:0!important;clip-path:polygon(7% 0,93% 0,100% 100%,0 100%)!important;background:linear-gradient(90deg,#ffffff26 0%,transparent 23%,#00000012 78%,#00000025 100%)!important;mix-blend-mode:normal!important;opacity:1!important;pointer-events:none!important}
-.owner-bookcase-book-pattern{position:absolute!important;z-index:1!important;inset:2% 4% 3%!important;clip-path:polygon(7% 0,93% 0,100% 100%,0 100%)!important;opacity:.34!important;pointer-events:none!important}
-.owner-bookcase-book-hit[data-pattern="stripes"] .owner-bookcase-book-pattern{background:repeating-linear-gradient(90deg,transparent 0 7px,#f6dfb4 7px 9px)}
-.owner-bookcase-book-hit[data-pattern="diamond"] .owner-bookcase-book-pattern{background:repeating-linear-gradient(45deg,transparent 0 9px,#f6dfb4 9px 10px,transparent 10px 18px),repeating-linear-gradient(-45deg,transparent 0 9px,#f6dfb4 9px 10px,transparent 10px 18px)}
-.owner-bookcase-book-hit[data-pattern="floral"] .owner-bookcase-book-pattern{background:radial-gradient(circle at 50% 50%,#f8e6bd 0 2px,transparent 3px),radial-gradient(circle at 25% 28%,#f8e6bd 0 1px,transparent 3px),radial-gradient(circle at 75% 72%,#f8e6bd 0 1px,transparent 3px);background-size:22px 26px}
-.owner-bookcase-book-hit[data-pattern="stars"] .owner-bookcase-book-pattern{background:radial-gradient(circle,#f8e6bd 0 1.5px,transparent 2px);background-size:13px 15px}
-.owner-bookcase-book-hit[data-pattern="leaves"] .owner-bookcase-book-pattern{background:repeating-linear-gradient(135deg,transparent 0 9px,#f8e6bd66 9px 10px,transparent 10px 18px)}
-.owner-bookcase-book-hit[data-pattern="plain"] .owner-bookcase-book-pattern{display:none}
-.owner-bookcase-book-frame{position:absolute!important;z-index:2!important;inset:0!important;width:100%!important;height:100%!important;display:block!important;object-fit:fill!important;pointer-events:none!important}
-.owner-bookcase-book-spine-label{position:absolute!important;z-index:3!important;inset:5% 0!important;display:grid!important;place-items:center!important;writing-mode:vertical-rl!important;text-orientation:upright!important;overflow:hidden!important;pointer-events:none!important;color:#f1dfbd!important;font:600 clamp(6px,.55vw,9px)/1.08 Georgia,serif!important;letter-spacing:.045em!important;text-shadow:0 1px 2px #24170f,0 0 3px #24170f!important;white-space:nowrap!important}
-.owner-bookcase-bookmark-mask{display:none;position:absolute!important;z-index:4!important;left:34%!important;top:-8%!important;width:34%!important;height:38%!important;background:linear-gradient(90deg,#f9df92,#b67a22 48%,#ffe8a6 72%,#9a651b)!important;box-shadow:0 0 5px #f6d17b99!important;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)!important;pointer-events:none!important;filter:drop-shadow(0 0 3px #ffe7a0) drop-shadow(0 0 8px #f4c45c)!important;animation:owner-bookmark-glimmer 2.4s ease-in-out infinite}
-.owner-bookcase-book-hit[data-important="true"] .owner-bookcase-bookmark-mask{display:block!important}
-.owner-bookcase-book-hit .owner-book-hovercard{left:calc(100% + 8px)!important;top:0!important;width:min(230px,48vw)!important;z-index:8!important}
-.owner-bookcase-book-hit:hover .owner-book-hovercard,.owner-bookcase-book-hit:focus-visible .owner-book-hovercard{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
-@media(max-width:700px){.owner-bookcase-book-hit .owner-book-hovercard{width:min(190px,52vw)!important}}
-</style>
+
+
+
+
+
+
 <style id="owner-bookshelf-four-book-art-v160">
 /* v1.60: fyra separata transparenta bokramar och bokunika guldbokmärken. */
 .owner-bookcase-book-hit[data-styled="false"]{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
@@ -559,6 +442,37 @@ button,input,textarea,select{font:inherit}button{color:inherit}.topbar{min-heigh
 .owner-bookcase-bookmark-mask::after{content:"";position:absolute;inset:5% -22%;pointer-events:none;background:linear-gradient(112deg,transparent 37%,#fff9d8 47%,#fff 51%,#ffe8a0 55%,transparent 66%);transform:translateX(-130%);animation:owner-bookmark-shine 3.2s ease-in-out infinite}
 .owner-bookcase-book-hit:not([data-important="true"]) .owner-bookcase-bookmark-mask::after{display:none}
 @media(prefers-reduced-motion:reduce){.owner-bookcase-bookmark-mask::after{animation:none!important}}
+</style>
+<style id="owner-bookshelf-books-v160">
+/* En samlad regeluppsättning för 1–4 boklager. Placering och storlek kommer från bokplatsens inline-värden i ownerRenderBookcaseBook(). */
+.owner-bookcase-object{position:absolute!important;cursor:pointer!important}
+.owner-bookcase-object-image{clip-path:none!important}
+.owner-bookcase-books{position:absolute!important;inset:0!important;z-index:4!important;pointer-events:none!important}
+.owner-bookcase-book-hit{position:absolute!important;display:block!important;box-sizing:border-box!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;overflow:visible!important;background:transparent!important;box-shadow:none!important;cursor:pointer!important;pointer-events:auto!important;isolation:isolate!important}
+.owner-bookcase-book-hit[hidden],.owner-book-hovercard[hidden]{display:none!important}
+.owner-bookcase-book-hit:focus-visible{outline:2px solid #ffe6a4!important;outline-offset:3px!important}
+.owner-bookcase-book-tint{position:absolute!important;z-index:0!important;inset:0!important;clip-path:polygon(7% 0,93% 0,100% 100%,0 100%)!important;background:linear-gradient(90deg,#ffffff26 0%,transparent 23%,#00000012 78%,#00000025 100%),var(--book-color,#5b4530)!important;mix-blend-mode:normal!important;opacity:1!important;pointer-events:none!important}
+.owner-bookcase-book-pattern{position:absolute!important;z-index:1!important;inset:2% 4% 3%!important;clip-path:polygon(7% 0,93% 0,100% 100%,0 100%)!important;opacity:.34!important;pointer-events:none!important}
+.owner-bookcase-book-hit[data-pattern="stripes"] .owner-bookcase-book-pattern{background:repeating-linear-gradient(90deg,transparent 0 7px,#f6dfb4 7px 9px)}
+.owner-bookcase-book-hit[data-pattern="diamond"] .owner-bookcase-book-pattern{background:repeating-linear-gradient(45deg,transparent 0 9px,#f6dfb4 9px 10px,transparent 10px 18px),repeating-linear-gradient(-45deg,transparent 0 9px,#f6dfb4 9px 10px,transparent 10px 18px)}
+.owner-bookcase-book-hit[data-pattern="floral"] .owner-bookcase-book-pattern{background:radial-gradient(circle at 50% 50%,#f8e6bd 0 2px,transparent 3px),radial-gradient(circle at 25% 28%,#f8e6bd 0 1px,transparent 3px),radial-gradient(circle at 75% 72%,#f8e6bd 0 1px,transparent 3px);background-size:22px 26px}
+.owner-bookcase-book-hit[data-pattern="stars"] .owner-bookcase-book-pattern{background:radial-gradient(circle,#f8e6bd 0 1.5px,transparent 2px);background-size:13px 15px}
+.owner-bookcase-book-hit[data-pattern="leaves"] .owner-bookcase-book-pattern{background:repeating-linear-gradient(135deg,transparent 0 9px,#f8e6bd66 9px 10px,transparent 10px 18px)}
+.owner-bookcase-book-hit[data-pattern="plain"] .owner-bookcase-book-pattern{display:none!important}
+.owner-bookcase-book-frame{position:absolute!important;z-index:2!important;inset:0!important;width:100%!important;height:100%!important;display:block!important;object-fit:fill!important;pointer-events:none!important}
+.owner-bookcase-book-spine-label{position:absolute!important;z-index:3!important;inset:5% 0!important;display:grid!important;place-items:center!important;writing-mode:vertical-rl!important;text-orientation:upright!important;overflow:hidden!important;pointer-events:none!important;color:#f1dfbd!important;font:600 clamp(6px,.55vw,9px)/1.08 Georgia,serif!important;letter-spacing:.045em!important;text-shadow:0 1px 2px #24170f,0 0 3px #24170f!important;white-space:nowrap!important}
+.owner-bookcase-book-hit[data-styled="false"] .owner-bookcase-book-tint,.owner-bookcase-book-hit[data-styled="false"] .owner-bookcase-book-pattern,.owner-bookcase-book-hit[data-styled="false"] .owner-bookcase-book-frame,.owner-bookcase-book-hit[data-styled="false"] .owner-bookcase-book-spine-label{visibility:hidden!important}
+.owner-bookcase-bookmark-mask{display:none;position:absolute!important;z-index:4!important;left:31%!important;top:-13%!important;width:38%!important;height:46%!important;background:none!important;clip-path:none!important;box-shadow:none!important;overflow:visible!important;pointer-events:none!important;filter:drop-shadow(0 0 3px #ffe7a0) drop-shadow(0 0 8px #f4c45c)!important;animation:owner-bookmark-glimmer 2.4s ease-in-out infinite}
+.owner-bookcase-book-hit[data-important="true"] .owner-bookcase-bookmark-mask{display:block!important}
+.owner-bookcase-bookmark-art{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;filter:drop-shadow(0 0 3px #ffe7a0) drop-shadow(0 0 8px #f4c45c)!important}
+.owner-bookcase-bookmark-mask::after{content:"";position:absolute;inset:5% -22%;pointer-events:none;background:linear-gradient(112deg,transparent 37%,#fff9d8 47%,#fff 51%,#ffe8a0 55%,transparent 66%);transform:translateX(-130%);animation:owner-bookmark-shine 3.2s ease-in-out infinite}
+.owner-bookcase-book-hit:not([data-important="true"]) .owner-bookcase-bookmark-mask::after{display:none}
+.owner-book-hovercard{position:absolute!important;left:calc(100% + 8px)!important;top:0!important;width:min(230px,48vw)!important;z-index:8!important;display:flex;flex-direction:column;gap:5px;padding:13px 15px;border:1px solid #d5aa5e;border-radius:11px;background:linear-gradient(145deg,#24170fef,#120d0af7);color:#f7ecd5;box-shadow:0 12px 30px #000b,0 0 16px #f4c46b25;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .16s ease,visibility .16s ease}
+.owner-bookcase-book-hit:hover .owner-book-hovercard,.owner-bookcase-book-hit:focus-visible .owner-book-hovercard{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+@keyframes owner-bookmark-glimmer{0%,100%{filter:drop-shadow(0 0 2px #f7d77b) drop-shadow(0 0 4px #f4c45c);opacity:.94}50%{filter:drop-shadow(0 0 5px #fff0ae) drop-shadow(0 0 12px #f6c64e);opacity:1}}
+@keyframes owner-bookmark-shine{0%,58%{transform:translateX(-130%);opacity:0}66%{opacity:1}84%,100%{transform:translateX(130%);opacity:0}}
+@media(max-width:700px){.owner-bookcase-book-hit .owner-book-hovercard{display:none!important}}
+@media(prefers-reduced-motion:reduce){.owner-bookcase-bookmark-mask,.owner-bookcase-bookmark-mask::after{animation:none!important}}
 </style>
 </head>
 <body>
