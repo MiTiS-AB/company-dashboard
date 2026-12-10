@@ -1,3 +1,10 @@
+## v1.27 – Fullskärmskontor med dörrknapp
+- Lowes personliga yta öppnas nu över hela dashboardens viewport; kontorscanvasen fyller hela ytan utan panelmarginaler eller rundade ytterkanter.
+- Texten ”Endast den här ägaren” och den separata rubrikraden tas bort från den öppnade kontorsytan.
+- Anteckningar, bibliotek, uppgifter, bokhantering och övriga tidigare paneler visas inte längre i kontorsytan; deras befintliga krypterade lokala data raderas inte av denna visuella ändring.
+- Den stora knappen ”Lås och tillbaka” ersätts av en liten dörrknapp i canvasens nedre högra hörn. Dörrknappen låser ytan och återgår till dashboarden.
+- Gmail-avläsningen behålls och fortsätter att uppdatera det separata logiska objektet `ownerEmailObject`; ingen gammal mejlgrafik läggs på canvasen.
+
 ## v1.26 – Tom kontorscanvas och fristående e-postobjekt
 - Lowes personliga kontorsvy använder den nya tomma canvasen via `assets/office-canvas.webp`.
 - Den tidigare kompletta kontorsbilden, bokhyllan, skrivbordsinnehållet, pärmhyllorna, pappersfacket och den gamla mejlindikatorn visas inte längre i kontorsscenen.
