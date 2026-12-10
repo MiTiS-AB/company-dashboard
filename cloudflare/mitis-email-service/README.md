@@ -37,7 +37,7 @@ Den här mappen innehåller vår egen Cloudflare Worker-kod för Gmail-anslutnin
 
 `https://DIN-WORKER-ADRESS/auth`
 
-Skriv in SETUP_KEY i lösenordsfältet och välj **Fortsätt till Google**. Formuläret skickar nyckeln i en HTTPS POST-begärans body, inte i URL:en. Webbläsarens adressfält och vanliga URL-loggar får därmed inte nyckeln. Worker kontrollerar att kontot är `mitis.central@gmail.com` innan förnyelsetoken sparas i KV. Dela eller logga aldrig formulärets innehåll eller POST-body.
+Skriv in SETUP_KEY i lösenordsfältet och välj **Fortsätt till Google**. Formuläret skickar nyckeln i en HTTPS POST-begärans body, inte i URL:en. Webbläsarens adressfält och vanliga URL-loggar får därmed inte nyckeln. Startflödet förlitar sig inte på webbläsarens Origin-header; skyddet bygger på HTTPS och den hemliga nyckeln i POST-body. Worker kontrollerar att kontot är `mitis.central@gmail.com` innan förnyelsetoken sparas i KV. Dela eller logga aldrig formulärets innehåll eller POST-body.
 
 ## API-svar
 
