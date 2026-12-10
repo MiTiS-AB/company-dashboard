@@ -2,19 +2,19 @@
 
 Här dokumenteras projektets utveckling. Varje version samlar närliggande ändringar i stället för att skapa en ny version för varje enskild justering.
 
-## v0.1 – Första dashboardversionen byggdes i Codex
+## v0.1 – Den första dashboardversionen
 
 - En dashboard byggdes som en egen HTML-fil.
-- Dashboarden innehöll arbetsytor och widgets för bland annat anteckningar, AI-team, utbildningar, prenumerationer, PT, projekt och organisationsöversikt.
-- AI-teamet hade individuella medarbetarprofiler.
+- Dashboarden innehöll arbetsytor och widgets för bland annat anteckningar, medarbetarteam, utbildningar, prenumerationer, PT, projekt och organisationsöversikt.
+- Medarbetarteamet hade individuella medarbetarprofiler.
 - Den exporterade dashboardversionen används som underlag för denna tidiga historik.
 
-*Obs: Den fullständiga ursprungliga Codex-historiken finns inte tillgänglig i sin helhet. Den här posten beskriver därför den funktionalitet som kan beläggas i den exporterade versionen, inte en komplett lista över allt som byggdes från början.*
+*Obs: Den fullständiga ursprungliga utvecklingshistoriken finns inte tillgänglig i sin helhet. Den här posten beskriver därför den funktionalitet som kan beläggas i den exporterade versionen, inte en komplett lista över allt som byggdes från början.*
 
 ## v0.2 – Dashboarddata säkerhetskopierades och återställdes
 
 - Dashboardens sparade webbläsardata exporterades till en säkerhetskopia.
-- Säkerhetskopian innehöll 17 AI-medarbetare.
+- Säkerhetskopian innehöll 17 medarbetare.
 - Profilerna för Ice, Leif, Mila, Paolo och Arnold innehöll redan mer utförlig information.
 - Övriga medarbetare fanns med i listan, men flera profilfält var ännu tomma.
 - Den sparade informationen importerades till GitHub-versionen.
@@ -26,9 +26,9 @@ Här dokumenteras projektets utveckling. Varje version samlar närliggande ändr
 - Importerad data läses från en tillfällig sparad nyckel innan den vanliga arbetsytan startas.
 - Ändringen genomfördes i commit `bf95bfd4`.
 
-## v0.4 – 17 AI-medarbetare blev standard
+## v0.4 – 17 medarbetare blev standard
 
-- De 17 återställda AI-medarbetarna sattes som dashboardens standardteam.
+- De 17 återställda medarbetarna sattes som dashboardens standardteam.
 - Standardteamet omfattar Ice, Leif, Mila, Paolo, Arnold, Logan, Stephen, Victor, Katie, Theo, John, Anders, Vila, Magnus, Julia, Göran och Björn.
 - Medarbetarlistan sparas i webbläsarens lokala lagring så att den finns kvar när sidan laddas om.
 - Ändringen genomfördes i commit `ab642f0a`.
@@ -53,7 +53,7 @@ Här dokumenteras projektets utveckling. Varje version samlar närliggande ändr
 - Workern publicerades på Cloudflare och testades med standardsvaret ”Hello World!”.
 - Ingen Gmail-anslutning eller e-postläsning är ännu aktiverad. E-postintegrationen är därför inte färdig.
 
-## v1.3 – AI Team och medarbetarprofiler utvecklades
+## v1.3 – Medarbetarprofiler utvecklades
 
 - Profilernas innehåll och utbildningsunderlag för Leif och Ice fördjupades. Leifs profil inriktades bland annat på svensk bolagsrätt, lagtext, förarbeten och källunderbyggda slutsatser. Ice profil och utbildningsunderlag utvecklades vidare utifrån hans befintliga egenskaper.
 - Paolo fick en stop-motion-inspirerad avatar med utgångspunkt i användarens önskemål om den svenske boxaren Paolo Roberto som visuell referens för dashboardens dietistprofil.
@@ -68,8 +68,8 @@ Här dokumenteras projektets utveckling. Varje version samlar närliggande ändr
 - Nya widgets öppnas i ett kompakt, innehållsanpassat format. Bredden anpassas efter widgettypen och höjden efter innehållet.
 - Widgetinnehåll, formulärutkast och ändringar autosparas så att innehållet bevaras när en widget stängs eller sidan lämnas.
 - Stängda widgets kan öppnas igen från huvudmenyn. Innehåll och storlek bevaras.
-- AI-chattens lagerordning justerades så att chatten öppnas ovanpå widgets och fortsätter ligga över dem även när användaren klickar på en widget.
-- Avståndet mellan namn- och rollfälten i AI Team-formuläret och plusknappen förbättrades, även i smala widgetlägen.
+- Chattfönstrets lagerordning justerades så att det öppnas ovanpå widgets och fortsätter ligga över dem även när användaren klickar på en widget.
+- Avståndet mellan namn- och rollfälten i medarbetarformuläret och plusknappen förbättrades, även i smala widgetlägen.
 - Prenumerationswidgetens namn ändrades till **Prenumerationer** i headern, widgetens titel och listan över stängda widgets.
 
 ## v1.5 – Organisationsschemat justerades
@@ -97,8 +97,13 @@ Här dokumenteras projektets utveckling. Varje version samlar närliggande ändr
 - CRM-sidan innehåller kundkort, sökning, kontaktuppgifter, säljstatus, affärsvärde, uppföljning och samtalsnoteringar.
 - Kunddata sparas lokalt i webbläsaren.
 - Fält för intressen och födelsedag är frivilliga. Födelsedag är avsedd att sparas när kunden vill få en hälsning.
-- Automatisk AI-ifyllnad från säljsamtal är diskuterad men inte inkopplad.
+- Automatisk ifyllnad från säljsamtal är diskuterad men inte inkopplad.
 - CRM-sidan sparar inte ljudfiler eller fullständiga samtalstranskript.
-- Integritetsprincipen som diskuterades är att bara relevanta kunduppgifter ska noteras, att kunden ska informeras om behandlingen och att en människa ska granska AI-förslag innan de sparas. Detta beskriver den planerade arbetsprincipen, inte en färdig automatisk samtalsfunktion.
+- Integritetsprincipen som diskuterades är att bara relevanta kunduppgifter ska noteras, att kunden ska informeras om behandlingen och att en människa ska granska automatiska förslag innan de sparas. Detta beskriver den planerade arbetsprincipen, inte en färdig automatisk samtalsfunktion.
 
----
+## v1.8 – Ändringsloggen rensades och strukturerades om
+
+- Hänvisningar till Codex och AI togs bort från ändringsloggens text.
+- Historiken från de sex tidigare MiTiS-chattarna behölls som tidigare genomförda ändringar.
+- Dagens redigeringar av ändringsloggen placerades sist i historiken.
+- Datumrader och avsnittet Dokumentationsnoteringar togs bort.
