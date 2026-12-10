@@ -884,6 +884,37 @@ button,input,textarea,select{font:inherit}button{color:inherit}.topbar{min-heigh
  -webkit-mask-size:auto 100%!important;mask-size:auto 100%!important;
 }
 </style>
+<style id="owner-bookcase-shelf-occlusion-v250">
+/* v2.50 — foreground edge of the top shelf overlaps the lowest pixels of each book.
+   The four book slots end at approximately 38.6–38.8% of the case image. */
+.owner-bookcase-books::after{
+ content:""!important;
+ position:absolute!important;
+ z-index:30!important;
+ pointer-events:none!important;
+ left:15%!important;
+ width:70%!important;
+ top:38.15%!important;
+ height:1.15%!important;
+ background:
+  linear-gradient(180deg,#5b260f 0%,#8d3e17 15%,#d9782d 40%,#f2a04b 58%,#b95b20 82%,#6e2c10 100%)!important;
+ box-shadow:
+  0 -1px 1px #f7bd6a88,
+  0 1px 2px #291006aa!important;
+}
+.owner-bookcase-books::before{
+ content:""!important;
+ position:absolute!important;
+ z-index:29!important;
+ pointer-events:none!important;
+ left:15.5%!important;
+ width:69%!important;
+ top:38.0%!important;
+ height:.25%!important;
+ background:linear-gradient(90deg,transparent,#f8c47b99 8%,#f8c47b99 92%,transparent)!important;
+ opacity:.7!important;
+}
+</style>
 </head>
 <body>
 <header class="topbar"><div class="brand"><div class="brand-title">MiTiS</div></div><nav class="owner-dock" aria-label="Personliga ytor"><button class="owner-dock-btn" type="button" data-owner="Lowe Flemström">Lowe Flemström</button><button class="owner-dock-btn" type="button" data-owner="Niclas Walter">Niclas Walter</button></nav>
