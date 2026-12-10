@@ -319,3 +319,6 @@
 - Arbetsytan har en diskret prickad bakgrund och en mjuk radial toning upptill.
 - Systemtypsnitt, återhållsam typografi och konsekventa mellanrum ger för att hålla gränssnittet kompakt och lättöverskådligt.
 
+## v1.29 – Återställd öppning av personlig yta
+- Korrigerade ett JavaScript-fel efter att rubrikraden togs bort i helskärmskontoret. Öppningsfunktionen försökte fortfarande uppdatera ett borttaget rubrikelement, vilket stoppade öppningen.
+- Personliga ytor kan nu öppnas utan att den borttagna rubriken behöver finnas. Ingen ändring av Niclas kontor eller mobilens utformning.
