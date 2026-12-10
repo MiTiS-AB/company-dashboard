@@ -377,3 +377,11 @@
 - Bokhyllan står nu med nederkanten mot golvlinjen och är placerad högre i bildens vägg-/golvkomposition genom justerad storlek, inte genom att lyftas från golvet.
 - Korrigerande CSS har flyttats in i dokumentets `<head>` i stället för att ligga efter den avslutande HTML-taggen.
 - Sessionsåterställning körs även vid `pageshow` och skyddas mot dubbla upplåsningar.
+
+## v1.34 – Stabil upplåsning och bokhylla mot vägglisten
+
+- Den personliga arbetsytans upplåsningsnyckel sparas som en icke-exporterbar CryptoKey i IndexedDB och återanvänds efter omladdning.
+- Nyckeln skrivs färdigt innan upplåsningen betraktas som klar; tidigare lösenordsbaserad sessionsåterställning finns kvar som reserv.
+- Nyckeln raderas när användaren aktivt låser och lämnar arbetsytan.
+- Bokhyllans nederkant placeras mot den horisontella vägglisten i kontorsbilden (cirka 67,3 % från bildens överkant).
+- Bokhyllans tidigare vita hover-glöd återställd utan att hyllan flyttas vid hovring.
