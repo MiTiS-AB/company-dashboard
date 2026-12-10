@@ -418,3 +418,9 @@
 - Bokformulärets innehåll har fått ett eget rullområde.
 - Skapa-/spara-knappen och övriga åtgärdsknappar ligger nu utanför rullområdet och ska alltid vara synliga.
 - Färgvalen har kvar extra marginal så markeringsringen inte kapas.
+
+## v1.44 – Plusknapp för att skapa ny bok
+
+- Lade till en tydlig plusknapp bredvid rubriken ”Böcker i hyllan”.
+- Plusknappen öppnar ett tomt bokformulär även när en befintlig bok är vald för redigering.
+- Befintlig maxgräns på 12 aktiva böcker gäller fortfarande.
