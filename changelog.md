@@ -7,7 +7,6 @@ Här dokumenteras projektets utveckling. Varje version samlar närliggande ändr
 - Dashboarden består av en egen HTML-fil.
 - Dashboarden innehåller arbetsytor och widgets för bland annat anteckningar, medarbetarteam, utbildningar, prenumerationer, PT, projekt och organisationsöversikt.
 - Medarbetarteamet har individuella medarbetarprofiler.
-- Den exporterade dashboardversionen ligger till grund för denna del av historiken.
 
 ## v0.2 – Säkerhetskopiering och återställning av dashboarddata
 
