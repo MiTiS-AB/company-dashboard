@@ -1,3 +1,9 @@
+## v1.52 – Samlad layout för bokinställningar
+
+- Markeringen ”Markera som viktig” och knappen Skapa bok/Spara ändringar ligger på samma rad under brödtextfältet.
+- Bokfärg och ryggmönster ligger centrerade sida vid sida på en gemensam rad direkt under åtgärdsraden.
+- Inställningarna har flyttats upp och fått en mer kompakt layout även på smalare skärmar.
+
 ## v1.51 – Åtgärder för markerade böcker
 
 - De tre åtgärderna i vänsterpanelen visas och fungerar även när böcker markeras via kryssrutorna.
