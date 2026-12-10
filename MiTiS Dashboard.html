@@ -581,5 +581,13 @@ window.addEventListener('pageshow',ownerTryRestoreSession);restoreNotesWidget();
 .character-sheet .character-content .character-grid>.character-field.full{grid-column:auto}
 .character-sheet .character-role-field{flex:none}
 @media(max-width:700px){.character-sheet .character-content{gap:7px}.character-sheet .character-content>.avatar-panel{flex-basis:150px;width:150px;max-width:150px}.character-sheet .character-content .character-grid>.character-field{flex-basis:68px;min-height:68px}}
-</style><style id="character-role-alignment">.character-sheet .character-role-field{transform:translateY(-46px)}</style></body>
+</style><style id="character-role-alignment">.character-sheet .character-role-field{transform:translateY(-46px)}</style>
+<style id="owner-office-control-position-fix">
+/* Lås-/tillbakaknappen ska ligga i scenens övre högra hörn oavsett äldre responsiva regler. */
+.owner-office-scene #ownerPanelClose.owner-office-door{top:14px!important;right:14px!important;bottom:auto!important;left:auto!important;z-index:40!important}
+/* Lagerordningen behåller sin tidigare separata placering nere till höger. */
+.owner-office-scene .owner-office-layer-control{top:auto!important;right:clamp(62px,5.8vw,82px)!important;bottom:clamp(12px,2.2vw,30px)!important;left:auto!important;z-index:33!important}
+@media(max-width:700px){.owner-office-scene #ownerPanelClose.owner-office-door{top:10px!important;right:10px!important;bottom:auto!important}.owner-office-scene .owner-office-layer-control{right:58px!important;bottom:12px!important}}
+</style>
+</body>
 </html>
