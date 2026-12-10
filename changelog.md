@@ -1,3 +1,8 @@
+## v1.55 – Refine bookshelf and book appearance
+- Clipped the bookshelf image to the furniture silhouette to remove the rectangular dark backdrop.
+- Tightened and realigned the book interaction/color/pattern overlay to the actual spine in the shelf image.
+- Added a soft animated gold shimmer to the important-book bookmark, with reduced-motion support.
+
 ## v1.54 – Fix archive/restore action visibility
 - Fixed the archive/restore button visibility so it reappears when a book is selected after opening the new-book form.
 - The action now follows the same selection/current-book visibility state as the delete button.

@@ -436,6 +436,40 @@ button,input,textarea,select{font:inherit}button{color:inherit}.topbar{min-heigh
 .owner-book-sidebar-actions .owner-book-action[hidden]{display:none!important}
 .owner-book-sidebar-actions .owner-book-action:disabled{opacity:.4;cursor:not-allowed}
 </style>
+
+<style id="owner-bookshelf-visual-refinement-v155">
+/* Begränsa bildens mörka arbetsyta till själva möbelns silhuett. */
+.owner-bookcase-object-image{
+ clip-path:polygon(39% 0,48% 0,58% 0,68% 2%,78% 5%,86% 9%,90% 13%,90% 20%,90% 88%,89% 93%,86% 97%,80% 99%,20% 99%,14% 97%,11% 93%,10% 88%,10% 20%,11% 14%,16% 12%,25% 12%,32% 7%);
+}
+/* Träffyta och färglager följer den faktiska, smalare bokryggen i hyllbilden. */
+.owner-bookcase-book-hit{left:19.1%!important;top:19.7%!important;width:9.2%!important;height:17.6%!important}
+.owner-bookcase-book-tint{inset:5% 3% 4%!important;clip-path:polygon(9% 0,91% 0,100% 100%,0 100%)!important;opacity:.72!important}
+.owner-bookcase-book-pattern{inset:8% 7% 7%!important;clip-path:polygon(9% 0,91% 0,100% 100%,0 100%)!important;opacity:.32!important}
+.owner-bookcase-bookmark-mask{
+ left:55%!important;top:-3%!important;width:31%!important;height:32%!important;
+ filter:drop-shadow(0 0 3px #ffe7a0) drop-shadow(0 0 7px #f4c45c);
+ animation:owner-bookmark-glimmer 2.4s ease-in-out infinite;
+}
+.owner-bookcase-object[data-important="true"] .owner-bookcase-bookmark-mask::after{
+ content:"";position:absolute;inset:-15% -35%;
+ background:linear-gradient(115deg,transparent 35%,#fff9d8 47%,#fff 51%,#ffe8a0 55%,transparent 68%);
+ transform:translateX(-130%);animation:owner-bookmark-shine 3.2s ease-in-out infinite;
+}
+@keyframes owner-bookmark-glimmer{
+ 0%,100%{filter:drop-shadow(0 0 2px #f7d77b) drop-shadow(0 0 4px #f4c45c);opacity:.94}
+ 50%{filter:drop-shadow(0 0 5px #fff0ae) drop-shadow(0 0 12px #f6c64e);opacity:1}
+}
+@keyframes owner-bookmark-shine{
+ 0%,58%{transform:translateX(-130%);opacity:0}
+ 66%{opacity:1}
+ 84%,100%{transform:translateX(130%);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .owner-bookcase-bookmark-mask,.owner-bookcase-object[data-important="true"] .owner-bookcase-bookmark-mask::after{animation:none!important}
+}
+</style>
+
 </head>
 <body>
 <header class="topbar"><div class="brand"><div class="brand-title">MiTiS</div></div><nav class="owner-dock" aria-label="Personliga ytor"><button class="owner-dock-btn" type="button" data-owner="Lowe Flemström">Lowe Flemström</button><button class="owner-dock-btn" type="button" data-owner="Niclas Walter">Niclas Walter</button></nav>
