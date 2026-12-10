@@ -1,3 +1,8 @@
+## v1.25 – Korrekt bildproportion och bokikon
+- Bokhyllans visningsyta anpassas till bildseriens stående proportion (375:488) så att hela bokhyllan visas utan att beskäras.
+- Knappen för att skapa en bok får en tydlig bokikon.
+- Bokhyllan fortsätter att växla mellan assets/bokhylla-0-tra.webp och assets/bokhylla-12-tra.webp utifrån antal sparade böcker.
+
 ## v1.24 – Bokräknare och referenslayout för bokhyllan
 - Bokredigeraren visar en tydlig räknare, exempelvis 5/12, när en ny bok skapas.
 - Räknaren visar aktuell bokhyllenivå vid redigering av en befintlig bok.
