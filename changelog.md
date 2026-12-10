@@ -1,5 +1,12 @@
 # Ändringslogg – MiTiS Dashboard
 
+## v1.14 – Verifierad Gmail-anslutning
+
+- OAuth-auktoriseringen slutförs med Google-kontot `mitis.central@gmail.com`.
+- Cloudflare Worker tar emot Googles återkoppling och sparar förnyelsetoken i KV.
+- E-posttjänstens `/unread`-endpoint verifieras från MiTiS Dashboard och returnerar `connected: true` samt korrekt antal olästa meddelanden.
+- Direkt åtkomst till `/unread` från webbläsarens adressfält nekas när begäran saknar tillåten Origin-header. Anrop från dashboardens godkända ursprung används för test och drift.
+
 ## v1.13 – Tillförlitligare navigering till Google OAuth
 
 - Efter godkänd `SETUP_KEY` visar Workern en mellanliggande sida som navigerar vidare till Googles OAuth-inloggning.
