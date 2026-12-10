@@ -347,3 +347,11 @@
 ## v1.29 – Återställd öppning av personlig yta
 - Korrigerade ett JavaScript-fel efter att rubrikraden togs bort i helskärmskontoret. Öppningsfunktionen försökte fortfarande uppdatera ett borttaget rubrikelement, vilket stoppade öppningen.
 - Personliga ytor kan nu öppnas utan att den borttagna rubriken behöver finnas. Ingen ändring av Niclas kontor eller mobilens utformning.
+
+## v1.30 – Personligt bibliotek och bokhantering
+
+- Arkivets rubrik förtydligar kopplingen till bokhyllans undre skåp.
+- Böcker i både bokhyllan och arkivet kan markeras för samtidig radering.
+- Radering använder en bekräftelsevy inne i bokfönstret i stället för webbläsarens standarddialog.
+- Radering uppdaterar boklistorna direkt och sparar ändringen utan sidomladdning.
+- Bokhyllan i det personliga kontoret har flyttats upp från golvlinjen och hover-/sväveffekten har tagits bort.
