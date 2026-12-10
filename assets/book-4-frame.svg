@@ -8,4 +8,10 @@
 <path d="M50 216 C56 207 65 204 73 201 C65 195 58 188 50 179 C42 188 35 195 27 201 C35 204 44 207 50 216Z" fill="none" stroke="#ffe9b8" stroke-width="1.8" opacity=".9"/>
 <path d="M12 15 Q8 120 12 225 M89 13 Q94 120 90 226" fill="none" stroke="#fff5d8" stroke-width="2" opacity=".35"/>
 <path d="M22 8 Q50 10 78 7" fill="none" stroke="#fff3cd" stroke-width="1.3" opacity=".5"/>
+<g fill="none" stroke="#ffe8b6" stroke-linecap="round" stroke-linejoin="round" opacity=".9">
+ <path d="M50 43 C57 52 69 51 72 61 C74 70 64 76 50 87 C36 76 26 70 28 61 C31 51 43 52 50 43Z" stroke-width="1.7"/>
+ <path d="M50 53 C54 60 61 61 62 66 C63 71 56 76 50 80 C44 76 37 71 38 66 C39 61 46 60 50 53Z" fill="#f2d18a" fill-opacity=".25" stroke-width="1.2"/>
+ <path d="M20 37 Q30 28 39 38 Q44 43 50 48 Q56 43 61 38 Q70 28 80 37 M20 201 Q30 210 39 200 Q44 195 50 190 Q56 195 61 200 Q70 210 80 201" stroke-width="1.5"/>
+ <path d="M50 29 L50 22 M50 218 L50 211 M25 48 L19 48 M81 48 L75 48 M25 190 L19 190 M81 190 L75 190" stroke-width="1.3"/>
+ </g>
 </svg>
