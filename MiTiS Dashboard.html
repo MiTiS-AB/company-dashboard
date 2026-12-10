@@ -360,7 +360,7 @@ function ownerInitBookcaseDrag(){
  const baseHeight=82,minScale=.75,maxScale=1.25;
  const savedScale=Number(state.ownerBookcaseScale);
  const initialScale=Number.isFinite(savedScale)?Math.max(minScale,Math.min(maxScale,savedScale)):1;
- ownerBookcaseObject.style.height=(baseHeight*initialScale)+'%';
+ ownerBookcaseObject.style.setProperty('height',(baseHeight*initialScale)+'%','important');
  const sceneRect=scene.getBoundingClientRect(),bookRect=ownerBookcaseObject.getBoundingClientRect();
  ownerBookcaseObject.classList.add('bookcase-draggable');
  const saved=state.ownerBookcasePosition;
@@ -437,7 +437,7 @@ function ownerInitBookcaseDrag(){
   const nextHeight=Math.max(minHeight,Math.min(maxHeight,resizeStartHeight+delta));
   const nextTop=resizeBottom-nextHeight;
   const position=clampPosition(parseFloat(ownerBookcaseObject.style.left)||0,nextTop);
-  ownerBookcaseObject.style.height=nextHeight+'px';
+  ownerBookcaseObject.style.setProperty('height',nextHeight+'px','important');
   ownerBookcaseObject.style.top=Math.round(position.y)+'px';
   event.preventDefault();
  },{passive:false});
