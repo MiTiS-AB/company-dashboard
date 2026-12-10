@@ -93,9 +93,9 @@ function required(env, key) {
 }
 
 async function startAuth(request, env, url) {
-  const origin = request.headers.get("Origin");
-  if (origin && origin !== url.origin) return html("Ogiltig begäran.", 403);
-
+  // Do not rely on the browser Origin header here: some browser/form
+  // contexts send a different or opaque origin. The setup secret is
+  // submitted only in the HTTPS POST body and is never placed in the URL.
   const contentType = request.headers.get("Content-Type") || "";
   if (!contentType.toLowerCase().includes("application/x-www-form-urlencoded")) {
     return html("Ogiltigt formulärformat.", 415);
