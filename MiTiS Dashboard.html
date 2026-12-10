@@ -202,6 +202,20 @@ button,input,textarea,select{font:inherit}button{color:inherit}.topbar{min-heigh
 .owner-email-object[hidden]{display:none!important}
 @media(max-width:700px){.owner-office-door{right:12px!important;bottom:12px!important;width:38px!important;height:38px!important;font-size:20px!important}}
 </style>
+
+<style id="owner-mobile-layout-restore-v128">
+/* Mobil behåller den tidigare inramade kontorsvyn; fullskärmslayouten gäller endast större skärmar. */
+@media(max-width:700px){
+  .owner-panel{position:fixed!important;inset:0!important;width:100vw!important;max-width:none!important;height:100vh!important;height:100dvh!important;padding:18px!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:auto!important;border:0!important;background:radial-gradient(ellipse at 18% 0%,#2a687a 0,transparent 42%),linear-gradient(145deg,#142a34,#101e27 62%,#142e36)!important;box-shadow:none!important}
+  .owner-panel[hidden]{display:none!important}
+  .owner-lock-screen{position:relative!important;top:auto!important;left:auto!important;transform:none!important;width:min(430px,100%)!important;margin:0 auto!important}
+  .owner-space-view{position:relative!important;inset:auto!important;width:100%!important;max-width:100%!important;height:86vh!important;height:86dvh!important;min-height:300px!important;margin:0!important;padding:0!important;display:flex!important;flex-direction:column!important;gap:12px!important;overflow:auto!important}
+  .owner-office{position:relative!important;inset:auto!important;display:block!important;width:100%!important;max-width:1480px!important;height:auto!important;margin:0 auto!important;padding:0!important}
+  .owner-office-scene{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;aspect-ratio:1651/953!important;overflow:hidden!important;border:1px solid #6f9ca0!important;border-radius:8px!important;background:#1d3335!important;box-shadow:0 12px 30px #05151b88,inset 0 0 0 2px #eac28628!important}
+  .owner-office-image{display:block!important;width:100%!important;height:100%!important;object-fit:fill!important;object-position:center center!important}
+  .owner-office-door{top:10px!important;right:10px!important;bottom:auto!important;width:38px!important;height:38px!important;font-size:20px!important}
+}
+</style>
 </head>
 <body>
 <header class="topbar"><div class="brand"><div class="brand-title">MiTiS</div></div><nav class="owner-dock" aria-label="Personliga ytor"><button class="owner-dock-btn" type="button" data-owner="Lowe Flemström">Lowe Flemström</button><button class="owner-dock-btn" type="button" data-owner="Niclas Walter">Niclas Walter</button></nav>
