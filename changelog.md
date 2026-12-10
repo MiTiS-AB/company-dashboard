@@ -10,3 +10,11 @@ Här samlar vi ändringar som görs i projektet. Varje version beskriver kort va
 - Dashboarden kan nu versionshanteras och uppdateras via GitHub.
 - Den här ändringsloggen skapades för att dokumentera kommande arbete på enkel svenska.
 
+## v1.1 – E-posttjänsten skapades
+**Datum:** 2026-12-10
+
+- En separat Cloudflare Worker skapades för MiTiS e-postintegration.
+- Tjänsten fick namnet `mitis-email-service`.
+- Worker publicerades på Cloudflare och fick en egen adress.
+- Ingen Gmail-anslutning eller e-postläsning är ännu aktiverad.
+
