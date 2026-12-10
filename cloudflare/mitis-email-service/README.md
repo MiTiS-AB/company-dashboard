@@ -1,0 +1,53 @@
+# MiTiS Email Service – OAuth 2.0
+
+Den här mappen innehåller vår egen Cloudflare Worker-kod för Gmail-anslutningen. Ingen Google Cloud-server, databas eller annan driftmiljö används. Google används endast för OAuth-identitet och Gmail API.
+
+## Funktion
+
+- `/auth?key=...` startar Googles inloggning och samtycke.
+- `/oauth/callback` tar emot Googles svar, verifierar kontot och sparar förnyelsetoken i Cloudflare KV.
+- `/unread` hämtar högst 26 olästa meddelande-ID:n i inkorgen och returnerar endast `{ "connected": true, "unread": 0 }`.
+- Inga mejltexter, ämnesrader eller avsändare hämtas.
+- Behörigheten är `gmail.metadata`, inte behörighet att läsa meddelandeinnehåll.
+
+## Cloudflare-inställningar
+
+1. Öppna den befintliga Worker-tjänsten `mitis-email-service`.
+2. Ersätt testkoden med innehållet i `worker.js`.
+3. Skapa ett KV-namespace, exempelvis `MITIS_GMAIL_TOKENS`.
+4. Lägg till en KV-bindning med variabelnamnet `GMAIL_TOKENS` och välj namespace:t.
+5. Lägg till följande Worker-secrets/variabler:
+   - `GOOGLE_CLIENT_ID`: OAuth Client ID från Google.
+   - `GOOGLE_CLIENT_SECRET`: OAuth Client Secret från Google.
+   - `SETUP_KEY`: en egen lång, slumpmässig engångsnyckel för att starta anslutningen.
+   - `DASHBOARD_ORIGIN`: `https://mitis-ab.github.io`
+   - `ALLOWED_GMAIL`: `lowe.flemstrom@gmail.com`
+
+## Google OAuth-konfiguration
+
+1. Skapa ett OAuth-klient-ID av typen **Web application**.
+2. Aktivera Gmail API för projektet.
+3. Lägg till Worker-adressen följt av `/oauth/callback` som exakt auktoriserad omdirigerings-URI.
+4. Lägg till Gmail-behörigheten `https://www.googleapis.com/auth/gmail.metadata`.
+5. Om OAuth-samtycket är i testläge ska Gmail-kontot läggas till som testanvändare. Googles testläge kan begränsa hur länge förnyelsetoken fungerar. För permanent användning kan Googles verifieringskrav behöva hanteras.
+
+## Första anslutningen
+
+Öppna följande adress i webbläsaren, med Worker-adressen och din SETUP_KEY:
+
+`https://DIN-WORKER-ADRESS/auth?key=DIN-SETUP-KEY`
+
+Godkänn åtkomsten med det tillåtna Gmail-kontot. Worker kontrollerar att kontot är `lowe.flemstrom@gmail.com` innan förnyelsetoken sparas i KV.
+
+## API-svar
+
+- Ansluten: `{ "connected": true, "unread": 4 }`
+- Inte ansluten: HTTP 401 med `connected: false`.
+- Antalet begränsas till 26 eftersom dashboardens bildskala endast behöver skilja 0, 1–5, 6–10, 11–25 och 26+.
+
+## Viktigt
+
+- Lägg aldrig Client Secret, SETUP_KEY eller refresh token i dashboardens HTML eller i GitHub.
+- KV-bindningen måste vara privat för Workern.
+- OAuth callback-URL måste matcha Googles registrerade URI exakt.
+- Den här koden behöver publiceras i Cloudflare och OAuth-inställningarna behöver fyllas i innan Gmail kan anslutas.
