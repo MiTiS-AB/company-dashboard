@@ -1,3 +1,9 @@
+## v1.50 – Bokåtgärder i vänsterpanelen
+
+- Flyttat ”Radera bok” och ”Arkivera bok” från formulärets nederkant till vänsterpanelen, direkt under arkivlistan.
+- Samma arkivknapp växlar automatiskt mellan ”Arkivera bok” och ”Återställ bok” beroende på vald bok.
+- Åtgärderna visas bara när en bok är vald; bulk-radering av markerade böcker ligger kvar separat.
+
 ## v1.49 – Ryggmönster och tätare placering
 
 - Flyttat upp färg- och mönstervalen ytterligare genom att minska mellanrum och övre marginal i bokredigeraren.
