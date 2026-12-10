@@ -132,6 +132,7 @@
 - Gmail-behörigheten begränsas till metadata. Tjänsten hämtar endast olästa meddelande-ID:n i inkorgen och returnerar ett begränsat antal för dashboardens bildindikator.
 - Client Secret, startnyckel och förnyelsetoken hanteras som hemliga värden i Cloudflare och placeras inte i dashboardens HTML eller GitHub.
 - Anslutningen kräver att Worker-koden publiceras och att OAuth-klient, KV-bindning och hemliga variabler konfigureras.
+- Det tillåtna Gmail-kontot för anslutningen är `mitis.central@gmail.com`.
 - Gmail är ännu inte anslutet och dashboardens e-postindikator är ännu inte inkopplad.
 
 ## v1.3 – Medarbetarprofiler
