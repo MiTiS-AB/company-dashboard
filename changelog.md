@@ -363,3 +363,10 @@
 - Sessionsuppgiften rensas när användaren lämnar den personliga ytan via lås-/stängknappen.
 - Lösenordet sparas inte i `localStorage` eller i den krypterade arbetsytans innehåll.
 - Bekvämligheten innebär en säkerhetsavvägning: skript som körs på samma webbplatsorigin kan komma åt sessionsuppgiften under flikens livstid.
+
+## v1.32 – Stabilare sessionsåterställning och bokhyllans placering
+
+- Sessionsåterställningen dekrypterar nu arbetsytan direkt vid sidstart i stället för att simulera en formulärinskickning.
+- Om sessionsuppgiften saknas eller inte kan verifieras visas lösenordsinloggningen i stället för att lämna arbetsytan i ett felaktigt läge.
+- Bokhyllan har flyttats upp på väggen visuellt med en fast placering på desktop.
+- Hover- och fokusanimationer som flyttade bokhyllan har neutraliserats.
