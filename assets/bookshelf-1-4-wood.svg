@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1536" viewBox="0 0 1024 1536">
+  <defs>
+    <linearGradient id="frame-wood" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#6e2608"/>
+      <stop offset=".12" stop-color="#a94b12"/>
+      <stop offset=".38" stop-color="#c46a20"/>
+      <stop offset=".62" stop-color="#a94a11"/>
+      <stop offset=".88" stop-color="#c16a20"/>
+      <stop offset="1" stop-color="#6e2608"/>
+    </linearGradient>
+    <linearGradient id="frame-light" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#f0a04a" stop-opacity=".28"/>
+      <stop offset=".18" stop-color="#d47a2c" stop-opacity=".08"/>
+      <stop offset=".78" stop-color="#572008" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#e18a39" stop-opacity=".22"/>
+    </linearGradient>
+    <pattern id="grain" width="19" height="210" patternUnits="userSpaceOnUse">
+      <path d="M2 0V210 M7 0V210 M14 0V210" stroke="#542008" stroke-width="1" opacity=".14"/>
+      <path d="M4 0V210 M11 0V210 M17 0V210" stroke="#f4b05e" stroke-width="1" opacity=".12"/>
+    </pattern>
+    <clipPath id="portrait-opening"><rect x="282" y="337" width="174" height="207" rx="2"/></clipPath>
+  </defs>
+  <image x="0" y="0" width="1024" height="1536" xlink:href="bookshelf-0-wood.png"/>
+  <g clip-path="url(#portrait-opening)">
+    <rect x="282" y="337" width="174" height="207" fill="url(#frame-wood)"/>
+    <rect x="282" y="337" width="174" height="207" fill="url(#frame-light)"/>
+    <rect x="282" y="337" width="174" height="207" fill="url(#grain)"/>
+    <path d="M288 338V544 M451 338V544" stroke="#f5b765" stroke-width="1.2" opacity=".25"/>
+    <path d="M282 539H456" stroke="#542008" stroke-width="2" opacity=".18"/>
+  </g>
+</svg>
