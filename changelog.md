@@ -73,20 +73,22 @@ Här dokumenteras projektets utveckling i kronologisk ordning. Grundläggande de
 - Namnet visas i karaktärsbladets rubrik i stället för i ett separat skrivfält.
 - Rollfältet placerades under avataren.
 - Profilens layout ändrades till två tydliga kolumner: avatar och roll till vänster, skrivfält till höger.
-- Formulärens fält staplades vertikalt för att undvika överlappning.
+- Profilformuläret byggdes om från en överlappande gridplacering till en stabil tvåkolumnslayout: avatar och roll till vänster, skrivfälten till höger.
+- Namnfältet togs bort ur formuläret eftersom namnet redan visas i karaktärsbladets rubrik. Rollfältet placerades under avataren.
+- Skrivfälten staplades vertikalt för att undvika överlappning.
+- Paolos avatar flyttades upp så att den börjar i linje med det första namnfältet.
 - Avståndet mellan namn- och rollfälten i AI Team-formuläret och plusknappen förbättrades, även i smala widgetlägen.
 - Organisationsschemats översta nivå flyttades upp så att den ligger i linje med plusknappen.
-- Plusknappen placerades fristående uppe till höger med motsvarande marginal som i AI Team.
+- Plusknappen placerades fristående uppe till höger, 10 px från högerkanten, med motsvarande marginal som i AI Team.
 - Formuläret för att lägga till en person visas ovanför schemat när det öppnas.
 
 ## v0.9 – Widgetarnas beteende och datalagring
 
-- Nya widgets öppnas i ett kompakt, innehållsanpassat format. Bredden anpassas efter widgettypen och höjden efter innehållet.
-- Widgetar kan flyttas och storleksändras på arbetsytan.
-- Widgetinnehåll, formulärutkast och ändringar autosparas lokalt så att informationen bevaras när en widget stängs eller sidan lämnas.
-- Stängda widgets kan öppnas igen från huvudmenyn. Innehåll och storlek bevaras.
-- En särskild lista över stängda widgets gör det möjligt att hitta och återöppna dem.
-- Chattfönstret ligger ovanpå widgets, även när användaren klickar på en widget.
+- Nya widgets öppnas i ett kompakt, innehållsanpassat format utan onödiga rullister. Startbredden anpassas efter widgettypen och höjden efter innehållet.
+- Tidigare manuellt valda widgetstorlekar bevaras i stället för att återställas till standardstorlek.
+- Widgetinnehåll, oskickade formulärutkast och ändringar autosparas lokalt, även när en widget stängs eller sidan lämnas.
+- Ett fel i huvudmenyn rättades: tidigare försökte menyknappen bara fokusera en stängd widget. Nu återöppnar den widgeten och bevarar dess innehåll och storlek.
+- Chattfönstrets lagerordning justerades så att chatten öppnas ovanpå alla widgets och fortsätter ligga över dem även när användaren aktiverar en annan widget.
 - Prenumerationswidgeten fick namnet **Prenumerationer** i headern, widgetens titel och listan över stängda widgets.
 
 ## v0.10 – Säkerhetskopiering och återställning av dashboarddata
@@ -158,12 +160,13 @@ Här dokumenteras projektets utveckling i kronologisk ordning. Grundläggande de
 
 ## v1.6 – Personlig arbetsyta
 
-- Den personliga ytan innehåller en översikt, anteckningar, bibliotek och en att göra-lista.
+- Den personliga ytan byggdes ut till en lokal arbetsyta med översikt, anteckningar, bibliotek, mappar, uppladdade filer och en egen att göra-lista.
+- Översikten visar antal filer, mappar och öppna uppgifter samt nyligen tillagda filer och öppna uppgifter.
 - Biblioteket har stöd för mappar och uppladdning av filer.
 - Filer kan hämtas och tas bort från biblioteket.
 - Översikten visar bland annat antal filer, mappar och öppna uppgifter samt senast tillagda filer och öppna uppgifter.
-- Anteckningar och filinnehåll krypteras lokalt i webbläsaren.
-- Den personliga ytan är lösenordsskyddad. Funktionen sparar inte lösenordet.
+- Anteckningar och filinnehåll krypteras lokalt i webbläsaren med lösenordsbaserad nyckelhärledning och AES-GCM.
+- Den personliga ytan är lösenordsskyddad. Funktionen sparar inte lösenordet; lösenordet kan inte återskapas om det glöms bort.
 - Filerna lagras lokalt i webbläsarens filarkiv och har en storleksgräns på 25 MB per fil.
 - Innehållet synkas inte automatiskt mellan enheter eller webbläsare.
 - Funktionen använder den personliga ytans befintliga skydd och placerar inte filerna i en oskyddad lagringsyta.
@@ -171,7 +174,7 @@ Här dokumenteras projektets utveckling i kronologisk ordning. Grundläggande de
 ## v1.7 – CRM-sida
 
 - En separat CRM-sida finns tillgänglig via **CRM** i dashboardens header.
-- CRM-sidan innehåller kundkort, sökning, kontaktuppgifter, säljstatus, affärsvärde, uppföljning och samtalsnoteringar.
+- CRM-sidan innehåller kundkort, sökning, kontaktuppgifter, säljstatus, affärsvärde, nästa steg, uppföljning och samtalsnoteringar.
 - Kunddata sparas lokalt i webbläsaren.
 - Fält för intressen och födelsedag är frivilliga. Födelsedag kan sparas när kunden vill få en hälsning.
 - Automatisk ifyllnad från säljsamtal är planerad men inte inkopplad.
