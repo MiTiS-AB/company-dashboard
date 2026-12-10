@@ -1,3 +1,13 @@
+## v1.33 – Interaktiv bokhylla och helskärmsredigerare
+- Bokhyllan använder nu `assets/bookshelf-0-wood.png` som grundbild.
+- Ett smalt vitt glow visas runt bokhyllan vid hover.
+- Klick på bokhyllan öppnar en redigerare som täcker hela kontorscanvasen.
+- Bokformuläret innehåller rubrik, underrubrik, brödtext, färgval och markering för viktig bok.
+- Böcker kan skapas, redigeras, raderas och arkiveras. Arkiverade böcker visas i en separat lista och kan återställas.
+- Bokdata fortsätter att sparas i den krypterade personliga ytan.
+- Bildväxling för kommande bokhyllenivåer är förberedd med filnamnsmönstret `bookshelf-1-wood.png`, `bookshelf-2-wood.png` osv.; saknade nivåbilder faller tillbaka till nollbilden.
+- Mobilens layout har inte ändrats.
+
 ## v1.32 – Behåll personligt kontor vid uppdatering
 - Den aktiva ägarens personliga yta återställs efter omladdning i samma webbläsarflik.
 - Efter uppdatering visas ägarens lösenordslås igen; krypteringsnyckeln och lösenordet sparas inte i webbläsarsessionen.
