@@ -1,3 +1,10 @@
+## v1.24 – Bokräknare och referenslayout för bokhyllan
+- Bokredigeraren visar en tydlig räknare, exempelvis 5/12, när en ny bok skapas.
+- Räknaren visar aktuell bokhyllenivå vid redigering av en befintlig bok.
+- Bokhyllans dekorationslayout fastställs enligt den godkända referensen: tre böcker behåller samtliga dekorationer, nivåerna 0–2 visar samma uppställning med färre böcker och från fyra böcker ersätts dekorationer stegvis.
+- Nedersta hyllplanet ska alltid behålla sina dekorationer; böcker placeras endast på de två översta hyllplanen.
+- Spindelnätet ska vara förankrat bakom växten i övre högra hörnet.
+
 ## v1.23 – Dynamisk stopmotionbokhylla och bokhantering
 - Bokhyllan växlar mellan 13 bildnivåer beroende på antal böcker, från 0 till 12.
 - Maxgränsen är 12 böcker per personlig bokhylla.
