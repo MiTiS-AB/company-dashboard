@@ -1,9 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 240" preserveAspectRatio="none">
- <defs><linearGradient id="g1" x2="1"><stop stop-color="#f8dfaa"/><stop offset=".18" stop-color="#70451f"/><stop offset=".38" stop-color="#f5d99b"/><stop offset=".82" stop-color="#8a5727"/><stop offset="1" stop-color="#f4d28c"/></linearGradient></defs>
- <path d="M8 4 Q12 6 16 4 L88 3 Q93 4 93 10 L97 230 Q96 236 90 236 L9 239 Q3 237 4 231 L6 11 Q6 6 8 4Z" fill="none" stroke="#1b1009" stroke-width="5" opacity=".8"/>
- <path d="M8 4 Q12 6 16 4 L88 3 Q93 4 93 10 L97 230 Q96 236 90 236 L9 239 Q3 237 4 231 L6 11 Q6 6 8 4Z" fill="none" stroke="url(#g1)" stroke-width="2.5"/>
- <path d="M13 12 L86 10 L90 228 L10 232Z" fill="none" stroke="#f8e4b7" stroke-width="1.1" opacity=".8"/>
- <path d="M15 17 L24 17 M76 16 L85 16 M12 222 L22 222 M78 222 L88 221" stroke="#f5dfb2" stroke-width="2" stroke-linecap="round"/>
- <path d="M15 24 Q50 19 85 23 M13 216 Q50 221 87 215" fill="none" stroke="#5d351a" stroke-width="1" opacity=".6"/>
- <path d="M10 10 L14 229" stroke="#fff1cb" stroke-width="1.6" opacity=".55"/><path d="M91 9 L95 229" stroke="#2b170d" stroke-width="2" opacity=".5"/>
+<defs>
+ <linearGradient id="edge" x1="0" x2="1"><stop stop-color="#ffe8b5" stop-opacity=".85"/><stop offset=".12" stop-color="#4b2917" stop-opacity=".8"/><stop offset=".25" stop-color="#f8d99a" stop-opacity=".7"/><stop offset=".82" stop-color="#3b2115" stop-opacity=".45"/><stop offset="1" stop-color="#ffe4a8" stop-opacity=".8"/></linearGradient>
+ <linearGradient id="spine" x1="0" x2="1"><stop stop-color="#fff0c8" stop-opacity=".62"/><stop offset=".22" stop-color="#fff0c8" stop-opacity=".08"/><stop offset=".78" stop-color="#1b0e08" stop-opacity=".04"/><stop offset="1" stop-color="#170b06" stop-opacity=".42"/></linearGradient>
+</defs>
+<path d="M9 5 Q12 2 17 4 Q48 2 86 4 Q93 5 93 12 L96 228 Q95 235 89 236 Q48 239 10 236 Q4 235 4 229 L6 12 Q6 7 9 5Z" fill="none" stroke="#1b0e08" stroke-width="5" opacity=".62"/>
+<path d="M9 5 Q12 2 17 4 Q48 2 86 4 Q93 5 93 12 L96 228 Q95 235 89 236 Q48 239 10 236 Q4 235 4 229 L6 12 Q6 7 9 5Z" fill="none" stroke="url(#edge)" stroke-width="3.2"/>
+<path d="M12 9 Q49 7 88 9 L91 229 Q50 233 9 230Z" fill="url(#spine)" opacity=".8"/>
+<path d="M15 14 Q49 11 85 14 L88 225 Q49 229 12 226Z" fill="none" stroke="#fff0c9" stroke-width="1.25" opacity=".72"/>
+<path d="M18 18 Q50 15 82 18 M16 221 Q49 224 84 220" fill="none" stroke="#5b321b" stroke-width="1.1" opacity=".7"/>
+<path d="M18 24 Q50 21 82 24 M17 216 Q50 219 83 215" fill="none" stroke="#f8dfac" stroke-width="1.7" opacity=".65"/>
+<path d="M13 18 Q10 115 14 222" fill="none" stroke="#fff4d8" stroke-width="2.1" opacity=".34"/>
+<path d="M88 17 Q92 115 87 222" fill="none" stroke="#170b06" stroke-width="2.4" opacity=".42"/>
+<path d="M23 7 Q48 9 77 7" fill="none" stroke="#fff1ce" stroke-width="1.2" opacity=".38"/>
+<path d="M20 233 Q50 236 80 232" fill="none" stroke="#fff0c7" stroke-width="1" opacity=".4"/>
 </svg>
