@@ -1,3 +1,8 @@
+## v1.49 – Ryggmönster och tätare placering
+
+- Flyttat upp färg- och mönstervalen ytterligare genom att minska mellanrum och övre marginal i bokredigeraren.
+- Bytt namn på ”Mönster” till ”Ryggmönster”.
+
 ## v1.48 – Färg och mönster närmare brödtextrutan
 
 - Minskat vertikala mellanrum i bokredigeraren så att färg- och mönstervalen ligger närmare brödtextrutan.
