@@ -336,7 +336,7 @@ function ownerRenderOfficeLayerOrder(){
   const down=document.createElement('button');down.type='button';down.className='owner-office-layer-move';down.textContent='↓';down.title='Flytta bakom';down.setAttribute('aria-label','Flytta '+item.label+' bakom');down.disabled=index===order.length-1;down.dataset.layerMove='down';down.dataset.layerId=id;
   actions.append(up,down);row.append(name,position,actions);list.append(row);
  });
- order.forEach((id,index)=>{const element=document.getElementById(id);if(element)element.style.zIndex=String(18+order.length-index)});
+ order.forEach((id,index)=>{const element=document.getElementById(id);if(element)element.style.setProperty('z-index',String(18+order.length-index),'important')});
 }
 const ownerOfficeLayerToggle=document.getElementById('ownerOfficeLayerToggle'),ownerOfficeLayerPanel=document.getElementById('ownerOfficeLayerPanel'),ownerOfficeLayerList=document.getElementById('ownerOfficeLayerList');
 ownerOfficeLayerToggle.addEventListener('click',()=>{ownerOfficeLayerPanel.hidden=!ownerOfficeLayerPanel.hidden;ownerOfficeLayerToggle.setAttribute('aria-expanded',String(!ownerOfficeLayerPanel.hidden));if(!ownerOfficeLayerPanel.hidden)ownerRenderOfficeLayerOrder()});
