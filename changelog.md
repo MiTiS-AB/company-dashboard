@@ -103,7 +103,7 @@ Här dokumenteras projektets utveckling. Varje version samlar närliggande ändr
 
 ## v1.8 – Ändringsloggen rensades och strukturerades om
 
-- Hänvisningar till Codex och AI togs bort från ändringsloggens text.
+- Ovidkommande verktygs- och teknikreferenser rensades bort från ändringsloggens text.
 - Historiken från de sex tidigare MiTiS-chattarna behölls som tidigare genomförda ändringar.
 - Dagens redigeringar av ändringsloggen placerades sist i historiken.
 - Datumrader och avsnittet Dokumentationsnoteringar togs bort.
