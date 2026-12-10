@@ -1,7 +1,5 @@
 # Ändringslogg – MiTiS Dashboard
 
-Här dokumenteras projektets utveckling i kronologisk ordning. Grundläggande design och funktioner kommer först, följt av vidareutveckling och teknisk publicering.
-
 ## v0.1 – Dashboardens visuella grunddesign
 
 - En mörk, sammanhållen visuell identitet etablerades för dashboarden.
