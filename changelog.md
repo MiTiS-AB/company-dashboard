@@ -1,5 +1,12 @@
 # Ändringslogg – MiTiS Dashboard
 
+## v1.16 – Effektivare Gmail-avläsning
+
+- E-postindikatorn kontrollerar antalet olästa meddelanden var 30:e minut i stället för varje minut.
+- Cloudflare Worker återanvänder en giltig Gmail-åtkomsttoken som lagras tillfälligt i KV.
+- Åtkomsttokenen får en begränsad livslängd och förnyas automatiskt innan den löper ut.
+- Gmail-behörigheten förblir begränsad till metadata. Meddelandeinnehåll, ämnesrader och avsändare hämtas inte.
+
 ## v1.15 – Visuell e-postindikator i kontoret
 
 - Kontoret visar en stopmotion-baserad indikator med fem visuella lägen för olästa mejl.
