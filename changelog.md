@@ -398,3 +398,9 @@
 - Nyckeln raderas när användaren aktivt låser och lämnar arbetsytan.
 - Bokhyllans nederkant placeras mot den horisontella vägglisten i kontorsbilden (cirka 67,3 % från bildens överkant).
 - Bokhyllans tidigare vita hover-glöd återställd utan att hyllan flyttas vid hovring.
+
+## v1.41 – Kompaktare brödtextfält i bokredigeraren
+
+- Brödtextfältet har minskats till en fast höjd på 64 px och fått intern rullning.
+- Ändringen hindrar fältet från att växa och ta plats från bokredigerarens knappar.
+- Mellanrummen i formuläret har minskats och knappområdet hålls synligt längst ned.
