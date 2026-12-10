@@ -1,3 +1,10 @@
+## v1.22 – Stopmotionböcker och bokhylla
+- Bokhyllan under skrivbordet görs mindre och får en mer handgjord stopmotionkaraktär.
+- Böckerna placeras enbart i bokhyllans hyllplan; miniatyrböckerna på skrivbordet tas bort.
+- Bokryggarna får lekfullare vertikal text som läses uppifrån och ned, med varierad höjd och bredd.
+- Viktiga böcker får ett guldfärgat bokmärke som hänger från bokryggens överkant.
+- Bokryggarnas färg, skuggning och små variationer anpassas för att smälta in i den handgjorda bokhyllan.
+
 ## v1.21 – Bokhylla och e-post i gemensam kontorslayout
 - Bokhyllan och e-postindikatorn placeras bredvid varandra i Lowes personliga kontor.
 - E-postindikatorn och knappen för att öppna e-post får en egen kolumn bredvid bokhyllan.
