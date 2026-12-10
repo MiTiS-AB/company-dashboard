@@ -1,3 +1,9 @@
+## v1.31 – Bokhyllan som interaktivt kontorsobjekt
+- Bokhyllan flyttades in i kontorscanvasen på högersidan och placerades mot golvet/väggen.
+- Bokhyllan är klickbar och öppnar bokskrivaren; befintlig bokräkning och nivåbilder återanvänds.
+- Dörrknappen byttes från emoji till en klassisk öppen dörrikon med återgångspil.
+- Det nya objektet visas endast i desktopvyn; mobilens layout lämnades oförändrad.
+
 ## v1.30 – Robustare öppning av personlig yta
 - Lade till skydd mot saknad felmeddelandereferens i lösenordsrutan, så öppningsfunktionen inte avbryts av ett null-element.
 - Ingen ändring av Niclas kontor eller mobilens layout.
