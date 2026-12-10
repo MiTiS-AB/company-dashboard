@@ -267,6 +267,12 @@ button,input,textarea,select{font:inherit}button{color:inherit}.topbar{min-heigh
 .owner-office-layer-panel[hidden]{display:none!important}.owner-office-layer-heading{font:600 13px/1.3 system-ui,sans-serif!important;color:#fff4df!important}.owner-office-layer-hint{margin:3px 0 10px!important;font:11px/1.4 system-ui,sans-serif!important;color:#b9c9c4!important}.owner-office-layer-list{display:flex!important;flex-direction:column!important;gap:6px!important;margin:0!important;padding:0!important;list-style:none!important}.owner-office-layer-item{display:flex!important;align-items:center!important;gap:8px!important;padding:7px 8px!important;border:1px solid #d5bd8a35!important;border-radius:8px!important;background:#ffffff0b!important}.owner-office-layer-item-name{flex:1!important;min-width:0!important;font:12px/1.3 system-ui,sans-serif!important}.owner-office-layer-position{font:10px/1 system-ui,sans-serif!important;color:#d9c7a2!important}.owner-office-layer-actions{display:flex!important;gap:3px!important}.owner-office-layer-move{width:25px!important;height:25px!important;padding:0!important;border:1px solid #d5bd8a44!important;border-radius:6px!important;background:#ffffff0a!important;color:#f6f0e5!important;cursor:pointer!important}.owner-office-layer-move:disabled{opacity:.28!important;cursor:default!important}.owner-office-layer-move:not(:disabled):hover{background:#ffffff20!important}
 @media(max-width:700px){.owner-office-layer-control{right:58px!important;bottom:12px!important}.owner-office-layer-toggle{width:38px!important;height:38px!important}.owner-office-layer-panel{bottom:48px!important}}
 </style>
+
+<style id="owner-bookcase-resize-mode">
+.owner-bookcase-object.bookcase-draggable.is-resize-mode{cursor:ns-resize!important;filter:drop-shadow(0 0 2px rgba(255,255,255,.98)) drop-shadow(0 0 8px rgba(255,255,255,.8))!important}
+.owner-office-scene.bookcase-resize-mode,.owner-office-scene.bookcase-resize-mode *{cursor:ns-resize!important}
+.owner-office-scene.bookcase-resize-mode{user-select:none!important;-webkit-user-select:none!important}
+</style>
 </head>
 <body>
 <header class="topbar"><div class="brand"><div class="brand-title">MiTiS</div></div><nav class="owner-dock" aria-label="Personliga ytor"><button class="owner-dock-btn" type="button" data-owner="Lowe Flemström">Lowe Flemström</button><button class="owner-dock-btn" type="button" data-owner="Niclas Walter">Niclas Walter</button></nav>
@@ -351,6 +357,10 @@ function ownerInitBookcaseDrag(){
  const scene=document.querySelector('.owner-office-scene');
  if(!scene||!ownerBookcaseObject||ownerBookcaseObject.dataset.dragReady==='1')return;
  ownerBookcaseObject.dataset.dragReady='1';
+ const baseHeight=82,minScale=.75,maxScale=1.25;
+ const savedScale=Number(state.ownerBookcaseScale);
+ const initialScale=Number.isFinite(savedScale)?Math.max(minScale,Math.min(maxScale,savedScale)):1;
+ ownerBookcaseObject.style.height=(baseHeight*initialScale)+'%';
  const sceneRect=scene.getBoundingClientRect(),bookRect=ownerBookcaseObject.getBoundingClientRect();
  ownerBookcaseObject.classList.add('bookcase-draggable');
  const saved=state.ownerBookcasePosition;
@@ -363,14 +373,38 @@ function ownerInitBookcaseDrag(){
  }
  ownerBookcaseObject.style.left=Math.round(initialX)+'px';
  ownerBookcaseObject.style.top=Math.round(initialY)+'px';
- let activeDrag=null,suppressNextClick=false;
+ let activeDrag=null,resizeMode=false,resizeStartY=0,resizeStartHeight=0,resizeBottom=0;
  function clampPosition(x,y){
   return{x:Math.max(0,Math.min(Math.max(0,scene.clientWidth-ownerBookcaseObject.offsetWidth),x)),y:Math.max(0,Math.min(Math.max(0,scene.clientHeight-ownerBookcaseObject.offsetHeight),y))};
  }
+ function enterResizeMode(pointerY){
+  resizeMode=true;
+  resizeStartY=pointerY;
+  resizeStartHeight=ownerBookcaseObject.getBoundingClientRect().height;
+  resizeBottom=parseFloat(ownerBookcaseObject.style.top||'0')+resizeStartHeight;
+  ownerBookcaseObject.classList.remove('is-dragging');
+  ownerBookcaseObject.classList.add('is-resize-mode');
+  scene.classList.add('bookcase-resize-mode');
+  ownerBookcaseObject.title='Justera storleken: dra musen uppåt för att förstora och nedåt för att förminska. Klicka på bokhyllan för att bekräfta.';
+ }
+ function finishResizeMode(){
+  const height=ownerBookcaseObject.getBoundingClientRect().height;
+  const scale=Math.max(minScale,Math.min(maxScale,height/(scene.clientHeight*(baseHeight/100))));
+  const position=clampPosition(parseFloat(ownerBookcaseObject.style.left)||0,parseFloat(ownerBookcaseObject.style.top)||0);
+  state.ownerBookcasePosition={x:position.x/Math.max(1,scene.clientWidth-ownerBookcaseObject.offsetWidth),y:position.y/Math.max(1,scene.clientHeight-ownerBookcaseObject.offsetHeight)};
+  state.ownerBookcaseScale=scale;
+  ownerBookcaseObject.style.left=Math.round(position.x)+'px';
+  ownerBookcaseObject.style.top=Math.round(position.y)+'px';
+  resizeMode=false;
+  ownerBookcaseObject.classList.remove('is-resize-mode');
+  scene.classList.remove('bookcase-resize-mode');
+  ownerBookcaseObject.title='Bokhylla · Skriv en bok';
+  save();
+ }
  ownerBookcaseObject.addEventListener('pointerdown',event=>{
-  if(event.button!==0||activeDrag)return;
-  const rect=ownerBookcaseObject.getBoundingClientRect();
-  activeDrag={pointerId:event.pointerId,startX:event.clientX,startY:event.clientY,left:rect.left-scene.getBoundingClientRect().left,top:rect.top-scene.getBoundingClientRect().top,moved:false};
+  if(event.button!==0||activeDrag||resizeMode)return;
+  const rect=ownerBookcaseObject.getBoundingClientRect(),sceneBounds=scene.getBoundingClientRect();
+  activeDrag={pointerId:event.pointerId,startX:event.clientX,startY:event.clientY,left:rect.left-sceneBounds.left,top:rect.top-sceneBounds.top,moved:false};
   try{ownerBookcaseObject.setPointerCapture(event.pointerId)}catch{}
  });
  ownerBookcaseObject.addEventListener('pointermove',event=>{
@@ -378,7 +412,7 @@ function ownerInitBookcaseDrag(){
   const dx=event.clientX-activeDrag.startX,dy=event.clientY-activeDrag.startY;
   if(!activeDrag.moved&&Math.hypot(dx,dy)<4)return;
   activeDrag.moved=true;
-  const sceneRect=scene.getBoundingClientRect(),position=clampPosition(activeDrag.left+dx,activeDrag.top+dy);
+  const position=clampPosition(activeDrag.left+dx,activeDrag.top+dy);
   ownerBookcaseObject.style.left=Math.round(position.x)+'px';
   ownerBookcaseObject.style.top=Math.round(position.y)+'px';
   ownerBookcaseObject.classList.add('is-dragging');
@@ -389,22 +423,32 @@ function ownerInitBookcaseDrag(){
   const moved=activeDrag.moved;
   activeDrag=null;
   ownerBookcaseObject.classList.remove('is-dragging');
-  if(moved){
-   const position=clampPosition(parseFloat(ownerBookcaseObject.style.left)||0,parseFloat(ownerBookcaseObject.style.top)||0);
-   const maxX=Math.max(1,scene.clientWidth-ownerBookcaseObject.offsetWidth),maxY=Math.max(1,scene.clientHeight-ownerBookcaseObject.offsetHeight);
-   state.ownerBookcasePosition={x:position.x/maxX,y:position.y/maxY};
-   save();
-   suppressNextClick=true;
-  }
+  if(moved)enterResizeMode(event.clientY);
   try{if(ownerBookcaseObject.hasPointerCapture(event.pointerId))ownerBookcaseObject.releasePointerCapture(event.pointerId)}catch{}
  }
  ownerBookcaseObject.addEventListener('pointerup',finishBookcaseDrag);
  ownerBookcaseObject.addEventListener('pointercancel',finishBookcaseDrag);
  ownerBookcaseObject.addEventListener('lostpointercapture',event=>{if(activeDrag&&event.pointerId===activeDrag.pointerId)finishBookcaseDrag(event)});
+ window.addEventListener('pointermove',event=>{
+  if(!resizeMode)return;
+  const delta=resizeStartY-event.clientY;
+  const minHeight=scene.clientHeight*(baseHeight/100)*minScale;
+  const maxHeight=scene.clientHeight*(baseHeight/100)*maxScale;
+  const nextHeight=Math.max(minHeight,Math.min(maxHeight,resizeStartHeight+delta));
+  const nextTop=resizeBottom-nextHeight;
+  const position=clampPosition(parseFloat(ownerBookcaseObject.style.left)||0,nextTop);
+  ownerBookcaseObject.style.height=nextHeight+'px';
+  ownerBookcaseObject.style.top=Math.round(position.y)+'px';
+  event.preventDefault();
+ },{passive:false});
  ownerBookcaseObject.addEventListener('click',event=>{
-  if(suppressNextClick){suppressNextClick=false;event.preventDefault();event.stopImmediatePropagation()}
+  if(resizeMode){
+   event.preventDefault();event.stopImmediatePropagation();
+   finishResizeMode();
+  }
  });
  window.addEventListener('resize',()=>{
+  if(resizeMode)return;
   const position=clampPosition(parseFloat(ownerBookcaseObject.style.left)||0,parseFloat(ownerBookcaseObject.style.top)||0);
   ownerBookcaseObject.style.left=Math.round(position.x)+'px';
   ownerBookcaseObject.style.top=Math.round(position.y)+'px';
