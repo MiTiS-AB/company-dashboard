@@ -21,6 +21,7 @@
 
 const GMAIL_SCOPE = "https://www.googleapis.com/auth/gmail.metadata";
 const TOKEN_KEY = "gmail_refresh_token";
+const ACCESS_TOKEN_KEY = "gmail_access_token";
 const STATE_PREFIX = "oauth_state:";
 
 function json(data, status = 200, origin = "") {
@@ -207,6 +208,21 @@ async function oauthCallback(request, env, url) {
 }
 
 async function getAccessToken(env) {
+  // Återanvänd en giltig kortlivad åtkomsttoken. KV-posten får löpa ut
+  // före Googles token så att vi inte använder en token nära utgångstid.
+  const cached = await env.GMAIL_TOKENS.get(ACCESS_TOKEN_KEY);
+  if (cached) {
+    try {
+      const parsed = JSON.parse(cached);
+      if (parsed.access_token && parsed.expires_at > Date.now() + 60_000) {
+        return parsed.access_token;
+      }
+    } catch {
+      // Ogiltig cachepost tas bort och ersätts genom normal förnyelse.
+    }
+    await env.GMAIL_TOKENS.delete(ACCESS_TOKEN_KEY);
+  }
+
   const refreshToken = await env.GMAIL_TOKENS.get(TOKEN_KEY);
   if (!refreshToken) return null;
 
@@ -222,6 +238,14 @@ async function getAccessToken(env) {
   });
   const data = await response.json();
   if (!response.ok || !data.access_token) throw new Error("Google kunde inte förnya åtkomsttoken. Anslut Gmail igen.");
+
+  const expiresIn = Number(data.expires_in) || 3600;
+  const cacheTtl = Math.max(60, Math.min(3300, expiresIn - 120));
+  await env.GMAIL_TOKENS.put(ACCESS_TOKEN_KEY, JSON.stringify({
+    access_token: data.access_token,
+    expires_at: Date.now() + cacheTtl * 1000
+  }), { expirationTtl: cacheTtl });
+
   return data.access_token;
 }
 
