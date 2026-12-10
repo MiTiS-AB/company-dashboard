@@ -1,3 +1,8 @@
+## v1.48 – Färg och mönster närmare brödtextrutan
+
+- Minskat vertikala mellanrum i bokredigeraren så att färg- och mönstervalen ligger närmare brödtextrutan.
+- Behållit centreringen och samtliga valmöjligheter.
+
 # Changelog
 
 ## v1.40
