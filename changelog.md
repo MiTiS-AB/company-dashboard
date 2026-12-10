@@ -1,3 +1,10 @@
+## v1.51 – Åtgärder för markerade böcker
+
+- De tre åtgärderna i vänsterpanelen visas och fungerar även när böcker markeras via kryssrutorna.
+- Radera bok raderar samtliga markerade böcker efter bekräftelse.
+- Arkivera markerade flyttar aktiva böcker till arkivet; Återställ markerade flyttar arkiverade böcker tillbaka till hyllan.
+- Blandade markeringar flyttar varje bok åt motsatt håll. Gränsen på 12 aktiva böcker kontrolleras även vid massåterställning.
+
 ## v1.50 – Bokåtgärder i vänsterpanelen
 
 - Flyttat ”Radera bok” och ”Arkivera bok” från formulärets nederkant till vänsterpanelen, direkt under arkivlistan.
