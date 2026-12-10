@@ -1,3 +1,11 @@
+## v1.23 – Dynamisk stopmotionbokhylla och bokhantering
+- Bokhyllan växlar mellan 13 bildnivåer beroende på antal böcker, från 0 till 12.
+- Maxgränsen är 12 böcker per personlig bokhylla.
+- Knappen **Skriv bok** får en bokikon i stället för plustecken.
+- Markeringen **Viktig bok** placeras direkt intill kryssrutan.
+- En knapp för att riva sönder och radera en bok läggs till när en befintlig bok öppnas.
+- De 13 bildfilerna levereras separat som ett ZIP-arkiv och ska placeras i repo-mappen `assets/`.
+
 ## v1.22 – Stopmotionböcker och bokhylla
 - Bokhyllan under skrivbordet görs mindre och får en mer handgjord stopmotionkaraktär.
 - Böckerna placeras enbart i bokhyllans hyllplan; miniatyrböckerna på skrivbordet tas bort.
