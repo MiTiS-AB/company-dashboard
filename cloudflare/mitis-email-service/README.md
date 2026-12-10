@@ -52,3 +52,8 @@ Skriv in SETUP_KEY i lösenordsfältet och välj **Fortsätt till Google**. Form
 - KV-bindningen måste vara privat för Workern.
 - OAuth callback-URL måste matcha Googles registrerade URI exakt.
 - Den här koden behöver publiceras i Cloudflare och OAuth-inställningarna behöver fyllas i innan Gmail kan anslutas.
+
+
+### Navigering till Google efter startformuläret
+
+Efter att SETUP_KEY har godkänts returnerar Worker en mellanliggande HTML-sida som navigerar till Googles OAuth-sida med `window.location.replace()`. Sidan innehåller även en vanlig **Fortsätt till Google**-länk som reserv om automatisk navigering blockeras. OAuth-adressen och state-värdet visas inte i Worker-formulärets webbadress.
