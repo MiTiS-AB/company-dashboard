@@ -910,6 +910,8 @@ function ownerInitBookcaseDrag(){
   event.preventDefault();
  },{passive:false});
  ownerBookcaseObject.addEventListener('click',event=>{
+  /* Låt placeringsknappens egen klickhanterare ta emot klicket före bokhyllans bakgrundshantering. */
+  if(event.target.closest('#ownerBookcaseLayoutTrigger'))return;
   
   if(suppressNextClick){suppressNextClick=false;event.preventDefault();event.stopImmediatePropagation();return;}
   if(ownerBookPlacementAdjusting){if(event.target.closest('.owner-book-placement-toolbar'))return;event.preventDefault();event.stopImmediatePropagation();return;}
@@ -1119,6 +1121,12 @@ window.addEventListener('pageshow',ownerTryRestoreSession);restoreNotesWidget();
 .owner-bookcase-object:hover .owner-bookcase-layout-trigger,.owner-bookcase-object:focus-within .owner-bookcase-layout-trigger{opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:translate(-50%,0)!important}
 .owner-bookcase-layout-trigger:hover{background:#42645b!important;box-shadow:0 0 17px #ffe39a,0 4px 12px #071a1aaa!important}
 @media(hover:none){.owner-bookcase-layout-trigger{opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:translate(-50%,0)!important;bottom:2%!important}}
+</style>
+
+<style id="owner-book-editor-text-width-v156">
+/* Brödtexten ska ligga enbart i vänsterspalten och ha exakt samma bredd som rubrikfälten. */
+#ownerBookForm .owner-book-fields>.owner-book-field.full:has(#ownerBookBody){grid-column:1!important;grid-column-end:2!important;width:100%!important;max-width:100%!important;min-width:0!important}
+#ownerBookForm .owner-book-fields>.owner-book-writing-field #ownerBookBody{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
 </style>
 </body>
 </html>
