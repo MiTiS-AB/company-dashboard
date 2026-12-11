@@ -4,10 +4,10 @@
  <clipPath id="panel"><rect x="239" y="300" width="546" height="798" rx="24"/></clipPath>
  <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#071018" stop-opacity=".42"/><stop offset=".13" stop-color="#071018" stop-opacity=".12"/><stop offset=".48" stop-color="#fff" stop-opacity=".10"/><stop offset=".86" stop-color="#071018" stop-opacity=".08"/><stop offset="1" stop-color="#071018" stop-opacity=".38"/></linearGradient>
  <linearGradient id="vertical" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".08" stop-color="#fff" stop-opacity=".04"/><stop offset=".82" stop-color="#071018" stop-opacity=".03"/><stop offset="1" stop-color="#071018" stop-opacity=".28"/></linearGradient>
- <pattern id="texture" width="1" height="1"><pattern id="tex" width="190" height="170" patternUnits="userSpaceOnUse"><path d="M-20 95 C10 15 90 8 125 45 S170 125 220 65 M-10 145 C35 80 80 80 115 115 S165 185 205 125" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="18" stroke-linecap="round"/><path d="M-20 110 C10 30 90 23 125 60 S170 140 220 80 M-10 160 C35 95 80 95 115 130 S165 200 205 140" fill="none" stroke="#17071c" stroke-opacity=".22" stroke-width="12" stroke-linecap="round"/><ellipse cx="70" cy="78" rx="18" ry="10" fill="#100817" opacity=".18"/><ellipse cx="65" cy="73" rx="12" ry="6" fill="#fff" opacity=".16"/></pattern></pattern>
+ <pattern id="tex" width="190" height="170" patternUnits="userSpaceOnUse"><path d="M-20 95 C10 15 90 8 125 45 S170 125 220 65 M-10 145 C35 80 80 80 115 115 S165 185 205 125" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="18" stroke-linecap="round"/><path d="M-20 110 C10 30 90 23 125 60 S170 140 220 80 M-10 160 C35 95 80 95 115 130 S165 200 205 140" fill="none" stroke="#17071c" stroke-opacity=".22" stroke-width="12" stroke-linecap="round"/><ellipse cx="70" cy="78" rx="18" ry="10" fill="#100817" opacity=".18"/><ellipse cx="65" cy="73" rx="12" ry="6" fill="#fff" opacity=".16"/></pattern>
 </defs>
 <g clip-path="url(#panel)">
- <rect x="239" y="300" width="546" height="798" fill="url(#texture)"/>
+ <rect x="239" y="300" width="546" height="798" fill="url(#tex)"/>
  <g fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="12"><path d="M280 500 Q350 420 430 500 T590 500 T750 500"/><path d="M270 900 Q350 820 430 900 T590 900 T750 900"/></g>
  <rect x="239" y="300" width="546" height="798" fill="url(#edge)"/>
  <rect x="239" y="300" width="546" height="798" fill="url(#vertical)"/>
