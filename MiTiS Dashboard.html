@@ -551,7 +551,7 @@ function ownerRenderBookcaseBook(){
  books.forEach((book,index)=>{
   const material=ownerNormalizeBookMaterial(book.material||'linen-natural');
   const hit=document.createElement('button');hit.type='button';hit.className='owner-bookcase-book-hit';hit.dataset.bookId=book.id;hit.dataset.bookIndex=String(index+1);hit.dataset.material=material;hit.dataset.important=String(!!book.important);hit.dataset.styled='true';ownerApplyBookSlot(hit,index,book.id);hit.setAttribute('aria-label','Öppna '+(book.title||'bok'));hit.title='';
-  const art=document.createElement('img');art.className='owner-bookcase-book-art';art.src='assets/book-1.png';art.alt='';art.setAttribute('aria-hidden','true');
+  const art=document.createElement('img');art.className='owner-bookcase-book-art';art.src=book.image||('assets/book-'+(index+1)+'.png');art.onerror=()=>{art.onerror=null;art.src='assets/book-1.png'};art.alt='';art.setAttribute('aria-hidden','true');
   const texture=document.createElement('img');texture.className='owner-bookcase-book-texture';texture.src='assets/book-material-'+material+'.svg';texture.alt='';texture.setAttribute('aria-hidden','true');const maskSlot=state.ownerBookMaterialSlots&&(state.ownerBookMaterialSlots[book.id]||state.ownerBookMaterialSlots[index]);if(maskSlot){texture.style.left=Number(maskSlot.left)+'%';texture.style.top=Number(maskSlot.top)+'%';texture.style.width=Number(maskSlot.width)+'%';texture.style.height=Number(maskSlot.height)+'%';}
   const card=document.createElement('div');card.className='owner-book-hovercard';card.setAttribute('role','tooltip');
   const eyebrow=document.createElement('span');eyebrow.className='owner-book-hover-eyebrow';eyebrow.textContent='PERSONLIGT BIBLIOTEK';
