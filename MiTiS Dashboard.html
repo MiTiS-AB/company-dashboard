@@ -457,7 +457,7 @@ button,input,textarea,select{font:inherit}button{color:inherit}.topbar{min-heigh
 <style id="owner-book-material-library-v280">
 .owner-bookcase-object{z-index:5!important}.owner-bookcase-books{z-index:6!important}
 .owner-bookcase-book-art{z-index:0!important}
-.owner-bookcase-book-texture{position:absolute!important;z-index:2!important;left:0;top:0;width:100%;height:100%;display:block!important;object-fit:fill!important;pointer-events:none!important;opacity:1!important;filter:none!important}
+.owner-bookcase-book-texture{position:absolute!important;z-index:2!important;left:0!important;top:0!important;width:100%!important;height:100%!important;display:block!important;object-fit:fill!important;pointer-events:none!important;opacity:1!important;filter:none!important;-webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important;-webkit-mask-size:100% 100%!important;mask-size:100% 100%!important}
 .owner-bookcase-book-hit .owner-book-hovercard{z-index:12!important}
 .owner-bookcase-book-hit:hover,.owner-bookcase-book-hit:focus-visible{z-index:20!important}
 .owner-bookcase-book-hit:hover .owner-book-hovercard,.owner-bookcase-book-hit:focus-visible .owner-book-hovercard{z-index:30!important}
@@ -559,20 +559,52 @@ const ownerBookMaterialAssetFiles={
  'playdoh-snorgreen':'playdoh-snorgreen','playdoh-alienpurple':'playdoh-alienpurple','playdoh-laserred':'playdoh-laserred'
 };
 function ownerBookMaterialAssetPath(material){const key=ownerNormalizeBookMaterial(material);return 'assets/book-materials/book-material-'+(ownerBookMaterialAssetFiles[key]||'linen-natural')+'.webp'}
+/* Skapa materialmask från den ljusa, neutrala ytan i respektive bokillustration.
+   Därmed följer materialet automatiskt modellens egna rundningar, lutning och proportioner. */
+function ownerApplyBookMaterialMask(art,texture,index){
+ if(!art||!texture||!art.naturalWidth||!art.naturalHeight)return;
+ try{
+  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});
+  if(!ctx)throw new Error('Canvas saknas');
+  canvas.width=art.naturalWidth;canvas.height=art.naturalHeight;ctx.drawImage(art,0,0);
+  const pixels=ctx.getImageData(0,0,canvas.width,canvas.height),data=pixels.data,mask=document.createElement('canvas'),mctx=mask.getContext('2d');
+  mask.width=canvas.width;mask.height=canvas.height;
+  const output=mctx.createImageData(mask.width,mask.height);let matched=0;
+  for(let i=0;i<data.length;i+=4){
+   const red=data[i],green=data[i+1],blue=data[i+2],sourceAlpha=data[i+3];
+   const brightest=Math.max(red,green,blue),darkest=Math.min(red,green,blue),chroma=brightest-darkest;
+   const isMaterialField=sourceAlpha>24&&red>178&&green>164&&blue>142&&chroma<78&&(red-green)<48&&(green-blue)<58;
+   if(isMaterialField){output.data[i]=255;output.data[i+1]=255;output.data[i+2]=255;output.data[i+3]=sourceAlpha;matched++;}
+  }
+  if(matched<canvas.width*canvas.height*.025)throw new Error('Ingen tydlig ljus materialyta hittades');
+  mctx.putImageData(output,0,0);
+  const maskUrl='url("'+mask.toDataURL('image/png')+'")';
+  texture.style.left='0';texture.style.top='0';texture.style.width='100%';texture.style.height='100%';
+  texture.style.webkitMaskImage=maskUrl;texture.style.maskImage=maskUrl;
+  texture.dataset.maskSource='book-art';
+ }catch(error){
+  /* Reservprofil om en extern bild inte tillåter pixelavläsning. */
+  texture.style.webkitMaskImage='none';texture.style.maskImage='none';
+  const fallback=index===0?{left:23,top:19,width:54,height:53,radius:5}:{left:21,top:18,width:58,height:56,radius:7};
+  texture.style.left=fallback.left+'%';texture.style.top=fallback.top+'%';texture.style.width=fallback.width+'%';texture.style.height=fallback.height+'%';
+  texture.style.borderRadius=fallback.radius+'%';
+  texture.dataset.maskSource='fallback-book-'+(index+1);
+ }
+}
 function ownerRenderBookcaseBook(){
  const books=(ownerSessionDoc?.books||[]).slice(0,4),host=document.getElementById('ownerBookcaseBookHit');if(!host)return;host.replaceChildren();
  books.forEach((book,index)=>{
   const material=ownerNormalizeBookMaterial(book.material||'linen-natural');
   const hit=document.createElement('button');hit.type='button';hit.className='owner-bookcase-book-hit';hit.dataset.bookId=book.id;hit.dataset.bookIndex=String(index+1);hit.dataset.material=material;hit.dataset.important=String(!!book.important);hit.dataset.styled='true';ownerApplyBookSlot(hit,index,book.id);hit.setAttribute('aria-label','Öppna '+(book.title||'bok'));hit.title='';
-  const art=document.createElement('img');art.className='owner-bookcase-book-art';art.src=book.image||('assets/book-'+(index+1)+'.png');art.onerror=()=>{art.onerror=null;art.src='assets/book-1.png'};art.alt='';art.setAttribute('aria-hidden','true');
-  const texture=document.createElement('img');texture.className='owner-bookcase-book-texture';texture.src=ownerBookMaterialAssetPath(material);texture.onerror=()=>{texture.onerror=null;texture.src=ownerBookMaterialAssetPath('linen-natural')};texture.alt='';texture.setAttribute('aria-hidden','true');const maskSlot=state.ownerBookMaterialSlots&&(state.ownerBookMaterialSlots[book.id]||state.ownerBookMaterialSlots[index]);if(maskSlot){texture.style.left=Number(maskSlot.left)+'%';texture.style.top=Number(maskSlot.top)+'%';texture.style.width=Number(maskSlot.width)+'%';texture.style.height=Number(maskSlot.height)+'%';}
+  const art=document.createElement('img');art.className='owner-bookcase-book-art';art.alt='';art.setAttribute('aria-hidden','true');art.onload=()=>ownerApplyBookMaterialMask(art,texture,index);art.onerror=()=>{art.onerror=null;art.src='assets/book-1.png'};
+  const texture=document.createElement('img');texture.className='owner-bookcase-book-texture';texture.src=ownerBookMaterialAssetPath(material);texture.onerror=()=>{texture.onerror=null;texture.src=ownerBookMaterialAssetPath('linen-natural')};texture.alt='';texture.setAttribute('aria-hidden','true');
   const card=document.createElement('div');card.className='owner-book-hovercard';card.setAttribute('role','tooltip');
   const eyebrow=document.createElement('span');eyebrow.className='owner-book-hover-eyebrow';eyebrow.textContent='PERSONLIGT BIBLIOTEK';
   const title=document.createElement('strong');title.textContent=book.title||'Namnlös bok';
   const summary=document.createElement('span');summary.textContent=book.subtitle||((book.body||'').trim().slice(0,150))||'En bok i ditt personliga bibliotek.';
   const meta=document.createElement('small');meta.textContent=book.lastOpened?'Senast öppnad · '+ownerFormatDate(book.lastOpened):'Inte öppnad ännu';
   const hint=document.createElement('span');hint.className='owner-book-hover-hint';hint.textContent='Klicka på boken för att läsa';
-  card.append(eyebrow,title,summary,meta,hint);hit.append(art,texture,card);host.append(hit);
+  card.append(eyebrow,title,summary,meta,hint);hit.append(art,texture,card);art.src=book.image||('assets/book-'+(index+1)+'.png');host.append(hit);
  });
  if(books.length){state.ownerBookSlots=state.ownerBookSlots||{};state.ownerBookSlots[0]=ownerGetBookSlot(0);save();}
 }
