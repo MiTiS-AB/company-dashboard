@@ -712,10 +712,16 @@ document.getElementById('ownerBookPlacementAdjust')?.addEventListener('click',ow
 let ownerBookLayoutAdjusting=false,ownerBookLayoutOriginal=null,ownerBookLayoutActive=null;
 function ownerUpdateBookLayoutButton(){
  const button=document.getElementById('ownerBookLayoutAdjust');
- if(button)button.hidden=!!state.ownerBookLayoutLocked||ownerBookLayoutAdjusting;
+ if(button){
+  button.hidden=ownerBookLayoutAdjusting;
+  button.textContent=state.ownerBookLayoutLocked?'Ändra bokplacering igen':'Justera bokplacering';
+  button.title=state.ownerBookLayoutLocked?'Öppna placeringen för en ny justering':'Flytta och ändra storlek på bok 2–4';
+  button.style.setProperty('display',ownerBookLayoutAdjusting?'none':'inline-flex','important');
+ }
 }
 function ownerStartBookLayoutAdjust(){
- if(state.ownerBookLayoutLocked){ownerStatus('Bokplaceringarna är låsta.');return;}
+ /* Ett tidigare bekräftat läge ska inte göra placeringen permanent oåtkomlig. */
+ state.ownerBookLayoutLocked=false;
  const books=(ownerSessionDoc?.books||[]).slice(0,4);
  if(books.length<2){ownerStatus('Skapa bok 2–4 innan du justerar deras placering.');return;}
  const object=document.getElementById('ownerBookcaseObject'),host=document.getElementById('ownerBookcaseBookHit');
