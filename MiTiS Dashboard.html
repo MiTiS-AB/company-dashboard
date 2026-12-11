@@ -1389,5 +1389,20 @@ window.addEventListener('pageshow',ownerTryRestoreSession);restoreNotesWidget();
 .owner-office-scene #ownerPanelClose.owner-office-door{top:14px!important;right:28px!important;bottom:auto!important;left:auto!important;z-index:40!important}
 .owner-office-scene .owner-office-layer-control{top:auto!important;right:28px!important;bottom:14px!important;left:auto!important;z-index:33!important}
 </style>
+
+<style id="owner-bookcase-remove-book-drop-shadows-v263">
+/* v2.63 — remove the detached shadow beneath book artwork; retain the book's own rendered highlights and texture. */
+.owner-bookcase-book-hit,
+.owner-bookcase-book-hit .owner-bookcase-book-art{
+  filter:none!important;
+  box-shadow:none!important;
+}
+.owner-bookcase-book-hit .owner-bookcase-contact-shadow{
+  display:none!important;
+  visibility:hidden!important;
+  opacity:0!important;
+  filter:none!important;
+}
+</style>
 </body>
 </html>
