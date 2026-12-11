@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1536" viewBox="0 0 1024 1536">
+<defs>
+ <clipPath id="panel"><rect x="239" y="300" width="546" height="798" rx="24"/></clipPath>
+ <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#071018" stop-opacity=".42"/><stop offset=".13" stop-color="#071018" stop-opacity=".12"/><stop offset=".48" stop-color="#fff" stop-opacity=".10"/><stop offset=".86" stop-color="#071018" stop-opacity=".08"/><stop offset="1" stop-color="#071018" stop-opacity=".38"/></linearGradient>
+ <linearGradient id="vertical" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".08" stop-color="#fff" stop-opacity=".04"/><stop offset=".82" stop-color="#071018" stop-opacity=".03"/><stop offset="1" stop-color="#071018" stop-opacity=".28"/></linearGradient>
+ <pattern id="texture" width="1" height="1"><pattern id="tex" width="92" height="84" patternUnits="userSpaceOnUse"><path d="M4 13 Q24 3 35 17 T65 13 M12 56 Q27 42 39 55 T83 48 M52 4 L47 29 L62 39 L55 67 M3 78 L18 65 L31 78" fill="none" stroke="#fff1d2" stroke-opacity=".27" stroke-width="2.5"/><path d="M4 16 Q24 6 35 20 T65 16 M12 59 Q27 45 39 58 T83 51 M55 7 L50 32 L65 42 L58 70 M6 81 L21 68 L34 81" fill="none" stroke="#160b07" stroke-opacity=".42" stroke-width="4"/><g fill="#fff" opacity=".12"><circle cx="18" cy="31" r="1.5"/><circle cx="76" cy="25" r="1.2"/><circle cx="34" cy="73" r="1.4"/></g></pattern></pattern>
+</defs>
+<g clip-path="url(#panel)">
+ <rect x="239" y="300" width="546" height="798" fill="url(#texture)"/>
+ <path d="M260 420 Q350 365 445 430 T700 410 M270 690 Q390 620 485 680 T760 655 M280 920 Q390 850 500 905 T760 880" fill="none" stroke="#120905" stroke-opacity=".32" stroke-width="8"/>
+ <rect x="239" y="300" width="546" height="798" fill="url(#edge)"/>
+ <rect x="239" y="300" width="546" height="798" fill="url(#vertical)"/>
+ <path d="M250 315 Q512 295 774 315" fill="none" stroke="#fff" stroke-opacity=".20" stroke-width="8"/>
+ <path d="M250 1080 Q512 1100 774 1080" fill="none" stroke="#071018" stroke-opacity=".22" stroke-width="12"/>
+</g></svg>
