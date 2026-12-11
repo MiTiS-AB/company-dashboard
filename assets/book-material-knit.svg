@@ -4,10 +4,10 @@
  <clipPath id="panel"><rect x="239" y="300" width="546" height="798" rx="24"/></clipPath>
  <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#071018" stop-opacity=".42"/><stop offset=".13" stop-color="#071018" stop-opacity=".12"/><stop offset=".48" stop-color="#fff" stop-opacity=".10"/><stop offset=".86" stop-color="#071018" stop-opacity=".08"/><stop offset="1" stop-color="#071018" stop-opacity=".38"/></linearGradient>
  <linearGradient id="vertical" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".08" stop-color="#fff" stop-opacity=".04"/><stop offset=".82" stop-color="#071018" stop-opacity=".03"/><stop offset="1" stop-color="#071018" stop-opacity=".28"/></linearGradient>
- <pattern id="texture" width="1" height="1"><pattern id="tex" width="120" height="150" patternUnits="userSpaceOnUse"><path d="M8 -10 C8 20 42 25 42 55 C42 83 8 85 8 115 C8 140 42 145 42 165 M72 -10 C72 20 108 25 108 55 C108 83 72 85 72 115 C72 140 108 145 108 165" fill="none" stroke="#071018" stroke-opacity=".38" stroke-width="19"/><path d="M0 -10 C0 20 34 25 34 55 C34 83 0 85 0 115 C0 140 34 145 34 165 M64 -10 C64 20 100 25 100 55 C100 83 64 85 64 115 C64 140 100 145 100 165" fill="none" stroke="#fff" stroke-opacity=".34" stroke-width="13"/><path d="M16 -10 C16 20 50 25 50 55 C50 83 16 85 16 115 C16 140 50 145 50 165" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="4"/></pattern></pattern>
+ <pattern id="tex" width="120" height="150" patternUnits="userSpaceOnUse"><path d="M8 -10 C8 20 42 25 42 55 C42 83 8 85 8 115 C8 140 42 145 42 165 M72 -10 C72 20 108 25 108 55 C108 83 72 85 72 115 C72 140 108 145 108 165" fill="none" stroke="#071018" stroke-opacity=".38" stroke-width="19"/><path d="M0 -10 C0 20 34 25 34 55 C34 83 0 85 0 115 C0 140 34 145 34 165 M64 -10 C64 20 100 25 100 55 C100 83 64 85 64 115 C64 140 100 145 100 165" fill="none" stroke="#fff" stroke-opacity=".34" stroke-width="13"/><path d="M16 -10 C16 20 50 25 50 55 C50 83 16 85 16 115 C16 140 50 145 50 165" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="4"/></pattern>
 </defs>
 <g clip-path="url(#panel)">
- <rect x="239" y="300" width="546" height="798" fill="url(#texture)"/>
+ <rect x="239" y="300" width="546" height="798" fill="url(#tex)"/>
  <path d="M255 310 V1090 M770 310 V1090" stroke="#fff" stroke-opacity=".15" stroke-width="7"/>
  <rect x="239" y="300" width="546" height="798" fill="url(#edge)"/>
  <rect x="239" y="300" width="546" height="798" fill="url(#vertical)"/>
