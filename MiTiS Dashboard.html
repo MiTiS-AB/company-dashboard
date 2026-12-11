@@ -477,6 +477,43 @@ button,input,textarea,select{font:inherit}button{color:inherit}.topbar{min-heigh
 .owner-book-placement-resize{position:absolute!important;right:-8px!important;bottom:-8px!important;z-index:10003!important;width:18px!important;height:18px!important;border:2px solid #fff4d8!important;border-radius:4px!important;background:#c99d50!important;box-shadow:0 2px 6px #0009!important;cursor:nwse-resize!important;pointer-events:auto!important}
 @media(max-width:700px){#ownerBookForm .owner-book-material-category{grid-template-columns:1fr!important;gap:5px!important}.owner-book-placement-toolbar{top:-68px!important;flex-wrap:wrap!important;justify-content:center!important}}
 </style>
+
+<style id="owner-book-hovercard-glow-v281">
+/* Hoverkortet ligger ovanför boken och visas först vid hover/fokus. */
+.owner-bookcase-book-hit{isolation:isolate!important}
+.owner-bookcase-book-hit .owner-book-hovercard{
+ position:absolute!important;left:50%!important;bottom:calc(100% + 13px)!important;top:auto!important;right:auto!important;
+ transform:translate(-50%,8px)!important;display:flex!important;flex-direction:column!important;gap:7px!important;
+ width:min(270px,calc(100vw - 32px))!important;max-width:270px!important;min-width:190px!important;
+ padding:14px 16px!important;border:1px solid rgba(255,235,194,.58)!important;border-radius:12px!important;
+ background:linear-gradient(145deg,rgba(35, thirty, 24,.97),rgba(12,22,22,.98))!important;
+ background:linear-gradient(145deg,rgba(48,39,29,.97),rgba(12,22,22,.98))!important;
+ box-shadow:0 12px 32px rgba(0,0,0,.62),0 0 18px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.12)!important;
+ text-align:left!important;white-space:normal!important;opacity:0!important;visibility:hidden!important;
+ pointer-events:none!important;transition:opacity .18s ease,transform .18s ease,visibility .18s ease!important;
+}
+.owner-bookcase-book-hit:hover .owner-book-hovercard,
+.owner-bookcase-book-hit:focus-visible .owner-book-hovercard{
+ opacity:1!important;visibility:visible!important;transform:translate(-50%,0)!important
+}
+.owner-bookcase-book-hit:hover .owner-bookcase-book-art,
+.owner-bookcase-book-hit:focus-visible .owner-bookcase-book-art,
+.owner-bookcase-book-hit:hover .owner-bookcase-book-texture,
+.owner-bookcase-book-hit:focus-visible .owner-bookcase-book-texture{
+ filter:drop-shadow(0 0 3px rgba(255,255,255,.98)) drop-shadow(0 0 7px rgba(255,255,255,.82)) drop-shadow(0 0 13px rgba(255,255,255,.5))!important;
+}
+.owner-bookcase-book-hit:hover .owner-bookcase-book-art,
+.owner-bookcase-book-hit:focus-visible .owner-bookcase-book-art{z-index:3!important}
+.owner-bookcase-book-hit:hover .owner-bookcase-book-texture,
+.owner-bookcase-book-hit:focus-visible .owner-bookcase-book-texture{z-index:4!important}
+@media(max-width:700px){
+ .owner-bookcase-book-hit .owner-book-hovercard{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .owner-bookcase-book-hit .owner-book-hovercard{transition:none!important}
+}
+</style>
+
 </head>
 <body>
 <header class="topbar"><div class="brand"><div class="brand-title">MiTiS</div></div><nav class="owner-dock" aria-label="Personliga ytor"><button class="owner-dock-btn" type="button" data-owner="Lowe Flemström">Lowe Flemström</button><button class="owner-dock-btn" type="button" data-owner="Niclas Walter">Niclas Walter</button></nav>
