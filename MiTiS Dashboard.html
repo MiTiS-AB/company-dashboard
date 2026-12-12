@@ -580,13 +580,13 @@ function ownerInitBookcaseDrag(){
   if(event.button!==0||activeDrag||resizeMode)return;
   const rect=ownerBookcaseObject.getBoundingClientRect(),sceneBounds=scene.getBoundingClientRect();
   activeDrag={pointerId:event.pointerId,startX:event.clientX,startY:event.clientY,left:rect.left-sceneBounds.left,top:rect.top-sceneBounds.top,moved:false};
-  try{ownerBookcaseObject.setPointerCapture(event.pointerId)}catch{}
  });
  ownerBookcaseObject.addEventListener('pointermove',event=>{
   if(!activeDrag||event.pointerId!==activeDrag.pointerId)return;
   const dx=event.clientX-activeDrag.startX,dy=event.clientY-activeDrag.startY;
   if(!activeDrag.moved&&Math.hypot(dx,dy)<4)return;
   activeDrag.moved=true;
+  try{if(!ownerBookcaseObject.hasPointerCapture(event.pointerId))ownerBookcaseObject.setPointerCapture(event.pointerId)}catch{}
   const position=clampPosition(activeDrag.left+dx,activeDrag.top+dy);
   ownerBookcaseObject.style.left=Math.round(position.x)+'px';
   ownerBookcaseObject.style.top=Math.round(position.y)+'px';
