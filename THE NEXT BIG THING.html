@@ -353,25 +353,30 @@ function requestNewGame(){if(newGameConfirmations[roomView])return;newGameConfir
 function switchRoom(i){if(!state)return;roomView=i;selected=[];render();$('roomApple').classList.toggle('active',i===0);$('roomMicrosoft').classList.toggle('active',i===1);updateNewGameConfirmation()}
 function startNewGame(){newGameConfirmations=[false,false];state=newState();roomView=0;selected=[];pendingPair=null;marketQueue=[];if(advanced)state.supply=state.marketDeck.splice(0,3);log("Nytt "+(advanced?"avancerat":"enkelt")+" spel startat.");render();updateNewGameConfirmation()}
 function chooseMarket(i){const p=marketQueue[0]||state.players[state.active];if(state.phase!=="market"||roomView!==state.players.indexOf(p))return;const c=state.supply.splice(i,1)[0];if(!c)return;const replacement=state.marketDeck.pop();if(replacement)state.supply.splice(i,0,replacement);if(c.kind==="ongoing")p.market.push(c);state.marketDiscard.push(c);log(p.name+" tog "+c.name+".");resolveSpecial(c,p);marketQueue.shift();state.phase=marketQueue.length?"market":"end";render()}
-function resolveSpecial(c,p){const opponent=state.players[1-state.players.indexOf(p)];const pick=(arr,label)=>{if(!arr.length)return -1;const answer=prompt(label+"\\n"+arr.map((x,i)=>(i+1)+". "+x).join("\\n"));const n=Number(answer);return Number.isInteger(n)&&n>=1&&n<=arr.length?n-1:-1};const recruit=n=>{p.Employees.push(n);const m=move(p,n);log(p.name+" rekryterade "+n+" via "+c.name+".");if(m.steps){const old=p.pos-m.steps;p.pos=((p.home+p.progress)%14+14)%14;marketLanding(p,old,p.pos,m.steps);}};
-if(c.id==="tracking"){const old=p.pos;p.progress++;p.pos=((p.home+p.progress)%14+14)%14;log("PREDICTIVE TRACKING: +1 steg.");marketLanding(p,old,p.pos,1);}
-if(c.id==="youngtalent"){const n=state.deck.pop();if(n)recruit(n);else log("Talent Scout is empty.");}
-if(c.id==="branch"){const i=p.hand.indexOf("THE SECRETARY");if(i>=0){p.hand.splice(i,1);recruit("THE SECRETARY");draw(p);}else log("BRANCH OFFICE: THE SECRETARY saknas på handen.");}
-if(c.id==="offbooks"){const opts=p.hand.filter(n=>!p.Employees.includes(n));const i=pick(opts,"OFF-BOOKS HIRE – välj Talent");if(i>=0){const n=opts[i];p.hand.splice(p.hand.indexOf(n),1);recruit(n);draw(p);}}
-if(c.id==="redeployment"){const i=pick(p.Employees,"REDEPLOYMENT – välj Talent att ta tillbaka");if(i>=0){const n=p.Employees.splice(i,1)[0];p.hand.push(n);if(confirm("Rekrytera "+n+" omedelbart igen?")){p.hand.splice(p.hand.indexOf(n),1);recruit(n);draw(p);}}}
-if(c.id==="poaching"){const i=pick(opponent.Employees,"TALENT POACHING – välj motståndarens Talent");if(i>=0)p.hand.push(opponent.Employees.splice(i,1)[0]);}
-if(c.id==="twins"){const opts=[...new Set(p.hand.filter(n=>p.hand.filter(x=>x===n).length>=2))];const i=pick(opts,"TWIN TALENTS – välj ett par");if(i>=0){const n=opts[i];p.hand.splice(p.hand.indexOf(n),1);recruit(n);}}
-if(c.id==="collapse"){
- const retired={};
- state.players.forEach(player=>{player.Employees.forEach(name=>retired[name]=(retired[name]||0)+1);player.Employees=[];});
- Object.entries(retired).forEach(([name,count])=>{
-  let left=count;
-  for(let i=state.deck.length-1;i>=0&&left>0;i--)if(state.deck[i]===name){state.deck.splice(i,1);left--;}
-  for(const player of state.players)for(let i=player.hand.length-1;i>=0&&left>0;i--)if(player.hand[i]===name){player.hand.splice(i,1);left--;}
-  state.retired[name]=(state.retired[name]||0)+count;
- });
- log("CORPORATE COLLAPSE: befintliga Talents togs bort permanent från spelet.");
-}
+function resolveSpecial(c,p){
+ const opponent=state.players[1-state.players.indexOf(p)];
+ let unavailable=false;
+ const pick=(arr,label)=>{if(!arr.length)return -1;const answer=prompt(label+"\\n"+arr.map((x,i)=>(i+1)+". "+x).join("\\n"));const n=Number(answer);return Number.isInteger(n)&&n>=1&&n<=arr.length?n-1:-1};
+ const recruit=n=>{p.Employees.push(n);const m=move(p,n);log(p.name+" rekryterade "+n+" via "+c.name+".");if(m.steps){const old=p.pos-m.steps;p.pos=((p.home+p.progress)%14+14)%14;marketLanding(p,old,p.pos,m.steps);}};
+ if(c.id==="tracking"){const old=p.pos;p.progress++;p.pos=((p.home+p.progress)%14+14)%14;log("PREDICTIVE TRACKING: +1 steg.");marketLanding(p,old,p.pos,1);}
+ if(c.id==="youngtalent"){const n=state.deck.pop();if(n)recruit(n);else unavailable=true;}
+ if(c.id==="branch"){const i=p.hand.indexOf("THE SECRETARY");if(i>=0){p.hand.splice(i,1);recruit("THE SECRETARY");draw(p);}else unavailable=true;}
+ if(c.id==="offbooks"){const opts=p.hand.filter(n=>!p.Employees.includes(n));const i=pick(opts,"OFF-BOOKS HIRE – välj Talent");if(i>=0){const n=opts[i];p.hand.splice(p.hand.indexOf(n),1);recruit(n);draw(p);}else unavailable=true;}
+ if(c.id==="redeployment"){const i=pick(p.Employees,"REDEPLOYMENT – välj Talent att ta tillbaka");if(i>=0){const n=p.Employees.splice(i,1)[0];p.hand.push(n);if(confirm("Rekrytera "+n+" omedelbart igen?")){p.hand.splice(p.hand.indexOf(n),1);recruit(n);draw(p);}}else unavailable=true;}
+ if(c.id==="poaching"){const i=pick(opponent.Employees,"TALENT POACHING – välj motståndarens Talent");if(i>=0)p.hand.push(opponent.Employees.splice(i,1)[0]);else unavailable=true;}
+ if(c.id==="twins"){const opts=[...new Set(p.hand.filter(n=>p.hand.filter(x=>x===n).length>=2))];const i=pick(opts,"TWIN TALENTS – välj ett par");if(i>=0){const n=opts[i];p.hand.splice(p.hand.indexOf(n),1);recruit(n);}else unavailable=true;}
+ if(c.id==="collapse"){
+  const retired={};
+  state.players.forEach(player=>{player.Employees.forEach(name=>retired[name]=(retired[name]||0)+1);player.Employees=[];});
+  Object.entries(retired).forEach(([name,count])=>{
+   let left=count;
+   for(let i=state.deck.length-1;i>=0&&left>0;i--)if(state.deck[i]===name){state.deck.splice(i,1);left--;}
+   for(const player of state.players)for(let i=player.hand.length-1;i>=0&&left>0;i--)if(player.hand[i]===name){player.hand.splice(i,1);left--;}
+   state.retired[name]=(state.retired[name]||0)+count;
+  });
+  log("CORPORATE COLLAPSE: befintliga Talents togs bort permanent från spelet.");
+ }
+ if(unavailable)log(c.name+": no eligible Talent or target available; no effect.");
 }
 function showRules(){
  $("dialog").innerHTML=`
@@ -430,6 +435,7 @@ function showRules(){
     <li>Passing over a NEXT GEN space does not count.</li>
     <li>If an effect moves you onto another NEXT GEN space, finish the current effect before choosing another GAME CHANGER.</li>
     <li>If both players land on NEXT GEN during the same turn, the active player chooses and resolves their GAME CHANGER first.</li>
+    <li>If an INSTANT GAME CHANGER cannot be carried out because no eligible Talent or target is available, it has no effect and is still discarded. ONGOING effects remain in play and apply when their conditions are met.</li>
    </ul>
   </section>
   <section class="rules-section">
