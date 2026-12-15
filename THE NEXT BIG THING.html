@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>THE NEXT BIG THING — Agent Avenue</title>
+<style>
+:root{color-scheme:dark;--bg:#101c24;--panel:#1b303a;--panel2:#243e49;--line:#46616c;--text:#edf5f5;--muted:#a9bec4;--gold:#e7c982;--blue:#6db8df;--red:#e58b83;--green:#8bc9a2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#345767,var(--bg) 65%);color:var(--text);font:14px/1.45 system-ui,sans-serif}
+header{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:1px solid #ffffff20;background:#13242ddd;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}header a{color:var(--gold);text-decoration:none}h1{font:700 19px Georgia,serif;letter-spacing:.04em;margin:0}header small{color:var(--muted)}main{max-width:1450px;margin:auto;padding:18px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(320px,.9fr);gap:16px}
+.panel{background:linear-gradient(145deg,#203944,#172b34);border:1px solid #9dbcc322;border-radius:14px;padding:14px;box-shadow:0 12px 30px #0003;min-width:0}.panel h2{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
+.board-wrap{grid-column:1;grid-row:1}.right{grid-column:2;grid-row:1 / span 3;display:flex;flex-direction:column;gap:14px}.board{position:relative;max-width:760px;margin:10px auto 16px;aspect-ratio:1.32;background:linear-gradient(135deg,#d9e7d4,#8fb8a4 55%,#c9d6ad);border:9px solid #5b4530;border-radius:24px;box-shadow:inset 0 0 0 5px #ead8a8,0 8px 25px #0006;overflow:hidden;color:#17302d}
+.board:before{content:"";position:absolute;inset:13%;border:5px dashed #41665c;border-radius:18px;opacity:.8}.board:after{content:"OAKFIELD • AGENT AVENUE";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:700 clamp(14px,2.4vw,25px) Georgia,serif;color:#315b50;white-space:nowrap;letter-spacing:.08em;text-shadow:0 1px #fff8}
+.space{position:absolute;width:9%;height:13%;display:grid;place-items:center;border:2px solid #49675c;border-radius:10px;background:#f8edc9;color:#243b35;font-weight:800;box-shadow:0 3px 5px #1c322855;z-index:1}.space.market{background:#f1d38a;border-color:#976b2f}.space.home1{background:#4f9b72;color:white}.space.home2{background:#498cb7;color:white}
+.space .n{font-size:10px;opacity:.7}.space .token{position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);font-size:24px;filter:drop-shadow(0 2px 2px #0008);z-index:3}
+.board-center{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:36%;text-align:center;padding:10px;border-radius:12px;background:#f3e7c6dd;color:#29443d;box-shadow:0 4px 14px #0002}.board-center strong{font:700 clamp(12px,2vw,20px) Georgia,serif}.board-center p{font-size:11px;margin:5px 0}
+.statusline{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;color:var(--muted);font-size:12px}
+.controls{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid #83a9b555;background:#2c4b57;color:var(--text);border-radius:8px;padding:8px 11px;cursor:pointer}.btn:hover{background:#3a6371}.btn.primary{background:var(--gold);color:#25342e;border-color:var(--gold);font-weight:750}.btn:disabled{opacity:.35;cursor:not-allowed}
+.players{display:grid;grid-template-columns:1fr 1fr;gap:10px}.player{border:1px solid var(--line);border-radius:10px;padding:10px;background:#12263066}.player.active{border-color:var(--gold);box-shadow:0 0 0 1px #e7c98244}.player h3{margin:0 0 4px;font-size:13px}.player .score{font-size:12px;color:var(--muted)}.mini-cards{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.pill{font-size:10px;padding:3px 6px;border-radius:5px;background:#37525d;color:#eaf4f4}
+.hand{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.card{border:1px solid #b7c9bd;border-radius:9px;background:linear-gradient(145deg,#e9e5c9,#c4d9c5);color:#1b302d;padding:7px 6px;min-height:108px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between}.card.selected{outline:3px solid var(--gold);transform:translateY(-3px)}.card b{font:700 12px Georgia,serif}.card small{font-size:10px}.levels{display:flex;gap:3px}.levels span{background:#e5e9d9;border:1px solid #7f9a88;border-radius:4px;padding:2px 4px;font-weight:800;font-size:10px}.levels .win{background:#f2d879}.levels .lose{background:#333;color:white}
+.log{max-height:190px;overflow:auto;font-size:11px;color:#c2d2d6;display:flex;flex-direction:column;gap:5px}.log div{border-bottom:1px solid #ffffff12;padding-bottom:4px}
+.blackmarket{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.market-card{padding:9px;border:1px solid #b8a2d0;border-radius:8px;background:linear-gradient(145deg,#4a3c68,#263849);font-size:11px;min-height:82px}.market-card strong{display:block;color:#f2d9a1;margin-bottom:4px}.market-card small{color:#d0c8e3}.market-card button{margin-top:5px}
+.agent-table{width:100%;border-collapse:collapse;font-size:11px}.agent-table td,.agent-table th{padding:5px;border-bottom:1px solid #ffffff18;text-align:left}.agent-table th{color:var(--muted)}
+.modal{position:fixed;inset:0;background:#071219dd;display:grid;place-items:center;padding:16px;z-index:10}.modal[hidden]{display:none}.dialog{width:min(560px,100%);max-height:90vh;overflow:auto;background:#203944;border:1px solid #8eabb6;border-radius:14px;padding:18px}.dialog h2{margin-top:0;color:var(--gold)}select,input,textarea{background:#11242d;color:var(--text);border:1px solid var(--line);border-radius:7px;padding:8px;width:100%;margin:4px 0 10px}.muted{color:var(--muted);font-size:11px}
+@media(max-width:900px){main{grid-template-columns:1fr}.board-wrap,.right{grid-column:1;grid-row:auto}.right{display:grid;grid-template-columns:1fr}.board{aspect-ratio:1.15}.hand{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:520px){main{padding:9px}.panel{padding:10px}.players{grid-template-columns:1fr 1fr}.hand{grid-template-columns:repeat(2,minmax(0,1fr))}.card{min-height:90px}.board{aspect-ratio:1}.space{width:12%;height:12%}.board-center{width:48%}}
+</style>
+</head>
+<body>
+<header><a href="./MiTiS%20Dashboard.html">← MiTiS</a><div><h1>THE NEXT BIG THING</h1><small>AGENT AVENUE · Gemensamt spelrum</small></div><span style="margin-left:auto" id="modeLabel">Avancerat läge</span></header>
+<main>
+<section class="panel board-wrap">
+<h2>Spelplan · Oakfield</h2>
+<div class="statusline"><span id="turnLabel">Förbereder spel</span><span id="deckLabel">Agentkort: 38</span><span id="roundLabel">Runda 1</span></div>
+<div class="board" id="board"><div class="board-center"><strong>THE NEXT BIG THING</strong><p id="boardMessage">Rekrytera agenter. Förflytta dig. Fånga motståndaren.</p></div></div>
+<div class="players" id="players"></div>
+<div class="controls" style="margin-top:12px"><button class="btn primary" id="setupBtn">Nytt spel</button><button class="btn" id="modeBtn">Växla enkelt/avancerat</button><button class="btn" id="rulesBtn">Regler</button></div>
+</section>
+<div class="right">
+<section class="panel"><h2>Turens steg</h2><div id="phaseText">Starta ett nytt spel.</div><div id="phaseControls" class="controls" style="margin-top:10px"></div></section>
+<section class="panel"><h2>Agentkort på hand</h2><div id="hands"></div></section>
+<section class="panel"><h2>Black market · Avancerat</h2><div class="statusline"><span id="marketDeckLabel">15 kort i leken</span><span id="marketDiscardLabel">0 använda</span></div><div id="marketSupply" class="blackmarket" style="margin-top:8px"></div><p class="muted">Landar en markör exakt på en svart marknadsruta väljer spelaren ett synligt kort. Omedelbara effekter löses och kastas; pågående effekter ligger kvar.</p><div id="ongoing"></div></section>
+<section class="panel"><h2>Spellogg</h2><div class="log" id="log"></div></section>
+</div>
+<section class="panel"><h2>Agenternas nivåvärden</h2><table class="agent-table"><thead><tr><th>Agentkort</th><th>1 kort</th><th>2 kort</th><th>3+ kort</th></tr></thead><tbody id="agentReference"></tbody></table></section>
+</main>
+<div class="modal" id="modal" hidden><div class="dialog" id="dialog"></div></div>
+<script>
+const AGENTS=[
+{name:"Double Agent",values:[-1,6,-1],qty:6,color:"#6caa91"},
+{name:"Enforcer",values:[1,2,3],qty:6,color:"#9870b6"},
+{name:"Codebreaker",values:[0,0,"WIN"],qty:6,color:"#4e9bb8"},
+{name:"Saboteur",values:[-1,-1,-2],qty:6,color:"#bd6260"},
+{name:"Daredevil",values:[2,3,"LOSE"],qty:6,color:"#d77c74"},
+{name:"Sentinel",values:[0,2,6],qty:6,color:"#6a9c87"},
+{name:"Sidekick",values:[4,null,null],qty:1,color:"#8eaf80"},
+{name:"Mole",values:[-3,null,null],qty:1,color:"#a75c83"}
+];
+const BLACK_MARKET=[
+{name:"Black Market 01",kind:"instant",text:"Effekttext saknas i tillgängligt regelboksunderlag."},
+{name:"Black Market 02",kind:"ongoing",text:"Effekttext saknas i tillgängligt regelboksunderlag."},
+{name:"Black Market 03",kind:"instant",text:"Effekttext saknas i tillgängligt regelboksunderlag."},
+{name:"Black Market 04",kind:"ongoing",text:"Effekttext saknas i tillgängligt regelboksunderlag."},
+{name:"Black Market 05",kind:"instant",text:"Effekttext saknas i tillgängligt regelboksunderlag."},
+{name:"Black Market 06",kind:"ongoing",text:"Effekttext saknas i tillgängligt regelboksunderlag."},
+{name:"Black Market 07",kind:"instant",text:"Effekttext saknas i tillgängligt regelboksunderlag."},
+{name:"Black Market 08",kind:"ongoing",text:"Effekttext saknas i tillgängligt regelboksunderlag."},
+{name:"Black Market 09",kind:"instant",text:"Effekttext saknas i tillgängligt regelboksunderlag."},
+{name:"Black Market 10",kind:"ongoing",text:"Effekttext saknas i tillgängligt regelboksunderlag."},
+{name:"Black Market 11",kind:"instant",text:"Effekttext saknas i tillgängligt regelboksunderlag."},
+{name:"Black Market 12",kind:"ongoing",text:"Effekttext saknas i tillgängligt regelboksunderlag."},
+{name:"Black Market 13",kind:"instant",text:"Effekttext saknas i tillgängligt regelboksunderlag."},
+{name:"Black Market 14",kind:"ongoing",text:"Effekttext saknas i tillgängligt regelboksunderlag."},
+{name:"Black Market 15",kind:"instant",text:"Effekttext saknas i tillgängligt regelboksunderlag."}
+];
+const $=id=>document.getElementById(id);
+let state=null,advanced=true,selected=[],pendingPair=null,marketQueue=[];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const agentBy=n=>AGENTS.find(a=>a.name===n);
+function newState(){const deck=shuffle(AGENTS.flatMap(a=>Array(a.qty).fill(a.name)));const p=[{name:"Spelare 1",home:0,pos:0,progress:0,hand:[],agents:[],discardCount:0,market:[]},{name:"Spelare 2",home:7,pos:7,progress:0,hand:[],agents:[],discardCount:0,market:[]}];p.forEach(x=>x.hand=deck.splice(0,4));return{deck,players:p,active:0,round:1,phase:"play",played:null,marketDeck:shuffle(BLACK_MARKET),supply:[],marketDiscard:[],winner:null,log:[],lastMoves:[]}}
+function log(t){state.log.unshift(t);state.log=state.log.slice(0,35)}
+function draw(p){while(p.hand.length<4&&state.deck.length)p.hand.push(state.deck.pop())}
+function valueFor(p,name){const n=p.agents.filter(x=>x===name).length;const a=agentBy(name);const i=Math.min(n,3)-1;return{count:n,value:a.values[i]??0}}
+function move(p,name){const{count,value}=valueFor(p,name);let steps=typeof value==="number"?value:0;p.progress+=steps;p.pos=((p.home+p.progress)%14+14)%14;return{count,value,steps}}
+function distance(a,b){return((b.pos-a.pos)%14+14)%14}
+function drawMarket(p){if(!advanced)return;if(!state.marketDeck.length)return; if(!state.supply.length)state.supply=state.marketDeck.splice(0,3);render()}
+function marketLanding(p,oldPos,newPos,steps){if(!advanced||!steps)return;const crossed=[];for(let i=1;i<=Math.abs(steps);i++){const pos=((oldPos+Math.sign(steps)*i)%14+14)%14;if([2,5,9,12].includes(pos)&&i===Math.abs(steps))crossed.push(pos)}if(crossed.length){marketQueue.push(p);log(p.name+" landade på en Black Market-ruta.");}}
+function cardMarkup(name,idx){const a=agentBy(name);return '<button class="card '+(selected.includes(idx)?'selected':'')+'" data-card="'+idx+'"><b>'+name+'</b><small>Agentkort</small><div class="levels">'+a.values.map(v=>v===null?'': '<span class="'+(v==="WIN"?'win':v==="LOSE"?'lose':'')+'">'+(v==="WIN"?'✓':v==="LOSE"?'X':v>0?'+'+v:v)+'</span>').join('')+'</div></button>'}
+function renderBoard(){const board=$("board");board.querySelectorAll(".space").forEach(x=>x.remove());const coords=[[8,8],[30,5],[52,5],[76,8],[86,31],[86,56],[76,78],[52,84],[30,84],[8,78],[1,56],[1,31],[30,24],[67,24]];coords.forEach((c,i)=>{const el=document.createElement("div");el.className="space"+([2,5,9,12].includes(i)?" market":"")+(i===0?" home1":"")+(i===7?" home2":"");el.style.left=c[0]+"%";el.style.top=c[1]+"%";el.innerHTML='<span class="n">'+(i+1)+'</span>'+([2,5,9,12].includes(i)?'♠':'')+'<span class="token" id="token'+i+'"></span>';board.appendChild(el)});state.players.forEach((p,i)=>{const spot=$("token"+p.pos);if(spot)spot.textContent+=i===0?"🟢":"🔵"});$("boardMessage").textContent=state.winner?state.winner+" vann!": "Markörerna följer den medurs spelbanan."}
+function renderPlayers(){ $("players").innerHTML=state.players.map((p,i)=>'<div class="player '+(state.active===i?'active':'')+'"><h3>'+(i===0?'🟢 ':'🔵 ')+p.name+'</h3><div class="score">Position '+(p.pos+1)+' · Förflyttning totalt '+p.progress+'</div><div class="mini-cards">'+AGENTS.map(a=>{const n=p.agents.filter(x=>x===a.name).length;return n?'<span class="pill">'+a.name+' ×'+n+'</span>':''}).join('')+'</div><div class="score">Black Market: '+p.market.length+' aktiva</div></div>').join('');}
+function renderHands(){ $("hands").innerHTML=state.players.map((p,i)=>'<div style="margin-bottom:12px"><strong>'+p.name+'</strong> <span class="muted">('+p.hand.length+' kort)</span>'+(i===state.active?'<div class="hand">'+p.hand.map((n,j)=>cardMarkup(n,j)).join('')+'</div>':'<p class="muted">Motståndarens hand är dold.</p>')+'</div>').join('');}
+function renderMarket(){ $("marketDeckLabel").textContent=state.marketDeck.length+" kort i leken";$("marketDiscardLabel").textContent=state.marketDiscard.length+" använda";$("marketSupply").innerHTML=advanced?state.supply.map((c,i)=>'<div class="market-card"><strong>'+c.name+'</strong><small>'+(c.kind==="instant"?"⚡ Omedelbar":"∞ Pågående")+'</small><p>'+c.text+'</p><button class="btn" data-market="'+i+'">Välj kort</button></div>').join('')||'<p class="muted">Marknadsutbudet fylls när en markör landar på en marknadsruta.</p>':'<p class="muted">Black Market används endast i avancerat läge.</p>';$("ongoing").innerHTML=state.players.map(p=>p.market.map(c=>'<div class="pill">'+p.name+": "+c.name+" · Pågående</div>').join('')).join('')}
+function render(){if(!state)return;renderBoard();renderPlayers();renderHands();renderMarket();$("turnLabel").textContent=state.players[state.active].name+" · "+state.phase.toUpperCase();$("deckLabel").textContent="Agentkort: "+state.deck.length;$("roundLabel").textContent="Runda "+state.round;$("modeLabel").textContent=advanced?"Avancerat läge":"Enkelt läge";$("log").innerHTML=state.log.map(t=>'<div>'+t+'</div>').join('');$("agentReference").innerHTML=AGENTS.map(a=>'<tr><td>'+a.name+'</td><td>'+fmt(a.values[0])+'</td><td>'+fmt(a.values[1])+'</td><td>'+fmt(a.values[2])+'</td></tr>').join('');renderPhase()}
+function fmt(v){return v===null?'—':v==="WIN"?'✓ Vinst':v==="LOSE"?'X Förlust':v>0?'+'+v:v}
+function renderPhase(){const p=state.players[state.active];const box=$("phaseControls");box.innerHTML="";if(state.winner){$("phaseText").innerHTML='<strong>'+state.winner+' vann spelet.</strong>';addButton(box,"Nytt spel",newGame,true);return}
+if(state.phase==="play"){$("phaseText").innerHTML='<b>Steg 1 · Play.</b> Välj två olika agentkort från handen. Det ena visas öppet och det andra spelas dolt. Du kan byta bort kort före spel, högst fyra gånger per spelare.';addButton(box,"Spela valda kort",playCards,true,selected.length!==2);addButton(box,"Byt ett kort",discardCard,false,p.discardCount>=4||!p.hand.length||!state.deck.length);$("phaseText").innerHTML+='<p class="muted">Valda kort: '+selected.length+'/2 · Kortleken drar upp till 4 kort efter att båda korten spelats.</p>'}
+else if(state.phase==="recruit"){$("phaseText").innerHTML='<b>Steg 2 · Recruit.</b> '+(state.players[1-state.active].name)+' väljer vilket av de två spelade korten som ska rekryteras. Det andra går till '+p.name+'.';addButton(box,"Motståndaren väljer kort 1",()=>recruit(0),true);addButton(box,"Motståndaren väljer kort 2",()=>recruit(1),false)}
+else if(state.phase==="market"){$("phaseText").innerHTML='<b>Black Market.</b> Välj ett av de tre synliga korten. Kortet ersätts omedelbart från leken innan dess effekt hanteras.'}
+else if(state.phase==="end"){$("phaseText").innerHTML='<b>Steg 3 · End.</b> Kontrollera vinst- och förlustvillkor efter båda markörernas förflyttning.';addButton(box,"Avsluta tur",endTurn,true)}
+}
+function addButton(box,label,fn,primary=false,disabled=false){const b=document.createElement("button");b.className="btn"+(primary?" primary":"");b.textContent=label;b.disabled=!!disabled;b.onclick=fn;box.appendChild(b)}
+function playCards(){const p=state.players[state.active];if(selected.length!==2)return;const a=p.hand[selected[0]],b=p.hand[selected[1]];if(a===b&&p.hand.some((x,i)=>i!==selected[0]&&i!==selected[1]&&x!==a)){alert("Välj två kort med olika namn.");return}const pair=[a,b];p.hand=p.hand.filter((_,i)=>!selected.includes(i));draw(p);pendingPair=pair;state.played=pair;selected=[];state.phase="recruit";log(p.name+" spelade två agentkort och fyllde handen till fyra.");render()}
+function recruit(which){const active=state.players[state.active],op=state.players[1-state.active];const chosen= pendingPair[which],other=pendingPair[1-which];op.agents.push(chosen);active.agents.push(other);log(op.name+" rekryterade "+chosen+". "+active.name+" rekryterade "+other+".");const old=[op.pos,active.pos];const mo=move(op,chosen),ma=move(active,other);marketLanding(op,old[0],op.pos,mo.steps);marketLanding(active,old[1],active.pos,ma.steps);log(op.name+": "+chosen+" ("+mo.count+" st) gav "+fmt(mo.value)+" steg.");log(active.name+": "+other+" ("+ma.count+" st) gav "+fmt(ma.value)+" steg.");state.lastMoves=[{p:op,m:mo},{p:active,m:ma}];state.phase="end";render()}
+function endTurn(){const p=state.players[state.active],op=state.players[1-state.active];const wins=[];state.players.forEach(x=>{if(x.agents.filter(n=>n==="Codebreaker").length>=3)wins.push({p:x,kind:"win",why:"3 Codebreakers"});if(x.agents.filter(n=>n==="Daredevil").length>=3)wins.push({p:x,kind:"lose",why:"3 Daredevils"})});const catchers=state.players.filter(x=>x.progress>=op.progress+14);if(catchers.length)catchers.forEach(x=>wins.push({p:x,kind:"win",why:"fångade motståndarens markör"}));if(wins.length){const winner=state.active;state.winner=state.players[winner].name+" (aktiv spelare vid samtidig utgång)";if(wins.length===1){const w=wins[0];state.winner=w.kind==="lose"?state.players[1-state.players.indexOf(w.p)].name:w.p.name;log(w.p.name+" uppfyllde villkoret: "+w.why)}else log("Flera slutvillkor inträffade samtidigt. Aktiv spelare vinner enligt regelboken.");render();return}
+if(!state.deck.length&&op.hand.length<2){const d1=Math.abs(p.progress-op.progress),d2=Math.abs(op.progress-p.progress);state.winner=d1<=d2?p.name:op.name;log("Kortleken tog slut. "+state.winner+" vinner på närmast avstånd.");render();return}
+state.active=1-state.active;state.round++;state.phase="play";pendingPair=null;selected=[];render()}
+function discardCard(){if(selected.length!==1){alert("Markera ett kort i handen först.");return}const p=state.players[state.active];if(p.discardCount>=4||!state.deck.length)return;const i=selected[0],old=p.hand.splice(i,1)[0];p.discardCount++;draw(p);selected=[];log(p.name+" kastade "+old+" och drog ett nytt kort.");render()}
+function newGame(){state=newState();selected=[];pendingPair=null;marketQueue=[];if(advanced)state.supply=state.marketDeck.splice(0,3);log("Nytt "+(advanced?"avancerat":"enkelt")+" spel startat.");render()}
+function chooseMarket(i){const p=marketQueue.shift()||state.players[state.active];const c=state.supply.splice(i,1)[0];if(!c)return;const replacement=state.marketDeck.pop();if(replacement)state.supply.splice(i,0,replacement);if(c.kind==="ongoing"){p.market.push(c);log(p.name+" tog ett pågående Black Market-kort: "+c.name)}else{state.marketDiscard.push(c);log(p.name+" tog ett omedelbart Black Market-kort: "+c.name+". Effekt måste hanteras enligt korttexten.");}render()}
+function showRules(){$("dialog").innerHTML='<h2>Regler · Snabböversikt</h2><p><b>Play:</b> Spela två olika agentkort, ett öppet och ett dolt. Dra sedan upp till fyra kort på hand.</p><p><b>Recruit:</b> Motståndaren väljer ett av de två korten. Motståndaren rekryterar det valda; aktiv spelare får det andra.</p><p><b>Förflyttning:</b> Räkna hur många kort av samma namn spelaren har efter rekryteringen. 1 kort = övre värdet, 2 = mittenvärdet, 3 eller fler = nedre värdet. Positivt går medurs, negativt moturs, 0 eller symbol flyttar inte.</p><p><b>End:</b> Tre Codebreakers = vinst. Tre Daredevils = förlust. Fånga motståndarens markör för att vinna. Vid samtidiga villkor vinner den aktiva spelaren.</p><p><b>Avancerat:</b> Använd brädsidans Black Market-rutor. Landar du exakt på en sådan ruta väljer du ett av tre synliga kort. Omedelbara effekter löses och kastas; pågående effekter gäller så länge kortet ligger framför dig.</p><p class="muted">Regelboken anger inte fullständig text för alla 15 Black Market-kort i det uppladdade underlaget. De är därför redigerbara platshållare här, inte påhittade effekter.</p><button class="btn primary" onclick="closeModal()">Stäng</button>';$("modal").hidden=false}
+function closeModal(){$("modal").hidden=true}
+$("setupBtn").onclick=newGame;$("modeBtn").onclick=()=>{advanced=!advanced;newGame()};$("rulesBtn").onclick=showRules;$("modal").onclick=e=>{if(e.target===$("modal"))closeModal()};
+$("hands").addEventListener("click",e=>{const b=e.target.closest("[data-card]");if(!b||state.phase!=="play")return;const i=Number(b.dataset.card);selected=selected.includes(i)?selected.filter(x=>x!==i):selected.length<2?[...selected,i]:[selected[1],i];render()});
+$("marketSupply").addEventListener("click",e=>{const b=e.target.closest("[data-market]");if(b)chooseMarket(Number(b.dataset.market))});
+$("agentReference").innerHTML=AGENTS.map(a=>'<tr><td>'+a.name+'</td><td>'+fmt(a.values[0])+'</td><td>'+fmt(a.values[1])+'</td><td>'+fmt(a.values[2])+'</td></tr>').join('');
+newGame();
+</script>
+</body></html>
