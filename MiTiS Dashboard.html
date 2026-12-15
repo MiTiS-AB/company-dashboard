@@ -1127,5 +1127,16 @@ window.addEventListener('pageshow',ownerTryRestoreSession);restoreNotesWidget();
 .owner-safe-object.owner-mirror-draggable.is-resize-mode{outline:2px dashed #f3d49a!important;outline-offset:7px!important;cursor:ns-resize!important}
 .owner-safe-object.owner-mirror-draggable .owner-mirror{cursor:grab!important;touch-action:none!important}
 .owner-safe-object.owner-mirror-draggable .owner-mirror-art{pointer-events:none!important}
+
+/* Keep the mirror reveal hotspot interactive without showing a button on hover. */
+.owner-mirror-reveal,
+.owner-mirror:hover .owner-mirror-reveal,
+.owner-mirror-reveal:focus-visible{
+ opacity:0!important;
+ background:transparent!important;
+ box-shadow:none!important;
+ outline:none!important;
+ transform:none!important;
+}
 </style></body>
 </html>
