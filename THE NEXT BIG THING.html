@@ -113,13 +113,26 @@ header{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:
 .board-token.apple-token{background:radial-gradient(ellipse at 32% 22%,#fff 0 5%,#f8faf8 18%,#dce4e2 42%,#9eaaa9 72%,#43545a 100%);border-color:#fff}
 .board-token.microsoft-token{background:radial-gradient(ellipse at 32% 22%,#fff8 0 4%,#72caff 18%,#0877c9 52%,#06345e 100%);border-color:#d8f1ff}
 .board-token svg{position:relative;width:65%;height:65%;filter:drop-shadow(0 2px 2px #0007)}
+
+/* Locked comic-board artwork: exact square canvas and 14 aligned hit areas */
+.board{width:100%;max-width:560px;aspect-ratio:1/1!important;height:auto;margin:16px auto 20px;position:relative;overflow:hidden!important;border:0!important;border-radius:16px!important;background:#063d4b url("assets/images/next-big-thing-board-locked.webp") center/100% 100% no-repeat!important;box-shadow:0 12px 30px #0008!important;color:transparent}
+.board:before,.board:after{display:none!important;content:none!important}
+.board-center{display:none!important}
+.space{position:absolute;width:20.2%!important;height:20.2%!important;border:0!important;border-radius:50%!important;background:transparent!important;box-shadow:none!important;color:transparent!important;padding:0!important;overflow:hidden!important;z-index:2}
+.space.market,.space.home1,.space.home2{background:transparent!important;border:0!important;box-shadow:none!important;color:transparent!important}
+.board-token{position:absolute;z-index:5;display:grid;place-items:center;border-radius:50%;box-sizing:border-box;pointer-events:none;will-change:left,top,transform;box-shadow:inset 0 4px 10px #ffffffd0,inset 0 -15px 20px #001c28d9,0 5px 10px #000b;border:4px solid #f4e4b7}
+.board-token:before{content:"";position:absolute;inset:4%;border-radius:50%;border:1px solid #ffffffb8;pointer-events:none}
+.board-token.apple-token{background:radial-gradient(ellipse at 32% 22%,#fff 0 5%,#f8faf8 18%,#dce4e2 42%,#9eaaa9 72%,#43545a 100%);border-color:#fff}
+.board-token.microsoft-token{background:radial-gradient(ellipse at 32% 22%,#fff9 0 4%,#72caff 18%,#0877c9 52%,#06345e 100%);border-color:#d8f1ff}
+.board-token svg{position:relative;width:65%;height:65%;filter:drop-shadow(0 2px 2px #0007)}
+@media(max-width:520px){.board{max-width:440px;aspect-ratio:1/1!important}.board-token{border-width:3px}}
 </style></head>
 <body>
 <header><a href="./MiTiS%20Dashboard.html">← MiTiS</a><div><h1>THE NEXT BIG THING</h1><small>GEMENSAMT SPELRUM · MICROSOFT VS APPLE</small></div><span style="margin-left:auto" id="modeLabel">Standardläge</span></header>
 <main>
 <section class="panel board-wrap"><div class="room-access"><button id="roomApple" class="active" onclick="switchRoom(0)">APPLE · Spelarrum 1</button><button id="roomMicrosoft" onclick="switchRoom(1)">MICROSOFT · Spelarrum 2</button></div>
 <div class="statusline"><span id="turnLabel">Förbereder spel</span><span id="deckLabel">Agentkort: 38</span><span id="roundLabel">Runda 1</span></div>
-<div class="board" id="board"><div class="board-center"><strong>THE NEXT BIG THING</strong><p id="boardMessage">Rekrytera agenter. Förflytta dig. Fånga motståndaren.</p></div></div>
+<div class="board" id="board" role="img" aria-label="Spelplan med 14 positioner"></div>
 <section class="office-layout" id="officeLayout"><div class="office-board"><div class="office-heading"><h2 id="officeTitle">APPLE · EGET KONTOR</h2><small>PERSONAL & REKRYTERING</small></div><div class="office-grid" id="ownOffice"></div><p class="office-footnote">Nuvarande värde visar utfallet med befintligt antal. Nästa rekrytering visar värdet om ytterligare en sådan medarbetare anställs.</p></div><aside class="opponent-list"><h3 id="opponentTitle">MOTSTÅNDARENS PERSONAL</h3><div id="opponentAgents"></div></aside></section>
 <div class="controls" style="margin-top:12px"><button class="btn primary" id="setupBtn">Nytt spel</button><button class="btn" id="rulesBtn">Regler</button></div>
 </section>
@@ -186,29 +199,34 @@ function startMatrixRain(){const canvas=$("matrixRain");if(!canvas)return;const 
 function renderBoard(){
  const board=$("board");
  board.querySelectorAll(".space,.board-token").forEach(x=>x.remove());
- const coords=[[3.5,3.25],[27.5,3.25],[51.5,3.25],[75.5,3.25],[75.5,22],[75.5,41.5],[75.5,60],[75.5,77],[51.5,77],[27.5,77],[3.5,77],[3.5,60],[3.5,41.5],[3.5,22]];
+ const centers=[[16.2,14.0],[38.6,14.0],[60.7,14.0],[83.8,14.0],[87.3,34.0],[87.3,52.0],[87.3,70.0],[83.8,87.0],[60.7,87.0],[38.6,87.0],[16.2,87.0],[12.7,70.0],[12.7,52.0],[12.7,34.0]];
  const market=[0,3,7,10],appleHome=12,microsoftHome=5;
- coords.forEach((c,i)=>{const el=document.createElement("div");el.className="space"+(market.includes(i)?" market":"")+(i===appleHome?" home1":"")+(i===microsoftHome?" home2":"");el.style.left=c[0]+"%";el.style.top=c[1]+"%";el.innerHTML='<span class="n">'+(i+1)+'</span>';board.appendChild(el)});
- const size=Math.min(board.clientWidth*.205,board.clientHeight*.178);
- const center=i=>({x:coords[i][0]/100*board.clientWidth+size/2,y:coords[i][1]/100*board.clientHeight+size/2});
+ const diameter=board.clientWidth*.202;
+ const point=i=>({x:centers[i][0]/100*board.clientWidth,y:centers[i][1]/100*board.clientHeight});
+ centers.forEach((c,i)=>{
+  const el=document.createElement("div");
+  el.className="space"+(market.includes(i)?" market":"")+(i===appleHome?" home1":"")+(i===microsoftHome?" home2":"");
+  el.style.left=(c[0]-10.1)+"%";el.style.top=(c[1]-10.1)+"%";
+  el.setAttribute("aria-label",market.includes(i)?"TECH EXPO":i===appleHome?"Apple hemruta":i===microsoftHome?"Microsoft hemruta":"Spelposition "+(i+1));
+  board.appendChild(el);
+ });
  state.players.forEach((p,i)=>{
   const token=document.createElement("div");
   token.className="board-token "+(i===0?"apple-token":"microsoft-token");
   token.id="boardToken"+i;
-  token.style.width=size+"px";token.style.height=size+"px";
-  token.innerHTML=i===0?'<svg viewBox="0 0 40 40" aria-label="Apple-spelmarkör"><path fill="#263a40" d="M21 11c-2-5 2-9 7-9-1 5-3 8-7 9z"/><path fill="#263a40" d="M20 13c-5-5-14-2-14 8 0 9 6 16 11 16 2 0 3-1 5-1s3 1 5 1c5 0 11-8 11-16 0-9-8-13-15-8l-2 2z"/></svg>':'<svg viewBox="0 0 40 40" aria-label="Microsoft-spelmarkör"><rect x="3" y="3" width="15" height="15" fill="#f25022"/><rect x="22" y="3" width="15" height="15" fill="#7fba00"/><rect x="3" y="22" width="15" height="15" fill="#00a4ef"/><rect x="22" y="22" width="15" height="15" fill="#ffb900"/></svg>';
+  token.style.width=diameter+"px";token.style.height=diameter+"px";
+  token.innerHTML=i===0?'<svg viewBox="0 0 40 40" aria-label="Apple-spelmarkör"><path fill="#263a40" d="M21 11c-2-5 2-9 7-9-1 5-3 8-7 9z"/><path fill="#263a40" d="M20 13c-5-5-14-2-14 8 0 9 6 16 11 16 2 0 3-1 5-1s3 1 5 1c5 0 11-8 11-16 0-9-8-13-15-8l-2 2z"/></svg>':'<svg viewBox="0 0 40 40" aria-label="Microsoft-spelarmarkör"><rect x="3" y="3" width="15" height="15" fill="#f25022"/><rect x="22" y="3" width="15" height="15" fill="#7fba00"/><rect x="3" y="22" width="15" height="15" fill="#00a4ef"/><rect x="22" y="22" width="15" height="15" fill="#ffb900"/></svg>';
   board.appendChild(token);
-  const target=center(p.pos), moveInfo=(state.lastMoves||[]).find(x=>state.players.indexOf(x.p)===i);
+  const target=point(p.pos),moveInfo=(state.lastMoves||[]).find(x=>x.p===p);
   if(moveInfo&&moveInfo.m.steps!==0){
    const count=Math.abs(moveInfo.m.steps),dir=Math.sign(moveInfo.m.steps),from=((p.pos-moveInfo.m.steps)%14+14)%14,path=[];
-   for(let s=0;s<=count;s++){const pos=((from+dir*s)%14+14)%14;path.push(center(pos));}
-   const frames=path.map((pt,s)=>({left:(pt.x-size/2)+"px",top:(pt.y-size/2-(s>0&&s<count?6:0))+"px",transform:s===count?"scale(1)":"scale(1.045)"}));
-   token.style.left=(path[0].x-size/2)+"px";token.style.top=(path[0].y-size/2)+"px";
-   token.animate(frames,{duration:count*270,easing:"ease-in-out",fill:"forwards"}).onfinish=()=>{token.style.left=(target.x-size/2)+"px";token.style.top=(target.y-size/2)+"px";token.style.transform="";};
-  }else{token.style.left=(target.x-size/2)+"px";token.style.top=(target.y-size/2)+"px";}
+   for(let step=0;step<=count;step++)path.push(point(((from+dir*step)%14+14)%14));
+   const frames=path.map((pt,step)=>({left:(pt.x-diameter/2)+"px",top:(pt.y-diameter/2)+"px",transform:step===count?"scale(1)":"scale(1.035)",offset:step/count}));
+   token.style.left=(path[0].x-diameter/2)+"px";token.style.top=(path[0].y-diameter/2)+"px";
+   token.animate(frames,{duration:count*270,easing:"ease-in-out",fill:"forwards"}).onfinish=()=>{token.style.left=(target.x-diameter/2)+"px";token.style.top=(target.y-diameter/2)+"px";token.style.transform="";};
+  }else{token.style.left=(target.x-diameter/2)+"px";token.style.top=(target.y-diameter/2)+"px";}
  });
  state.lastMoves=[];
- $("boardMessage").textContent=state.winner?state.winner+" vann!":"Rekrytera agenter. Förflytta dig. Fånga motståndaren.";
 }
 
 function officeAvatar(agent){
