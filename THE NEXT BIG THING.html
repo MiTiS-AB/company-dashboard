@@ -200,16 +200,16 @@ header{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:
 <section class="panel board-wrap"><div class="room-access"><button id="roomApple" class="active" onclick="switchRoom(0)">APPLE · Spelarrum 1</button><button id="roomMicrosoft" onclick="switchRoom(1)">MICROSOFT · Spelarrum 2</button></div>
 <div class="statusline"><span id="turnLabel">Förbereder spel</span><span id="deckLabel">TALENT SCOUT: 38</span><span id="roundLabel">Runda 1</span></div>
 <div class="board" id="board" role="img" aria-label="THE NEXT BIG THING-spelplan med 14 positioner, fyra NEXT GEN-rutor, Apple Home och Microsoft Home"></div><p class="muted" style="text-align:center">NEXT GEN spaces · TECH EXPO · APPLE HOME · MICROSOFT HOME</p>
-<section class="office-layout" id="officeLayout"><div class="office-board"><div class="office-heading"><h2 id="officeTitle">APPLE · EGET KONTOR</h2><small>PERSONAL & REKRYTERING</small></div><div class="office-grid" id="ownOffice"></div><p class="office-footnote">Nuvarande värde visar utfallet med befintligt antal. Nästa rekrytering visar värdet om ytterligare en sådan medarbetare anställs.</p></div><aside class="opponent-list"><h3 id="opponentTitle">MOTSTÅNDARENS PERSONAL</h3><div id="opponentEmployees"></div></aside></section>
+<section class="office-layout" id="officeLayout"><div class="office-board"><div class="office-heading"><h2 id="officeTitle">APPLE · EGET KONTOR</h2><small>TALENTS & RECRUITMENT</small></div><div class="office-grid" id="ownOffice"></div><p class="office-footnote">Nuvarande värde visar utfallet med befintligt antal Talents. Nästa rekrytering visar värdet om ytterligare en Talent rekryteras.</p></div><aside class="opponent-list"><h3 id="opponentTitle">MOTSTÅNDARENS TALENTS</h3><div id="opponentEmployees"></div></aside></section>
 <div class="controls" style="margin-top:12px"><button class="btn primary" id="setupBtn">Bekräfta nytt spel · 0/2</button><button class="btn" id="rulesBtn">Regler</button></div><p class="muted" id="newGameStatus" aria-live="polite">Ett nytt spel startar när båda spelarna har bekräftat.</p>
 </section>
 <div class="right">
 <section class="panel"><h2>Turens steg</h2><div id="phaseText">Starta ett nytt spel.</div><div id="phaseControls" class="controls" style="margin-top:10px"></div></section>
-<section class="panel"><h2>PIPELINE · EMPLOYEE CARDS</h2><div id="hands"></div></section>
+<section class="panel"><h2>PIPELINE · TALENTS</h2><div id="hands"></div></section>
 <section class="panel"><h2>TECH EXPO · GAME CHANGERS</h2><div class="statusline"><span id="marketDeckLabel">15 kort i leken</span><span id="marketDiscardLabel">0 använda</span></div><div id="marketSupply" class="blackmarket" style="margin-top:8px"></div><p class="muted">Landar en markör exakt på en NEXT GEN-ruta får spelaren välja ett av tre synliga GAME CHANGERS-kort på TECH EXPO. NEXT GEN-leken innehåller 17 GAME CHANGERS, inklusive CORPORATE COLLAPSE och TURNCOAT.</p><div id="ongoing"></div></section>
 <section class="panel"><h2>Spellogg</h2><div class="log" id="log"></div></section>
 </div>
-<section class="panel"><h2>EMPLOYEE LEVELS</h2><table class="Employee-table"><thead><tr><th>Employee</th><th>1 kort</th><th>2 kort</th><th>3+ kort</th></tr></thead><tbody id="EmployeeReference"></tbody></table></section>
+<section class="panel"><h2>TALENT LEVELS</h2><table class="Employee-table"><thead><tr><th>Talent</th><th>1 kort</th><th>2 kort</th><th>3+ kort</th></tr></thead><tbody id="EmployeeReference"></tbody></table></section>
 </main>
 <div class="outcome-screen" id="outcomeScreen" aria-live="assertive"><div class="disco-rays"></div><div class="pastel-orb one"></div><div class="pastel-orb two"></div><div class="pastel-orb three"></div><div class="outcome-card" id="outcomeCard"></div></div>
 <div class="turn-lock" id="turnLock" role="dialog" aria-modal="true" aria-live="polite"><div class="turn-lock-card"><div class="turn-lock-icon">🔒</div><h2 id="lockTitle">Spelet är pausat</h2><p id="lockMessage">Vänta på din tur.</p><button id="lockSwitch" type="button">Byt till rätt spelarrum</button></div></div>
@@ -228,20 +228,20 @@ const AGENTS=[
 const GAME_CHANGERS=[
 {name:"HONEYPOT",kind:"ongoing",id:"honeypot",text:"Du vinner under slutsteget om motståndaren befinner sig på din hemruta."},
 {name:"OVERCLOCK",kind:"ongoing",id:"overclock",text:"När du landar exakt på din hemruta flyttar du ytterligare 3 steg framåt."},
-{name:"REDEPLOYMENT",kind:"instant",id:"redeployment",text:"Ta tillbaka en Employee från ditt spelområde till handen. Du får rekrytera den omedelbart igen."},
-{name:"ALL-STAR TEAM",kind:"ongoing",id:"allstar",text:"Du vinner under slutsteget om du har sju olika Employees i spel."},
-{name:"OFF-BOOKS HIRE",kind:"instant",id:"offbooks",text:"Rekrytera en Employee från handen som inte redan finns i ditt spelområde."},
+{name:"REDEPLOYMENT",kind:"instant",id:"redeployment",text:"Ta tillbaka en Talent från ditt spelområde till handen. Du får rekrytera den omedelbart igen."},
+{name:"ALL-STAR TEAM",kind:"ongoing",id:"allstar",text:"Du vinner under slutsteget om du har sju olika Talents i spel."},
+{name:"OFF-BOOKS HIRE",kind:"instant",id:"offbooks",text:"Rekrytera en Talent från handen som inte redan finns i ditt spelområde."},
 {name:"PREDICTIVE TRACKING",kind:"instant",id:"tracking",text:"Flytta ett steg framåt."},
 {name:"BULL RUN",kind:"ongoing",id:"bullrun",text:"När du rekryterar BRAINIAC flyttar du tre steg framåt."},
 {name:"BRANCH OFFICE",kind:"instant",id:"branch",text:"Rekrytera THE SECRETARY från din hand."},
 {name:"TOP DOG",kind:"ongoing",id:"topdog",text:"Om du har tre CUT CORNERS i spel vinner du under slutsteget i stället för att förlora."},
 {name:"YOUNG TALENT",kind:"instant",id:"youngtalent",text:"Rekrytera det översta kortet från Talent Scout."},
 {name:"ANTIVIRUS UPDATE",kind:"ongoing",id:"antivirus",text:"När du rekryterar IT SECURITY flyttar du ytterligare två steg framåt."},
-{name:"TALENT POACHING",kind:"instant",id:"poaching",text:"Ta en Employee som motståndaren har i spel och lägg den i din egen hand."},
+{name:"TALENT POACHING",kind:"instant",id:"poaching",text:"Ta en Talent som motståndaren har i spel och lägg den i din egen hand."},
 {name:"FRESH CAPITAL",kind:"ongoing",id:"capital",text:"När du rekryterar DADDY'S GIRL flyttar du framåt i stället för bakåt."},
 {name:"TWIN TALENTS",kind:"instant",id:"twins",text:"Visa två likadana Employees från handen. Rekrytera en och behåll den andra på handen."},
 {name:"TWO-FACED",kind:"ongoing",id:"twofaced",text:"När du rekryterar THE LEAK flyttar du dubbelt så långt, framåt eller bakåt."},
-{name:"CORPORATE COLLAPSE",kind:"instant",id:"collapse",text:"Töm båda spelarnas Employee play areas permanent."},
+{name:"CORPORATE COLLAPSE",kind:"instant",id:"collapse",text:"Töm båda spelarnas Talent play areas permanent."},
 {name:"TURNCOAT",kind:"ongoing",id:"turncoat",text:"Du vinner om THE MOLE finns i ditt eget play area när din tur avslutas."}
 ];
 const $=id=>document.getElementById(id);
@@ -265,7 +265,7 @@ if(p.market.some(c=>c.id==="overclock")&&p.pos===p.home&&steps!==0){p.progress+=
 return{count,value,steps}}
 function distance(a,b){return((b.pos-a.pos)%14+14)%14}
 function drawMarket(p){if(!advanced)return;if(!state.marketDeck.length)return; if(!state.supply.length)state.supply=state.marketDeck.splice(0,3);render()}
-function marketLanding(p,oldPos,newPos,steps){if(!advanced||!steps)return;if([2,5,9,12].includes(newPos)&&!marketQueue.includes(p)){marketQueue.push(p);log(p.name+" landade på NEXT GEN och får välja ett TECH EXPO-kort.");}}function cardMarkup(name,idx){const a=EmployeeBy(name);return '<button class="card '+(selected.includes(idx)?'selected':'')+(idx===animatedCardIndex?' draw-in':'')+'" data-card="'+idx+'"><b>'+name+'</b><small>Employee</small><div class="levels">'+a.values.map(v=>v===null?'': '<span class="'+(v==="WIN"?'win':v==="LOSE"?'lose':'')+'">'+(v==="WIN"?'✓':v==="LOSE"?'X':v>0?'+'+v:v)+'</span>').join('')+'</div></button>'}
+function marketLanding(p,oldPos,newPos,steps){if(!advanced||!steps)return;if([2,5,9,12].includes(newPos)&&!marketQueue.includes(p)){marketQueue.push(p);log(p.name+" landade på NEXT GEN och får välja ett TECH EXPO-kort.");}}function cardMarkup(name,idx){const a=EmployeeBy(name);return '<button class="card '+(selected.includes(idx)?'selected':'')+(idx===animatedCardIndex?' draw-in':'')+'" data-card="'+idx+'"><b>'+name+'</b><small>Talent</small><div class="levels">'+a.values.map(v=>v===null?'': '<span class="'+(v==="WIN"?'win':v==="LOSE"?'lose':'')+'">'+(v==="WIN"?'✓':v==="LOSE"?'X':v>0?'+'+v:v)+'</span>').join('')+'</div></button>'}
 function startMatrixRain(){const canvas=$("matrixRain");if(!canvas)return;const ctx=canvas.getContext("2d");let w=0,h=0,cols=[],raf=0;const chars="アイウエオカキクケコサシスセソタチツテト012345789ABCDEF<>/{}[]";function resize(){const r=canvas.getBoundingClientRect();const d=Math.min(devicePixelRatio||1,2);w=canvas.width=Math.floor(r.width*d);h=canvas.height=Math.floor(r.height*d);ctx.setTransform(d,0,0,d,0,0);cols=Array.from({length:Math.ceil(r.width/15)},()=>Math.random()*-40);canvas._cssW=r.width;canvas._cssH=r.height}function draw(){const cw=canvas._cssW||w,ch=canvas._cssH||h;ctx.fillStyle="rgba(1,10,9,.12)";ctx.fillRect(0,0,cw,ch);ctx.fillStyle="#29ff8a";ctx.font="12px monospace";cols.forEach((y,i)=>{const c=chars[Math.floor(Math.random()*chars.length)];ctx.fillText(c,i*15,y*15);if(y*15>ch&&Math.random()>.975)cols[i]=0;else cols[i]+=.65});raf=requestAnimationFrame(draw)}resize();window.addEventListener("resize",resize);draw();return()=>{cancelAnimationFrame(raf);window.removeEventListener("resize",resize)}}
 function renderBoard(){
  const board=$("board");
@@ -344,7 +344,7 @@ else if(state.phase==="end"){$("phaseText").innerHTML='<b>Steg 3 · End.</b> Kon
 }
 function addButton(box,label,fn,primary=false,disabled=false){const b=document.createElement("button");b.className="btn"+(primary?" primary":"");b.textContent=label;b.disabled=!!disabled;b.onclick=fn;box.appendChild(b)}
 function discardCard(){if(roomView!==state.active||state.phase!=="play")return;const p=state.players[state.active];if(p.discardCount>=4||!p.hand.length||!state.deck.length)return;const ix=Number(prompt('Which card do you want to reject? Enter number 1–'+p.hand.length+'\n'+p.hand.map((n,i)=>(i+1)+'. '+n).join('\n')));if(!Number.isInteger(ix)||ix<1||ix>p.hand.length)return;p.hand.splice(ix-1,1);p.discardCount++;draw(p);log(p.name+' bytte ett kort ('+p.discardCount+'/4).');render()}
-async function playCards(){if(roomView!==state.active||state.phase!=="play")return;const p=state.players[state.active];if(selected.length!==2)return;const a=p.hand[selected[0]],b=p.hand[selected[1]];const pair=[a,b];p.hand=p.hand.filter((_,i)=>!selected.includes(i));pendingPair=pair;state.played=pair;selected=[];state.phase="draw";log(p.name+" spelade två Employee-kort. PIPELINE fylls på ett kort i taget.");render();await refillHandAnimated(p);state.phase="recruit";render()}
+async function playCards(){if(roomView!==state.active||state.phase!=="play")return;const p=state.players[state.active];if(selected.length!==2)return;const a=p.hand[selected[0]],b=p.hand[selected[1]];const pair=[a,b];p.hand=p.hand.filter((_,i)=>!selected.includes(i));pendingPair=pair;state.played=pair;selected=[];state.phase="draw";log(p.name+" spelade två Talent-kort. PIPELINE fylls på ett kort i taget.");render();await refillHandAnimated(p);state.phase="recruit";render()}
 function recruit(which){if(state.phase!=="recruit"||roomView!==1-state.active)return;const active=state.players[state.active],op=state.players[1-state.active];const chosen= pendingPair[which],other=pendingPair[1-which];op.Employees.push(chosen);active.Employees.push(other);log(op.name+" rekryterade "+chosen+". "+active.name+" rekryterade "+other+".");const old=[op.pos,active.pos];const mo=move(op,chosen),ma=move(active,other);marketLanding(active,old[1],active.pos,ma.steps);marketLanding(op,old[0],op.pos,mo.steps);log(op.name+": "+chosen+" ("+mo.count+" st) gav "+fmt(mo.value)+" steg.");log(active.name+": "+other+" ("+ma.count+" st) gav "+fmt(ma.value)+" steg.");state.lastMoves=[{p:op,m:mo},{p:active,m:ma}];state.phase=marketQueue.length?"market":"end";render()}
 function endTurn(){if(state.phase!=="end"||roomView!==state.active)return;const active=state.players[state.active];const outcomes=[];state.players.forEach((x,i)=>{const other=state.players[1-i];if(x.Employees.filter(n=>n==="BRAINIAC").length>=3)outcomes.push({player:i,type:"win",why:"3 BRAINIAC"});if(x.Employees.filter(n=>n==="CUT CORNERS").length>=3&&!x.market.some(c=>c.id==="topdog"))outcomes.push({player:1-i,type:"lose",why:"3 CUT CORNERS"});if(x.market.some(c=>c.id==="topdog")&&x.Employees.filter(n=>n==="CUT CORNERS").length>=3)outcomes.push({player:i,type:"win",why:"TOP DOG"});if(x.market.some(c=>c.id==="allstar")&&new Set(x.Employees).size>=7)outcomes.push({player:i,type:"win",why:"ALL-STAR TEAM"});if(x.market.some(c=>c.id==="honeypot")&&other.pos===x.home)outcomes.push({player:i,type:"win",why:"HONEYPOT"});if(x.market.some(c=>c.id==="turncoat")&&x.Employees.includes("THE MOLE")&&i===state.active)outcomes.push({player:i,type:"win",why:"TURNCOAT"});if(x.progress>=other.progress+14)outcomes.push({player:i,type:"win",why:"fångade motståndarens markör"});});if(outcomes.length){const distinct=new Set(outcomes.map(x=>x.player));const types=new Set(outcomes.map(x=>x.type));let winner;if(outcomes.length>1||distinct.size>1||types.size>1)winner=state.active;else winner=outcomes[0].player;state.winnerIndex=winner;state.winner=state.players[winner].name;log("Slutvillkor: "+outcomes.map(x=>x.why).join(", ")+". "+state.winner+" vinner enligt turordningens utslagsregel.");render();return}const opponent=state.players[1-state.active];if(!state.deck.length&&opponent.hand.length<2){const gapA=14-(((active.progress-opponent.progress)%14+14)%14);const gapB=14-(((opponent.progress-active.progress)%14+14)%14);state.winnerIndex=gapA<=gapB?state.active:1-state.active;state.winner=state.players[state.winnerIndex].name;log("Kortleken tog slut och motståndaren har färre än två kort. "+state.winner+" vinner på avståndet till fångst.");render();return}state.active=1-state.active;roomView=state.active;state.round++;state.phase="play";pendingPair=null;selected=[];render();$("roomApple").classList.toggle("active",roomView===0);$("roomMicrosoft").classList.toggle("active",roomView===1);$("roomNote").textContent="Privat vy: "+state.players[roomView].name+". Turordningen har växlat."}
 function updateNewGameConfirmation(){const count=newGameConfirmations.filter(Boolean).length;const button=$("setupBtn");if(button)button.textContent="Bekräfta nytt spel · "+count+"/2";const status=$("newGameStatus");if(status){if(count===0)status.textContent="Ett nytt spel startar när båda spelarna har bekräftat.";else if(count===1)status.textContent=(newGameConfirmations[0]?"Apple":"Microsoft")+" har bekräftat · 1/2. Väntar på den andra spelaren.";else status.textContent="Båda spelarna har bekräftat. Startar nytt spel…";}}
@@ -356,8 +356,8 @@ function resolveSpecial(c,p){const opponent=state.players[1-state.players.indexO
 if(c.id==="tracking"){const old=p.pos;p.progress++;p.pos=((p.home+p.progress)%14+14)%14;log("PREDICTIVE TRACKING: +1 steg.");marketLanding(p,old,p.pos,1);}
 if(c.id==="youngtalent"){const n=state.deck.pop();if(n)recruit(n);else log("Talent Scout is empty.");}
 if(c.id==="branch"){const i=p.hand.indexOf("THE SECRETARY");if(i>=0){p.hand.splice(i,1);recruit("THE SECRETARY");draw(p);}else log("BRANCH OFFICE: THE SECRETARY saknas på handen.");}
-if(c.id==="offbooks"){const opts=p.hand.filter(n=>!p.Employees.includes(n));const i=pick(opts,"OFF-BOOKS HIRE – välj Employee");if(i>=0){const n=opts[i];p.hand.splice(p.hand.indexOf(n),1);recruit(n);draw(p);}}
-if(c.id==="redeployment"){const i=pick(p.Employees,"REDEPLOYMENT – välj Employee att ta tillbaka");if(i>=0){const n=p.Employees.splice(i,1)[0];p.hand.push(n);if(confirm("Rekrytera "+n+" omedelbart igen?")){p.hand.splice(p.hand.indexOf(n),1);recruit(n);draw(p);}}}
+if(c.id==="offbooks"){const opts=p.hand.filter(n=>!p.Employees.includes(n));const i=pick(opts,"OFF-BOOKS HIRE – välj Talent");if(i>=0){const n=opts[i];p.hand.splice(p.hand.indexOf(n),1);recruit(n);draw(p);}}
+if(c.id==="redeployment"){const i=pick(p.Employees,"REDEPLOYMENT – välj Talent att ta tillbaka");if(i>=0){const n=p.Employees.splice(i,1)[0];p.hand.push(n);if(confirm("Rekrytera "+n+" omedelbart igen?")){p.hand.splice(p.hand.indexOf(n),1);recruit(n);draw(p);}}}
 if(c.id==="poaching"){const i=pick(opponent.Employees,"TALENT POACHING – välj motståndarens Employee");if(i>=0)p.hand.push(opponent.Employees.splice(i,1)[0]);}
 if(c.id==="twins"){const opts=[...new Set(p.hand.filter(n=>p.hand.filter(x=>x===n).length>=2))];const i=pick(opts,"TWIN TALENTS – välj ett par");if(i>=0){const n=opts[i];p.hand.splice(p.hand.indexOf(n),1);recruit(n);}}
 if(c.id==="collapse"){
@@ -369,7 +369,7 @@ if(c.id==="collapse"){
   for(const player of state.players)for(let i=player.hand.length-1;i>=0&&left>0;i--)if(player.hand[i]===name){player.hand.splice(i,1);left--;}
   state.retired[name]=(state.retired[name]||0)+count;
  });
- log("CORPORATE COLLAPSE: befintliga Employees togs bort permanent från spelet.");
+ log("CORPORATE COLLAPSE: befintliga Talents togs bort permanent från spelet.");
 }
 }
 function showRules(){
@@ -381,19 +381,19 @@ function showRules(){
    <h3>01 · Setup</h3>
    <ul>
     <li>Each player starts on their own Home space.</li>
-    <li>Each player starts with four random Employee cards in their PIPELINE.</li>
+    <li>Each player starts with four random Talent cards in their PIPELINE.</li>
     <li>The remaining cards form the Talent Scout deck. The NEXT GEN deck is shuffled separately, and three cards are revealed at TECH EXPO to create the supply.</li>
    </ul>
   </section>
   <section class="rules-section">
    <h3>02 · A Turn</h3>
-   <div class="rules-step"><b>PLAY</b><p>Play two Employee cards from your PIPELINE: one face up and one face down. The cards should normally have different names. Your PIPELINE is then refilled to four cards, one at a time, with each new card revealed in sequence.</p></div>
-   <div class="rules-step"><b>RECRUIT</b><p>Your opponent chooses one of the two cards to recruit. They recruit the chosen card; you recruit the other. Both employees are placed face up in the respective play areas.</p></div>
+   <div class="rules-step"><b>PLAY</b><p>Play two Talent cards from your PIPELINE: one face up and one face down. The cards should normally have different names. Your PIPELINE is then refilled to four cards, one at a time, with each new card revealed in sequence.</p></div>
+   <div class="rules-step"><b>RECRUIT</b><p>Your opponent chooses one of the two cards to recruit. They recruit the chosen card; you recruit the other. Both Talents are placed face up in the respective play areas.</p></div>
    <div class="rules-step"><b>END</b><p>Check all win and loss conditions. If the game continues, the turn passes to your opponent.</p></div>
   </section>
   <section class="rules-section">
-   <h3>03 · Employee Upgrades</h3>
-   <p>Every employee has three levels. Recruiting a copy of an employee automatically upgrades that employee to the next level. The level determines how far your marker moves:</p>
+   <h3>03 · Talent Upgrades</h3>
+   <p>Every Talent has three levels. Recruiting a copy of a Talent automatically upgrades that employee to the next level. The level determines how far your marker moves:</p>
    <div class="rules-values"><span><b>Level 1</b> · Top value</span><span><b>Level 2</b> · Middle value</span><span><b>Level 3</b> · Bottom value</span></div>
    <ul>
     <li>Positive value: move clockwise.</li>
@@ -405,8 +405,8 @@ function showRules(){
    <h3>04 · Winning and Losing</h3>
    <ul>
     <li><b>Catch your opponent:</b> If your marker reaches or passes your opponent's position, you catch them.</li>
-    <li><b>Three BRAINIAC employees:</b> You win.</li>
-    <li><b>Three CUT CORNERS employees:</b> You lose, unless an active effect such as TOP DOG changes the outcome.</li>
+    <li><b>Three BRAINIAC Talents:</b> You win.</li>
+    <li><b>Three CUT CORNERS Talents:</b> You lose, unless an active effect such as TOP DOG changes the outcome.</li>
     <li>Win and loss conditions are checked during the END step. If both players meet decisive conditions, the active player wins.</li>
     <li>If the Talent Scout is empty and your opponent has fewer than two cards in their PIPELINE, the game ends. The player closest to catching their opponent wins.</li>
    </ul>
@@ -423,9 +423,9 @@ function showRules(){
    </ul>
   </section>
   <section class="rules-section">
-   <h3>06 · Our Employees</h3>
+   <h3>06 · Our Talents</h3>
    <div class="rules-Employees">
-    <div class="rules-employee"><strong>THE LEAK</strong><small>Double Employee</small><div class="rules-ladder"><span>LEVEL 1<b>−1</b></span><span>LEVEL 2<b>+6</b></span><span>LEVEL 3<b>−1</b></span></div></div>
+    <div class="rules-employee"><strong>THE LEAK</strong><small>Double Talent</small><div class="rules-ladder"><span>LEVEL 1<b>−1</b></span><span>LEVEL 2<b>+6</b></span><span>LEVEL 3<b>−1</b></span></div></div>
     <div class="rules-employee"><strong>IT SECURITY</strong><small>Enforcer</small><div class="rules-ladder"><span>LEVEL 1<b>+1</b></span><span>LEVEL 2<b>+2</b></span><span>LEVEL 3<b>+3</b></span></div></div>
     <div class="rules-employee"><strong>BRAINIAC</strong><small>Codebreaker</small><div class="rules-ladder"><span>LEVEL 1<b>0</b></span><span>LEVEL 2<b>0</b></span><span>LEVEL 3<b>WIN</b></span></div></div>
     <div class="rules-employee"><strong>DADDY'S GIRL</strong><small>Saboteur</small><div class="rules-ladder"><span>LEVEL 1<b>−1</b></span><span>LEVEL 2<b>−1</b></span><span>LEVEL 3<b>−2</b></span></div></div>
