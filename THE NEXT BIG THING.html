@@ -146,9 +146,13 @@ header{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:
 .rules-types{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}
 .rules-types b{font:800 11px ui-monospace,monospace;color:#f5d991}
 .rules-types p{margin:4px 0 0}
-.rules-agents{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.rules-agents span{font-size:10px;padding:7px 8px;border-radius:6px;background:#102630;color:#c7d7da}
-.rules-agents b{color:#f5d991}
+.rules-agents{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.rules-employee{padding:9px;border:1px solid #ffffff20;border-radius:8px;background:#102630;color:#c7d7da}
+.rules-employee>strong{display:block;color:#f5d991;font-size:11px}
+.rules-employee>small{display:block;color:#a9bec4;font-size:9px;margin:2px 0 7px}
+.rules-ladder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.rules-ladder span{padding:5px 2px;text-align:center;border-radius:5px;background:#1d3943;font-size:8px;color:#a9bec4}
+.rules-ladder b{display:block;color:#edf5f5;font-size:13px}
 @media(max-width:480px){.rules-values{grid-template-columns:1fr 1fr}.rules-agents{grid-template-columns:1fr}.rules-step{grid-template-columns:68px 1fr}}
 </style></head>
 <body>
@@ -374,10 +378,14 @@ function showRules(){
   <section class="rules-section">
    <h3>06 · Our Employees</h3>
    <div class="rules-agents">
-    <span><b>THE LEAK</b> · Double Agent</span><span><b>IT SECURITY</b> · Enforcer</span>
-    <span><b>BRAINIAC</b> · Codebreaker</span><span><b>DADDY'S GIRL</b> · Saboteur</span>
-    <span><b>CUT CORNERS</b> · Daredevil</span><span><b>THE SECRETARY</b> · Sentinel</span>
-    <span><b>THE LUCKY ONE</b> · Sidekick</span><span><b>THE MOLE</b> · Mole</span>
+    <div class="rules-employee"><strong>THE LEAK</strong><small>Double Agent</small><div class="rules-ladder"><span>LEVEL 1<b>−1</b></span><span>LEVEL 2<b>+6</b></span><span>LEVEL 3<b>−1</b></span></div></div>
+    <div class="rules-employee"><strong>IT SECURITY</strong><small>Enforcer</small><div class="rules-ladder"><span>LEVEL 1<b>+1</b></span><span>LEVEL 2<b>+2</b></span><span>LEVEL 3<b>+3</b></span></div></div>
+    <div class="rules-employee"><strong>BRAINIAC</strong><small>Codebreaker</small><div class="rules-ladder"><span>LEVEL 1<b>0</b></span><span>LEVEL 2<b>0</b></span><span>LEVEL 3<b>WIN</b></span></div></div>
+    <div class="rules-employee"><strong>DADDY'S GIRL</strong><small>Saboteur</small><div class="rules-ladder"><span>LEVEL 1<b>−1</b></span><span>LEVEL 2<b>−1</b></span><span>LEVEL 3<b>−2</b></span></div></div>
+    <div class="rules-employee"><strong>CUT CORNERS</strong><small>Daredevil</small><div class="rules-ladder"><span>LEVEL 1<b>+2</b></span><span>LEVEL 2<b>+3</b></span><span>LEVEL 3<b>LOSS</b></span></div></div>
+    <div class="rules-employee"><strong>THE SECRETARY</strong><small>Sentinel</small><div class="rules-ladder"><span>LEVEL 1<b>0</b></span><span>LEVEL 2<b>+2</b></span><span>LEVEL 3<b>+6</b></span></div></div>
+    <div class="rules-employee"><strong>THE LUCKY ONE</strong><small>Sidekick</small><div class="rules-ladder"><span>LEVEL 1<b>+4</b></span><span>LEVEL 2<b>—</b></span><span>LEVEL 3<b>—</b></span></div></div>
+    <div class="rules-employee"><strong>THE MOLE</strong><small>Mole</small><div class="rules-ladder"><span>LEVEL 1<b>−3</b></span><span>LEVEL 2<b>—</b></span><span>LEVEL 3<b>—</b></span></div></div>
    </div>
   </section>
   <button class="btn primary" onclick="closeModal()">Close Rulebook</button>
