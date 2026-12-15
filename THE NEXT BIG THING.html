@@ -201,7 +201,7 @@ header{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:
 <section class="panel board-wrap"><div class="room-access"><button id="roomApple" class="active" onclick="switchRoom(0)">APPLE · Spelarrum 1</button><button id="roomMicrosoft" onclick="switchRoom(1)">MICROSOFT · Spelarrum 2</button></div>
 <div class="statusline"><span id="turnLabel">Förbereder spel</span><span id="deckLabel">TALENT SCOUT: 38</span><span id="roundLabel">Runda 1</span></div>
 <div class="board" id="board" role="img" aria-label="THE NEXT BIG THING-spelplan med 14 positioner, fyra NEXT GEN-rutor, Apple Home och Microsoft Home"></div><p class="muted" style="text-align:center">NEXT GEN spaces · TECH EXPO · APPLE HOME · MICROSOFT HOME</p>
-<section class="office-layout" id="officeLayout"><div class="office-board"><div class="office-heading"><h2 id="officeTitle">APPLE · EGET KONTOR</h2><small>TALENTS & RECRUITMENT</small></div><div class="office-grid" id="ownOffice"></div><p class="office-footnote">Nuvarande värde visar utfallet med befintligt antal Talents. Nästa rekrytering visar värdet om ytterligare en Talent rekryteras.</p></div><aside class="opponent-list"><h3 id="opponentTitle">MOTSTÅNDARENS TALENTS</h3><div id="opponentEmployees"></div></aside></section>
+<section class="office-layout" id="officeLayout"><div class="office-board"><div class="office-heading"><h2 id="officeTitle">APPLE · EGET KONTOR</h2><small>TALENTS & RECRUITMENT</small></div><div class="office-grid" id="ownOffice"></div><p class="office-footnote">Nuvarande värde visar utfallet med befintligt antal Talents. Nästa rekrytering visar värdet om ytterligare en Talent rekryteras.</p></div><aside class="opponent-list"><h3 id="opponentTitle">MOTSTÅNDARENS OFFICE</h3><div id="opponentEmployees"></div></aside></section>
 <div class="controls" style="margin-top:12px"><button class="btn primary" id="setupBtn">Bekräfta nytt spel · 0/2</button><button class="btn" id="rulesBtn">Regler</button></div><p class="muted" id="newGameStatus" aria-live="polite">Ett nytt spel startar när båda spelarna har bekräftat.</p>
 </section>
 <div class="right">
@@ -242,7 +242,7 @@ const GAME_CHANGERS=[
 {name:"FRESH CAPITAL",kind:"ongoing",id:"capital",text:"När du rekryterar DADDY'S GIRL flyttar du framåt i stället för bakåt."},
 {name:"TWIN TALENTS",kind:"instant",id:"twins",text:"Visa två likadana Talents från din PIPELINE. Rekrytera en och behåll den andra på handen."},
 {name:"TWO-FACED",kind:"ongoing",id:"twofaced",text:"När du rekryterar THE LEAK flyttar du dubbelt så långt, framåt eller bakåt."},
-{name:"CORPORATE COLLAPSE",kind:"instant",id:"collapse",text:"Töm båda spelarnas Talent play areas permanent."},
+{name:"CORPORATE COLLAPSE",kind:"instant",id:"collapse",text:"Töm båda spelarnas OFFICES permanent."},
 {name:"TURNCOAT",kind:"ongoing",id:"turncoat",text:"Du vinner om THE MOLE finns i ditt eget play area när din tur avslutas."}
 ];
 const $=id=>document.getElementById(id);
@@ -396,7 +396,7 @@ function showRules(){
   <section class="rules-section">
    <h3>02 · YOUR TURN</h3>
    <div class="rules-step"><b>PLAY</b><p>Choose two Talents from your PIPELINE. Decide which one to reveal face up; the other is played face down. They should normally have different names. Refill your PIPELINE to four Talents, drawing one Talent at a time and revealing each draw in sequence.</p></div>
-   <div class="rules-step"><b>RECRUIT</b><p>Your opponent chooses which of the two Talents they want. They recruit the chosen Talent; you recruit the other. Both Talents are placed face up in their owners' play areas.</p></div>
+   <div class="rules-step"><b>RECRUIT</b><p>Your opponent chooses which of the two Talents they want. They recruit the chosen Talent; you recruit the other. Both Talents are placed face up in their owners' OFFICES.</p></div>
    <div class="rules-step"><b>END</b><p>Check all win and loss conditions. If nobody wins or loses, the turn passes to your opponent.</p></div>
   </section>
   <section class="rules-section">
@@ -421,7 +421,7 @@ function showRules(){
     <li><b>Three CUT CORNERS:</b> You lose, unless TOP DOG changes the outcome.</li>
     <li><b>ALL-STAR TEAM:</b> You win if you have seven different Talents in play.</li>
     <li><b>HONEYPOT:</b> You win if your opponent is on your HOME space at the end step.</li>
-    <li><b>TURNCOAT:</b> You win if THE MOLE is in your play area when your turn ends.</li>
+    <li><b>TURNCOAT:</b> You win if THE MOLE is in your OFFICE when your turn ends.</li>
     <li>Win and loss conditions are checked during END. If both players meet decisive conditions, the active player wins.</li>
     <li>If TALENT SCOUT is empty and your opponent has fewer than two Talents in their PIPELINE, the game ends. The player closest to catching their opponent wins.</li>
    </ul>
@@ -452,11 +452,11 @@ function showRules(){
     <div class="rules-talent"><strong>TOP DOG · ONGOING</strong><small>If you have three CUT CORNERS in play, win at END instead of losing.</small></div>
     <div class="rules-talent"><strong>YOUNG TALENT · INSTANT</strong><small>Recruit the top Talent from TALENT SCOUT.</small></div>
     <div class="rules-talent"><strong>ANTIVIRUS UPDATE · ONGOING</strong><small>When you recruit IT SECURITY, move two additional spaces forward.</small></div>
-    <div class="rules-talent"><strong>TALENT POACHING · INSTANT</strong><small>Take one Talent from your opponent's play area and put it in your PIPELINE.</small></div>
+    <div class="rules-talent"><strong>TALENT POACHING · INSTANT</strong><small>Take one Talent from your opponent's OFFICE and put it in your PIPELINE.</small></div>
     <div class="rules-talent"><strong>FRESH CAPITAL · ONGOING</strong><small>When you recruit DADDY'S GIRL, move forward instead of backwards.</small></div>
     <div class="rules-talent"><strong>TWIN TALENTS · INSTANT</strong><small>Reveal two identical Talents from your PIPELINE. Recruit one and keep the other in your PIPELINE.</small></div>
     <div class="rules-talent"><strong>TWO-FACED · ONGOING</strong><small>When you recruit THE LEAK, move twice as far, forward or backwards.</small></div>
-    <div class="rules-talent"><strong>CORPORATE COLLAPSE · INSTANT</strong><small>Permanently clear both players' Talent play areas. Those Talents are removed from the game.</small></div>
+    <div class="rules-talent"><strong>CORPORATE COLLAPSE · INSTANT</strong><small>Permanently clear both players' OFFICES. Those Talents are removed from the game.</small></div>
     <div class="rules-talent"><strong>TURNCOAT · ONGOING</strong><small>Win if THE MOLE is in your play area when your turn ends.</small></div>
    </div>
   </section>
