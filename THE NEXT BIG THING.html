@@ -49,7 +49,7 @@ header{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:
 <div class="right">
 <section class="panel"><h2>Turens steg</h2><div id="phaseText">Starta ett nytt spel.</div><div id="phaseControls" class="controls" style="margin-top:10px"></div></section>
 <section class="panel"><h2>Agentkort på hand</h2><div id="hands"></div></section>
-<section class="panel"><h2>TECH EXPO · SPECIALKORT</h2><div class="statusline"><span id="marketDeckLabel">15 kort i leken</span><span id="marketDiscardLabel">0 använda</span></div><div id="marketSupply" class="blackmarket" style="margin-top:8px"></div><p class="muted">Landar en markör på en NEXT GEN-ruta får spelaren välja ett kort från TECH EXPO. Omedelbara effekter löses och kastas; pågående effekter ligger kvar.</p><div id="ongoing"></div><p class="muted">Promokort (utanför standardleken): CORPORATE COLLAPSE och TURNCOAT.</p></section>
+<section class="panel"><h2>TECH EXPO · SPECIALKORT</h2><div class="statusline"><span id="marketDeckLabel">15 kort i leken</span><span id="marketDiscardLabel">0 använda</span></div><div id="marketSupply" class="blackmarket" style="margin-top:8px"></div><p class="muted">Landar en markör på en NEXT GEN-ruta får spelaren välja ett kort från TECH EXPO. Omedelbara effekter löses och kastas; pågående effekter ligger kvar. Standardleken innehåller 15 kort. Promokorten visas separat och blandas inte in automatiskt.</p><div id="ongoing"></div><p class="muted">Promokort (utanför standardleken): CORPORATE COLLAPSE och TURNCOAT.</p></section>
 <section class="panel"><h2>Spellogg</h2><div class="log" id="log"></div></section>
 </div>
 <section class="panel"><h2>Agenternas nivåvärden</h2><table class="agent-table"><thead><tr><th>Agentkort</th><th>1 kort</th><th>2 kort</th><th>3+ kort</th></tr></thead><tbody id="agentReference"></tbody></table></section>
@@ -89,7 +89,7 @@ const $=id=>document.getElementById(id);
 let state=null,advanced=true,selected=[],pendingPair=null,marketQueue=[],roomView=0;
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const agentBy=n=>AGENTS.find(a=>a.name===n);
-function newState(){const deck=shuffle(AGENTS.flatMap(a=>Array(a.qty).fill(a.name)));const p=[{name:"Apple",home:0,pos:0,progress:0,hand:[],agents:[],discardCount:0,market:[]},{name:"Microsoft",home:7,pos:7,progress:0,hand:[],agents:[],discardCount:0,market:[]}];p.forEach(x=>x.hand=deck.splice(0,4));return{deck,players:p,active:0,round:1,phase:"play",played:null,marketDeck:shuffle(BLACK_MARKET.filter(c=>!c.promo)),supply:[],marketDiscard:[],winner:null,log:[],lastMoves:[]}}
+function newState(){const deck=shuffle(AGENTS.flatMap(a=>Array(a.qty).fill(a.name)));const p=[{name:"Apple",home:0,pos:0,progress:0,hand:[],agents:[],discardCount:0,market:[]},{name:"Microsoft",home:7,pos:7,progress:0,hand:[],agents:[],discardCount:0,market:[]}];p.forEach(x=>x.hand=deck.splice(0,4));return{deck,players:p,active:0,round:1,phase:"play",played:null,marketDeck:shuffle(BLACK_MARKET.filter(c=>!c.promo)),supply:[],marketDiscard:[],retired:{},winner:null,log:[],lastMoves:[]}}
 function log(t){state.log.unshift(t);state.log=state.log.slice(0,35)}
 function draw(p){while(p.hand.length<4&&state.deck.length)p.hand.push(state.deck.pop())}
 function valueFor(p,name){const n=p.agents.filter(x=>x===name).length;const a=agentBy(name);const i=Math.min(n,3)-1;return{count:n,value:a.values[i]??0}}
@@ -145,7 +145,17 @@ if(c.id==="offbooks"){const opts=p.hand.filter(n=>!p.agents.includes(n));const i
 if(c.id==="redeployment"){const i=pick(p.agents,"REDEPLOYMENT – välj agent att ta tillbaka");if(i>=0){const n=p.agents.splice(i,1)[0];p.hand.push(n);if(confirm("Rekrytera "+n+" omedelbart igen?")){p.hand.splice(p.hand.indexOf(n),1);recruit(n);draw(p);}}}
 if(c.id==="poaching"){const i=pick(opponent.agents,"TALENT POACHING – välj motståndarens agent");if(i>=0)p.hand.push(opponent.agents.splice(i,1)[0]);}
 if(c.id==="twins"){const opts=[...new Set(p.hand.filter(n=>p.hand.filter(x=>x===n).length>=2))];const i=pick(opts,"TWIN TALENTS – välj ett par");if(i>=0){const n=opts[i];p.hand.splice(p.hand.indexOf(n),1);recruit(n);}}
-if(c.id==="collapse"){state.players.forEach(x=>x.agents=[]);log("CORPORATE COLLAPSE: båda agentområdena tömdes.");}
+if(c.id==="collapse"){
+ const retired={};
+ state.players.forEach(player=>{player.agents.forEach(name=>retired[name]=(retired[name]||0)+1);player.agents=[];});
+ Object.entries(retired).forEach(([name,count])=>{
+  let left=count;
+  for(let i=state.deck.length-1;i>=0&&left>0;i--)if(state.deck[i]===name){state.deck.splice(i,1);left--;}
+  for(const player of state.players)for(let i=player.hand.length-1;i>=0&&left>0;i--)if(player.hand[i]===name){player.hand.splice(i,1);left--;}
+  state.retired[name]=(state.retired[name]||0)+count;
+ });
+ log("CORPORATE COLLAPSE: befintliga agenter togs bort permanent från spelet.");
+}
 }
 function showRules(){$("dialog").innerHTML='<h2>Regler · Snabböversikt</h2><p><b>Play:</b> Spela två olika agentkort, ett öppet och ett dolt. Dra sedan upp till fyra kort på hand.</p><p><b>Recruit:</b> Motståndaren väljer ett av de två korten. Motståndaren rekryterar det valda; aktiv spelare får det andra.</p><p><b>Förflyttning:</b> Räkna hur många kort av samma namn spelaren har efter rekryteringen. 1 kort = övre värdet, 2 = mittenvärdet, 3 eller fler = nedre värdet. Positivt går medurs, negativt moturs, 0 eller symbol flyttar inte.</p><p><b>End:</b> Tre BRAINIAC = vinst. Tre CUT CORNERS = förlust, om inte TOP DOG ändrar villkoret. Fånga motståndarens markör för att vinna. Vid samtidiga villkor vinner den aktiva spelaren.</p><p><b>Avancerat:</b> Använd brädsidans specialkortsrutor. Landar du på en NEXT GEN-ruta väljer du ett av tre synliga kort från TECH EXPO. Omedelbara effekter löses och kastas; pågående effekter gäller så länge kortet ligger framför dig.</p><p class="muted">Regelboken anger inte fullständig text för alla 15 TECH EXPO-kort i det uppladdade underlaget. De är därför redigerbara platshållare här, inte påhittade effekter.</p><button class="btn primary" onclick="closeModal()">Stäng</button>';$("modal").hidden=false}
 function closeModal(){$("modal").hidden=true}
