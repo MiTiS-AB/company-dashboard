@@ -126,6 +126,30 @@ header{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:
 .board-token.microsoft-token{background:radial-gradient(ellipse at 32% 22%,#fff9 0 4%,#72caff 18%,#0877c9 52%,#06345e 100%);border-color:#d8f1ff}
 .board-token svg{position:relative;width:65%;height:65%;filter:drop-shadow(0 2px 2px #0007)}
 @media(max-width:520px){.board{max-width:440px;aspect-ratio:1/1!important}.board-token{border-width:3px}}
+
+.rules-book{color:#edf5f5;max-width:680px;margin:auto}
+.rules-kicker{font:800 10px ui-monospace,monospace;letter-spacing:.22em;color:#e7c982}
+.rules-book>h2{font:700 28px Georgia,serif;margin:5px 0 7px!important;color:#f5d991}
+.rules-lead{font-size:13px;color:#c5d6d8;margin:0 0 18px}
+.rules-section{border-top:1px solid #ffffff20;padding:13px 0}
+.rules-section h3{margin:0 0 9px;color:#f1d48e;font-size:12px;letter-spacing:.09em}
+.rules-section p,.rules-section li{font-size:12px;line-height:1.55;color:#d9e4e5}
+.rules-section ul{padding-left:18px;margin:7px 0 0}
+.rules-section li{margin:4px 0}
+.rules-step{display:grid;grid-template-columns:78px 1fr;gap:8px;align-items:start;padding:7px 0;border-bottom:1px solid #ffffff12}
+.rules-step:last-child{border-bottom:0}
+.rules-step>b{color:#f5d991;font:800 12px ui-monospace,monospace}
+.rules-step p{margin:0}
+.rules-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0}
+.rules-values span,.rules-types>div{padding:9px;border:1px solid #ffffff20;border-radius:8px;background:#102630;color:#cbdadd;font-size:10px}
+.rules-values b{display:block;color:#f5d991;font-size:16px}
+.rules-types{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}
+.rules-types b{font:800 11px ui-monospace,monospace;color:#f5d991}
+.rules-types p{margin:4px 0 0}
+.rules-agents{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.rules-agents span{font-size:10px;padding:7px 8px;border-radius:6px;background:#102630;color:#c7d7da}
+.rules-agents b{color:#f5d991}
+@media(max-width:480px){.rules-values{grid-template-columns:1fr 1fr}.rules-agents{grid-template-columns:1fr}.rules-step{grid-template-columns:68px 1fr}}
 </style></head>
 <body>
 <header><a href="./MiTiS%20Dashboard.html">← MiTiS</a><div><h1>THE NEXT BIG THING</h1><small>GEMENSAMT SPELRUM · MICROSOFT VS APPLE</small></div><span style="margin-left:auto" id="modeLabel">Standardläge</span></header>
@@ -297,7 +321,70 @@ if(c.id==="collapse"){
  log("CORPORATE COLLAPSE: befintliga agenter togs bort permanent från spelet.");
 }
 }
-function showRules(){$("dialog").innerHTML='<h2>Regler · Snabböversikt</h2><p><b>Play:</b> Spela två olika agentkort, ett öppet och ett dolt. Dra sedan upp till fyra kort på hand.</p><p><b>Recruit:</b> Motståndaren väljer ett av de två korten. Motståndaren rekryterar det valda; aktiv spelare får det andra.</p><p><b>Förflyttning:</b> Räkna hur många kort av samma namn spelaren har efter rekryteringen. 1 kort = övre värdet, 2 = mittenvärdet, 3 eller fler = nedre värdet. Positivt går medurs, negativt moturs, 0 eller symbol flyttar inte.</p><p><b>End:</b> Tre BRAINIAC = vinst. Tre CUT CORNERS = förlust, om inte TOP DOG ändrar villkoret. Fånga motståndarens markör för att vinna. Vid samtidiga villkor vinner den aktiva spelaren.</p><p><b>Avancerat:</b> Använd brädsidans specialkortsrutor. Landar du på en NEXT GEN-ruta väljer du ett av tre synliga kort från TECH EXPO. Omedelbara effekter löses och kastas; pågående effekter gäller så länge kortet ligger framför dig.</p><p class="muted">Regelboken anger inte fullständig text för alla 15 TECH EXPO-kort i det uppladdade underlaget. De är därför redigerbara platshållare här, inte påhittade effekter.</p><button class="btn primary" onclick="closeModal()">Stäng</button>';$("modal").hidden=false}
+function showRules(){
+ $("dialog").innerHTML=`
+ <div class="rules-book">
+  <div class="rules-kicker">MiTiS · THE NEXT BIG THING</div>
+  <h2>Spelregler</h2>
+  <p class="rules-lead">Rekrytera agenter, bygg upp din organisation och fånga motståndarens markör innan din egen blir fångad.</p>
+  <section class="rules-section">
+   <h3>01 · Spelstart</h3>
+   <ul>
+    <li>Varje spelare börjar på sin egen hemruta.</li>
+    <li>Blanda agentkortleken och dela ut fyra kort till varje spelare.</li>
+    <li>Resten bildar agentkortleken. Blanda TECH EXPO-korten separat och lägg tre öppna kort i utbudet.</li>
+   </ul>
+  </section>
+  <section class="rules-section">
+   <h3>02 · En spelrunda</h3>
+   <div class="rules-step"><b>PLAY</b><p>Spela två agentkort från handen: ett öppet och ett dolt. Korten ska normalt ha olika namn. Fyll därefter på handen till fyra kort.</p></div>
+   <div class="rules-step"><b>RECRUIT</b><p>Motståndaren väljer vilket av de två korten hen vill rekrytera. Motståndaren får det valda kortet; du rekryterar det andra. Båda lägger sina kort öppet i sina respektive spelområden.</p></div>
+   <div class="rules-step"><b>END</b><p>Kontrollera vinst- och förlustvillkoren. Om spelet fortsätter går turen över till motståndaren.</p></div>
+  </section>
+  <section class="rules-section">
+   <h3>03 · Agenternas förflyttning</h3>
+   <p>Efter rekryteringen räknar varje spelare hur många exemplar av den rekryterade agenten som nu finns i det egna spelområdet. Antalet avgör vilket värde som används:</p>
+   <div class="rules-values"><span><b>1</b> exemplar · Övre värdet</span><span><b>2</b> exemplar · Mittenvärdet</span><span><b>3+</b> exemplar · Nedre värdet</span></div>
+   <ul>
+    <li>Positivt värde: flytta medurs.</li>
+    <li>Negativt värde: flytta moturs.</li>
+    <li>Värdet 0 eller en tom symbol: stå kvar.</li>
+   </ul>
+  </section>
+  <section class="rules-section">
+   <h3>04 · Vinst och förlust</h3>
+   <ul>
+    <li><b>Fånga motståndaren:</b> Om din markör når eller passerar motståndarens position fångar du den.</li>
+    <li><b>Tre BRAINIAC:</b> Du vinner.</li>
+    <li><b>Tre CUT CORNERS:</b> Du förlorar, om inte en aktiv effekt som TOP DOG ändrar utfallet.</li>
+    <li>Vinst och förlust avgörs först under END-steget. Om båda spelarna uppfyller avgörande villkor vinner den aktiva spelaren.</li>
+    <li>Om agentkortleken är tom och motståndaren har färre än två kort på hand avslutas spelet. Den som är närmast att fånga motståndaren vinner.</li>
+   </ul>
+  </section>
+  <section class="rules-section">
+   <h3>05 · TECH EXPO</h3>
+   <p>Landar din markör exakt på en NEXT GEN-ruta får du välja ett av de tre öppna TECH EXPO-korten. Fyll på utbudet direkt från TECH EXPO-leken.</p>
+   <div class="rules-types"><div><b>INSTANT</b><p>Effekten löses omedelbart. Lägg sedan kortet i kasthögen.</p></div><div><b>ONGOING</b><p>Lägg kortet framför dig. Effekten gäller så länge kortet ligger kvar i spel.</p></div></div>
+   <ul>
+    <li>Det gäller även om du landar på rutan genom att flytta bakåt.</li>
+    <li>Att passera en NEXT GEN-ruta räcker inte.</li>
+    <li>Om en effekt flyttar dig till ytterligare en NEXT GEN-ruta får du välja ett nytt kort efter att den pågående effekten lösts.</li>
+    <li>Om båda spelarna landar på en sådan ruta under samma tur väljer den aktiva spelaren först och löser hela sin effekt innan den andra spelaren väljer.</li>
+   </ul>
+  </section>
+  <section class="rules-section">
+   <h3>06 · Agentöversikt</h3>
+   <div class="rules-agents">
+    <span><b>THE LEAK</b> · Double Agent</span><span><b>IT SECURITY</b> · Enforcer</span>
+    <span><b>BRAINIAC</b> · Codebreaker</span><span><b>DADDY'S GIRL</b> · Saboteur</span>
+    <span><b>CUT CORNERS</b> · Daredevil</span><span><b>THE SECRETARY</b> · Sentinel</span>
+    <span><b>THE LUCKY ONE</b> · Sidekick</span><span><b>THE MOLE</b> · Mole</span>
+   </div>
+  </section>
+  <button class="btn primary" onclick="closeModal()">Stäng regelboken</button>
+ </div>`;
+ $("modal").hidden=false;
+}
 function closeModal(){$("modal").hidden=true}
 $("lockSwitch").onclick=()=>switchRoom(actionPlayer());$("setupBtn").onclick=newGame;$("rulesBtn").onclick=showRules;$("modal").onclick=e=>{if(e.target===$("modal"))closeModal()};
 $("hands").addEventListener("click",e=>{const b=e.target.closest("[data-card]");if(!b||state.phase!=="play"||roomView!==state.active)return;const i=Number(b.dataset.card);selected=selected.includes(i)?selected.filter(x=>x!==i):selected.length<2?[...selected,i]:[selected[1],i];render()});
