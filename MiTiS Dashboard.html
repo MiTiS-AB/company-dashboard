@@ -433,29 +433,83 @@ button,input,textarea,select{font:inherit}button{color:inherit}.topbar{min-heigh
 <div class="toolbar-group"><span class="toolbar-label">Planering</span><div class="toolbar-items"><button class="btn" data-add="calendar">Kalender</button><button class="btn" data-add="news">Nyheter</button><button class="btn" data-add="sales">Säljsamtal</button><button class="btn" data-add="subscription">Prenumerationer</button><button class="btn" data-add="pt">PT</button><button class="btn" data-add="recorder">Mötesinspelare</button></div></div>
 <div class="toolbar-group"><span class="toolbar-label">Verktyg</span><div class="toolbar-items"><a class="btn crm-link" href="./MiTiS%20CRM.html">CRM</a><a class="btn accounting-link" href="./Extern%20Bokf%C3%B6ring%20%E2%80%93%20exempel.svg" target="_blank" rel="noopener noreferrer">Bokföring</a><a class="btn accounting-link" href="./Ekonomistyrning%20%E2%80%93%20exempel.svg" target="_blank" rel="noopener noreferrer">Ekonomistyrning</a><button class="btn" id="closedWidgetsToggle" type="button" aria-expanded="false">Stängda (0)</button></div></div>
 </nav></header>
-<main id="canvas" class="canvas" aria-label="Arbetsyta"></main><aside class="closed-widgets-panel" id="closedWidgetsPanel" aria-label="Stängda widgets" hidden><div class="closed-widgets-head"><strong>Stängda widgets</strong><button class="btn icon" id="closedWidgetsClose" type="button" aria-label="Stäng listan">×</button></div><div class="closed-widgets-list" id="closedWidgetsList"></div><div class="closed-widgets-note">Innehållet sparas tills widgeten öppnas igen.</div></aside><aside class="owner-panel" id="ownerPanel" aria-label="Personlig yta" hidden><section class="owner-lock-screen" id="ownerLockScreen"><div class="owner-lock-card"><h2 id="ownerPanelTitle"></h2><p id="ownerGateDescription"></p><form class="owner-gate-form" id="ownerGateForm"><label for="ownerPassword">Lösenord</label><input id="ownerPassword" type="password" autocomplete="new-password" required><div id="ownerConfirmWrap"><label for="ownerPasswordConfirm">Bekräfta lösenord</label><input id="ownerPasswordConfirm" type="password" autocomplete="new-password" required></div><div class="owner-gate-error" id="ownerGateError" role="alert"></div><button class="smallbtn" id="ownerGateSubmit" type="submit">Skapa lösenord</button></form></div></section><section class="owner-space-view" id="ownerSpaceView" hidden><div class="owner-office" id="ownerOffice"><div class="owner-office-scene" aria-label="Lowes tomma personliga kontor"><img class="owner-office-image" src="assets/office-canvas.webp" alt="Tom kontorsmiljö med turkos vägg, trägolv och fönster"><div class="owner-office-binder-shelves" aria-hidden="true"><div class="owner-office-shelf" id="ownerOfficeShelfTop"></div><div class="owner-office-shelf" id="ownerOfficeShelfBottom"></div></div><div class="owner-office-desk" id="ownerOfficeDesk" aria-hidden="true"></div><a class="owner-email-object" id="ownerEmailObject" href="https://mail.google.com/mail/" target="_blank" rel="noopener noreferrer" aria-label="Öppna e-post" hidden></a><div class="owner-bookcase-object" id="ownerBookcaseObject" role="group" tabindex="0" aria-label="Personlig bokhylla" ><img class="owner-bookcase-object-image" id="ownerBookcaseLevel" src="assets/bookshelf/bookshelf-0-wood.png" alt="Bokhylla" aria-hidden="true"></div><div class="owner-safe-object" id="ownerSafeObject" role="group" aria-label="Interaktivt kassaskåp">
- <div class="owner-safe-frame">
-  <div class="owner-safe-top" aria-label="Sex föremål som används i lösenkoden">
-   <button class="owner-safe-item" type="button" data-safe-item="key" aria-label="Nyckel" title="Nyckel"><span aria-hidden="true">🗝️</span></button>
-   <button class="owner-safe-item" type="button" data-safe-item="watch" aria-label="Fickur" title="Fickur"><span aria-hidden="true">⌚</span></button>
-   <button class="owner-safe-item" type="button" data-safe-item="coin" aria-label="Mynt" title="Mynt"><span aria-hidden="true">🪙</span></button>
-   <button class="owner-safe-item" type="button" data-safe-item="scroll" aria-label="Pergament" title="Pergament"><span aria-hidden="true">📜</span></button>
-   <button class="owner-safe-item" type="button" data-safe-item="gem" aria-label="Ädelsten" title="Ädelsten"><span aria-hidden="true">💎</span></button>
-   <button class="owner-safe-item" type="button" data-safe-item="gear" aria-label="Kugghjul" title="Kugghjul"><span aria-hidden="true">⚙️</span></button>
+<main id="canvas" class="canvas" aria-label="Arbetsyta"></main><aside class="closed-widgets-panel" id="closedWidgetsPanel" aria-label="Stängda widgets" hidden><div class="closed-widgets-head"><strong>Stängda widgets</strong><button class="btn icon" id="closedWidgetsClose" type="button" aria-label="Stäng listan">×</button></div><div class="closed-widgets-list" id="closedWidgetsList"></div><div class="closed-widgets-note">Innehållet sparas tills widgeten öppnas igen.</div></aside><aside class="owner-panel" id="ownerPanel" aria-label="Personlig yta" hidden><section class="owner-lock-screen" id="ownerLockScreen"><div class="owner-lock-card"><h2 id="ownerPanelTitle"></h2><p id="ownerGateDescription"></p><form class="owner-gate-form" id="ownerGateForm"><label for="ownerPassword">Lösenord</label><input id="ownerPassword" type="password" autocomplete="new-password" required><div id="ownerConfirmWrap"><label for="ownerPasswordConfirm">Bekräfta lösenord</label><input id="ownerPasswordConfirm" type="password" autocomplete="new-password" required></div><div class="owner-gate-error" id="ownerGateError" role="alert"></div><button class="smallbtn" id="ownerGateSubmit" type="submit">Skapa lösenord</button></form></div></section><section class="owner-space-view" id="ownerSpaceView" hidden><div class="owner-office" id="ownerOffice"><div class="owner-office-scene" aria-label="Lowes tomma personliga kontor"><img class="owner-office-image" src="assets/office-canvas.webp" alt="Tom kontorsmiljö med turkos vägg, trägolv och fönster"><div class="owner-office-binder-shelves" aria-hidden="true"><div class="owner-office-shelf" id="ownerOfficeShelfTop"></div><div class="owner-office-shelf" id="ownerOfficeShelfBottom"></div></div><div class="owner-office-desk" id="ownerOfficeDesk" aria-hidden="true"></div><a class="owner-email-object" id="ownerEmailObject" href="https://mail.google.com/mail/" target="_blank" rel="noopener noreferrer" aria-label="Öppna e-post" hidden></a><div class="owner-bookcase-object" id="ownerBookcaseObject" role="group" tabindex="0" aria-label="Personlig bokhylla" ><img class="owner-bookcase-object-image" id="ownerBookcaseLevel" src="assets/bookshelf/bookshelf-0-wood.png" alt="Bokhylla" aria-hidden="true"></div><div class="owner-safe-object" id="ownerSafeObject" role="group" aria-label="Hemligt kassaskåp bakom spegel">
+ <div class="owner-mirror-scene" id="ownerMirrorScene">
+  <div class="owner-mirror" id="ownerMirror">
+   <svg viewBox="0 0 360 540" role="img" aria-label="Antik väggspegel med mörk träram" class="owner-mirror-art">
+    <defs>
+     <linearGradient id="mirrorWood" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0b765"/><stop offset=".18" stop-color="#8c4c22"/><stop offset=".42" stop-color="#d28a3d"/><stop offset=".7" stop-color="#63351d"/><stop offset="1" stop-color="#c47b36"/></linearGradient>
+     <linearGradient id="mirrorGlass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d4e5d9"/><stop offset=".28" stop-color="#6b9890"/><stop offset=".62" stop-color="#315d5b"/><stop offset="1" stop-color="#b7cfc2"/></linearGradient>
+     <filter id="mirrorShadow" x="-30%" y="-20%" width="160%" height="150%"><feGaussianBlur stdDeviation="9"/></filter>
+    </defs>
+    <rect x="18" y="12" width="324" height="516" rx="18" fill="#071b1c" opacity=".42" filter="url(#mirrorShadow)"/>
+    <rect x="16" y="8" width="328" height="520" rx="15" fill="url(#mirrorWood)" stroke="#4b2918" stroke-width="7"/>
+    <rect x="31" y="23" width="298" height="490" rx="8" fill="#3c2419" stroke="#e2aa5d" stroke-width="4"/>
+    <rect x="43" y="35" width="274" height="466" rx="5" fill="url(#mirrorGlass)" stroke="#4b3022" stroke-width="5"/>
+    <path d="M55 48h90L55 220zM305 48h-60l60 132z" fill="#fff" opacity=".13"/>
+    <path d="M55 455 150 360M305 455 220 370" stroke="#d7e8dc" stroke-width="3" opacity=".16"/>
+    <path d="M28 52q20 0 20 20M332 52q-20 0-20 20M28 486q20 0 20-20M332 486q-20 0-20-20" fill="none" stroke="#f4c77d" stroke-width="5"/>
+    <circle cx="310" cy="485" r="13" fill="#d6a24f" stroke="#5c351d" stroke-width="4"/>
+    <circle cx="310" cy="485" r="4" fill="#fff0bd"/>
+   </svg>
+   <button class="owner-mirror-reveal" id="ownerMirrorReveal" type="button" aria-label="Öppna den dolda spegelmekanismen" title="Tryck för att öppna"></button>
   </div>
-  <div class="owner-safe-cabinet">
-   <div class="owner-safe-inner" id="ownerSafeInner" hidden><span class="owner-safe-inner-glow">✦</span><strong>KASSASKÅPET ÄR ÖPPET</strong><span>Förvaringen är upplåst.</span></div>
-   <div class="owner-safe-door" id="ownerSafeDoor" aria-hidden="true">
-    <div class="owner-safe-door-inset"><div class="owner-safe-wheel"><span></span></div><div class="owner-safe-bolts"></div><div class="owner-safe-door-mark">M</div></div>
-   </div>
-   <div class="owner-safe-controls">
-    <div class="owner-safe-progress" id="ownerSafeProgress" aria-label="Åtta steg i lösenkoden"></div>
-    <p class="owner-safe-status" id="ownerSafeStatus" aria-live="polite">Välj föremålen i rätt följd.</p>
-    <div class="owner-safe-actions">
-     <button type="button" id="ownerSafeSetCode">Ställ in kod</button>
-     <button type="button" id="ownerSafeReset">Återställ</button>
-     <button type="button" id="ownerSafeSaveCode" disabled>Spara kod</button>
-     <button type="button" id="ownerSafeRelock" hidden>Lås igen</button>
+  <div class="owner-vault-reveal" id="ownerVaultReveal" hidden>
+   <div class="owner-vault-outer" id="ownerVaultOuter">
+    <div class="owner-vault-closed" id="ownerVaultClosed">
+     <svg viewBox="0 0 420 560" class="owner-vault-art" role="img" aria-label="Massivt väggmonterat kassaskåp">
+      <defs>
+       <linearGradient id="vaultSteel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#89949a"/><stop offset=".18" stop-color="#303d45"/><stop offset=".52" stop-color="#111b22"/><stop offset=".8" stop-color="#4c5960"/><stop offset="1" stop-color="#172128"/></linearGradient>
+       <linearGradient id="vaultGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe2a0"/><stop offset=".45" stop-color="#b98235"/><stop offset="1" stop-color="#68431f"/></linearGradient>
+      </defs>
+      <rect x="13" y="12" width="394" height="536" rx="22" fill="#171c1e" stroke="url(#vaultGold)" stroke-width="12"/>
+      <rect x="31" y="30" width="358" height="500" rx="15" fill="url(#vaultSteel)" stroke="#111719" stroke-width="8"/>
+      <rect x="50" y="48" width="320" height="464" rx="12" fill="none" stroke="url(#vaultGold)" stroke-width="5"/>
+      <circle cx="210" cy="276" r="104" fill="#17232a" stroke="url(#vaultGold)" stroke-width="13"/>
+      <circle cx="210" cy="276" r="76" fill="url(#vaultSteel)" stroke="#d4ad68" stroke-width="8"/>
+      <circle cx="210" cy="276" r="20" fill="url(#vaultGold)"/>
+      <g stroke="#d9b36b" stroke-width="13" stroke-linecap="round"><path d="M210 193v-32M210 391v-32M127 276H95M325 276h-32M151 217l-24-24M293 359l-24-24M269 217l24-24M151 335l-24 24"/></g>
+      <g fill="url(#vaultGold)"><circle cx="72" cy="75" r="9"/><circle cx="348" cy="75" r="9"/><circle cx="72" cy="485" r="9"/><circle cx="348" cy="485" r="9"/></g>
+      <text x="210" y="455" text-anchor="middle" fill="#e7c783" font-family="Georgia,serif" font-size="24" letter-spacing="7">MiTiS</text>
+     </svg>
+     <button id="ownerVaultOpen" class="owner-vault-open" type="button" aria-label="Öppna det stora kassaskåpet"></button>
+    </div>
+    <div class="owner-vault-interior" id="ownerVaultInterior" hidden>
+     <div class="owner-vault-treasure">
+      <div class="owner-vault-treasure-glow"></div>
+      <div class="owner-vault-wealth">
+       <span class="owner-vault-diamond">◆</span><span class="owner-vault-diamond">✦</span><span class="owner-vault-diamond">◆</span>
+       <div class="owner-vault-cash"><i></i><i></i><i></i></div>
+       <div class="owner-vault-goldbars"><i></i><i></i><i></i></div>
+       <div class="owner-vault-coins">◉ ◉ ◉ ◉ ◉</div>
+      </div>
+      <div class="owner-mini-safe" id="ownerMiniSafe">
+       <div class="owner-mini-safe-top">PRIVATE RESERVE</div>
+       <div class="owner-mini-safe-door" id="ownerMiniSafeDoor"><div class="owner-mini-safe-wheel"></div><span class="owner-mini-safe-mark">M</span></div>
+       <div class="owner-mini-safe-inside" id="ownerMiniSafeInside" hidden><span>✦</span><strong>HEMLIGT INNEHÅLL</strong></div>
+      </div>
+     </div>
+     <div class="owner-vault-artifacts">
+      <p class="owner-vault-artifacts-title">Föremålens ordning öppnar det inre kassaskåpet</p>
+      <div class="owner-vault-artifact-grid">
+       <button type="button" class="owner-vault-artifact" data-safe-item="key" aria-label="Gammal nyckel" title="Gammal nyckel"><svg viewBox="0 0 64 64"><path d="M39 11a15 15 0 1 0 0 30 15 15 0 0 0 0-30Zm-11 24L9 54m0 0h12v-9h9" fill="none" stroke="#e2bb70" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="39" cy="26" r="5" fill="#e2bb70"/></svg></button>
+       <button type="button" class="owner-vault-artifact" data-safe-item="watch" aria-label="Fickur" title="Fickur"><svg viewBox="0 0 64 64"><circle cx="32" cy="35" r="21" fill="#a77a3c" stroke="#f2d18a" stroke-width="4"/><circle cx="32" cy="35" r="15" fill="#e9d8a8"/><path d="M32 23v13l9 5M27 8h10v7H27z" stroke="#6b4928" stroke-width="4" fill="none" stroke-linecap="round"/></svg></button>
+       <button type="button" class="owner-vault-artifact" data-safe-item="coin" aria-label="Guldmynt" title="Guldmynt"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="25" fill="#b77c28" stroke="#f5d17c" stroke-width="5"/><circle cx="32" cy="32" r="18" fill="none" stroke="#704b20" stroke-width="2"/><path d="M38 18c-15-5-21 7-8 13s6 18-8 14m10-31v36" fill="none" stroke="#f9e1a1" stroke-width="4" stroke-linecap="round"/></svg></button>
+       <button type="button" class="owner-vault-artifact" data-safe-item="scroll" aria-label="Förseglat dokument" title="Förseglat dokument"><svg viewBox="0 0 64 64"><path d="M16 10h32v43H16z" fill="#d7bd83" stroke="#78532b" stroke-width="4"/><path d="M22 20h20M22 28h20M22 36h15" stroke="#8c693d" stroke-width="3"/><circle cx="43" cy="46" r="8" fill="#a33b2c" stroke="#e2b66d" stroke-width="2"/></svg></button>
+       <button type="button" class="owner-vault-artifact" data-safe-item="gem" aria-label="Smaragd" title="Smaragd"><svg viewBox="0 0 64 64"><path d="M17 10h30l12 17-27 30L5 27z" fill="#138d75" stroke="#8fe0bc" stroke-width="3"/><path d="m17 10 15 47 15-47M5 27h54M17 10l15 17 15-17" fill="none" stroke="#b5f2d8" stroke-width="2"/></svg></button>
+       <button type="button" class="owner-vault-artifact" data-safe-item="gear" aria-label="Kugghjul" title="Kugghjul"><svg viewBox="0 0 64 64"><path d="M27 5h10l3 8 7 3 8-2 5 9-5 7v7l5 7-5 9-8-2-7 3-3 8H27l-3-8-7-3-8 2-5-9 5-7v-7l-5-7 5-9 8 2 7-3z" fill="#9b9da0" stroke="#e5c27e" stroke-width="3"/><circle cx="32" cy="32" r="11" fill="#253139" stroke="#e5c27e" stroke-width="4"/></svg></button>
+      </div>
+      <div class="owner-mini-safe-controls">
+       <div class="owner-safe-progress" id="ownerSafeProgress" aria-label="Åtta steg i lösenkoden"></div>
+       <p class="owner-safe-status" id="ownerSafeStatus" aria-live="polite">Välj föremålen i rätt följd.</p>
+       <div class="owner-safe-actions">
+        <button type="button" id="ownerSafeSetCode">Ställ in kod</button>
+        <button type="button" id="ownerSafeReset">Återställ</button>
+        <button type="button" id="ownerSafeSaveCode" disabled hidden>Spara kod</button>
+        <button type="button" id="ownerSafeRelock" hidden>Lås igen</button>
+       </div>
+      </div>
+     </div>
     </div>
    </div>
   </div>
@@ -521,7 +575,7 @@ function ownerRenderBookLists(){ const active=document.getElementById('ownerBook
    order.append(up,down);row.append(order);
   }
   container.append(row) } (ownerSessionDoc?.books||[]).forEach(book=>addBookRow(active,book,false)); (ownerSessionDoc?.archivedBooks||[]).forEach(book=>addBookRow(archived,book,true)); if(!active.children.length)active.textContent='Inga böcker ännu'; if(!archived.children.length)archived.textContent='Arkivet är tomt'; ownerUpdateBulkDeleteButton()}function ownerAskDeleteBookKeys(keys){ownerPendingDeleteKeys=keys.slice();const count=keys.length,copy=document.getElementById('ownerBookDeleteConfirmText');copy.textContent=count===1?'Vill du radera den här boken?':'Vill du radera '+count+' markerade böcker?';document.getElementById('ownerBookDeleteConfirm').hidden=false;document.getElementById('ownerBookDeleteCancel').focus()}function ownerCancelDeleteBooks(){ownerPendingDeleteKeys=[];document.getElementById('ownerBookDeleteConfirm').hidden=true}async function ownerConfirmDeleteBooks(){if(!ownerSessionDoc||!ownerPendingDeleteKeys.length)return;const keys=new Set(ownerPendingDeleteKeys);let removed=0;ownerSessionDoc.books=(ownerSessionDoc.books||[]).filter(book=>{if(keys.has(ownerBookKey(book.id,false))){removed++;return false}return true});ownerSessionDoc.archivedBooks=(ownerSessionDoc.archivedBooks||[]).filter(book=>{if(keys.has(ownerBookKey(book.id,true))){removed++;return false}return true});const editingKey=ownerEditingBookId?ownerBookKey(ownerEditingBookId,ownerEditingArchived):null;const deletedCurrent=!!(editingKey&&keys.has(editingKey));ownerSelectedBookIds.clear();ownerPendingDeleteKeys=[];document.getElementById('ownerBookDeleteConfirm').hidden=true;ownerRenderBooks();if(deletedCurrent){ownerEditingBookId=null;ownerEditingArchived=false;document.getElementById('ownerBookEditorHeading').textContent='Skapa en bok';document.getElementById('ownerBookForm').reset();document.getElementById('ownerBookTitle').value='';document.getElementById('ownerBookSubtitle').value='';document.getElementById('ownerBookBody').value='';document.getElementById('ownerBookImportant').checked=false;ownerSelectBookColor(null);document.getElementById('ownerBookDelete').hidden=true;document.getElementById('ownerBookArchive').hidden=true;document.getElementById('ownerBookArchive').style.setProperty('display','none','important');document.getElementById('ownerBookSave').textContent='Skapa bok';ownerUpdateBookCounter(true);document.getElementById('ownerBookTitle').focus()}try{await saveOwnerDocumentNow();ownerStatus(removed===1?'Boken raderades.':removed+' böcker raderades.')}catch{ownerStatus('Böckerna kunde inte raderas från den krypterade arbetsytan.')}}let ownerEditingBookId=null,ownerEditingArchived=false,ownerSelectedBookColor=null;function ownerOpenBookWindow(){if(!ownerSessionDoc)return;const full=(ownerSessionDoc.books||[]).length>=12;ownerEditingBookId=null;ownerEditingArchived=false;document.getElementById('ownerBookEditorHeading').textContent=full?'Bokhyllan är full':'Skapa en bok';document.getElementById('ownerBookForm').reset();document.getElementById('ownerBookTitle').value='';document.getElementById('ownerBookSubtitle').value='';document.getElementById('ownerBookBody').value='';document.getElementById('ownerBookImportant').checked=false;ownerSelectBookColor(null);document.getElementById('ownerBookDelete').hidden=true;document.getElementById('ownerBookArchive').hidden=true;document.getElementById('ownerBookArchive').style.setProperty('display','none','important');document.getElementById('ownerBookSave').textContent='Skapa bok';document.getElementById('ownerBookSave').disabled=full;document.getElementById('ownerBookAdd').disabled=full;document.getElementById('ownerBookAdd').title=full?'Bokhyllan är full (12 av 12 böcker)':'Skapa en ny bok';document.getElementById('ownerBookEditor').hidden=false;ownerRenderBookLists();ownerUpdateBookCounter(true);if(full){document.querySelector('#ownerBookList .owner-book-list-item')?.focus()}else{document.getElementById('ownerBookTitle').focus()}}function ownerOpenBook(id,isArchived=false){const collection=isArchived?(ownerSessionDoc.archivedBooks||[]):(ownerSessionDoc.books||[]),book=collection.find(item=>item.id===id);if(!book)return;ownerEditingBookId=id;ownerEditingArchived=isArchived;document.getElementById('ownerBookEditorHeading').textContent=isArchived?'Arkiverad bok':'Redigera bok';document.getElementById('ownerBookTitle').value=book.title||'';document.getElementById('ownerBookSubtitle').value=book.subtitle||'';document.getElementById('ownerBookBody').value=book.body||'';document.getElementById('ownerBookImportant').checked=!!book.important;ownerSelectBookColor(book.color||null);document.getElementById('ownerBookDelete').hidden=false;document.getElementById('ownerBookArchive').hidden=false;document.getElementById('ownerBookArchive').style.setProperty('display','inline-flex','important');document.getElementById('ownerBookArchive').textContent=isArchived?'Återställ bok':'Arkivera bok';document.getElementById('ownerBookSave').textContent='Spara ändringar';document.getElementById('ownerBookSave').disabled=false;document.getElementById('ownerBookEditor').hidden=false;ownerUpdateBookCounter(false)}function ownerSelectBookColor(color){ownerSelectedBookColor=null;}function ownerCloseBookEditor(){document.getElementById('ownerBookEditor').hidden=true;ownerEditingBookId=null;ownerEditingArchived=false}document.getElementById('ownerBookNew').addEventListener('click',ownerOpenBookWindow);document.getElementById('ownerBookAdd').addEventListener('click',ownerOpenBookWindow);const ownerBookcaseObject=document.getElementById('ownerBookcaseObject');
-const ownerOfficeLayerItems=[{id:'ownerBookcaseObject',label:'Bokhylla'},{id:'ownerSafeObject',label:'Kassaskåp'}];
+const ownerOfficeLayerItems=[{id:'ownerBookcaseObject',label:'Bokhylla'},{id:'ownerSafeObject',label:'Spegel och kassaskåp'}];
 function ownerGetOfficeLayerOrder(){
  const saved=Array.isArray(state.ownerOfficeLayerOrder)?state.ownerOfficeLayerOrder:[];
  const known=new Set(ownerOfficeLayerItems.map(item=>item.id));
@@ -552,6 +606,14 @@ ownerOfficeLayerList.addEventListener('click',event=>{
  state.ownerOfficeLayerOrder=order;ownerRenderOfficeLayerOrder();save();
 });
 const ownerSafeObject=document.getElementById('ownerSafeObject');
+const ownerMirrorReveal=document.getElementById('ownerMirrorReveal');
+const ownerMirror=document.getElementById('ownerMirror');
+const ownerVaultReveal=document.getElementById('ownerVaultReveal');
+const ownerVaultOpen=document.getElementById('ownerVaultOpen');
+const ownerVaultClosed=document.getElementById('ownerVaultClosed');
+const ownerVaultInterior=document.getElementById('ownerVaultInterior');
+const ownerMiniSafeDoor=document.getElementById('ownerMiniSafeDoor');
+const ownerMiniSafeInside=document.getElementById('ownerMiniSafeInside');
 const ownerSafeItems=[...ownerSafeObject.querySelectorAll('[data-safe-item]')];
 const ownerSafeProgress=document.getElementById('ownerSafeProgress');
 const ownerSafeStatus=document.getElementById('ownerSafeStatus');
@@ -559,71 +621,53 @@ const ownerSafeSetCode=document.getElementById('ownerSafeSetCode');
 const ownerSafeReset=document.getElementById('ownerSafeReset');
 const ownerSafeSaveCode=document.getElementById('ownerSafeSaveCode');
 const ownerSafeRelock=document.getElementById('ownerSafeRelock');
-const ownerSafeDoor=document.getElementById('ownerSafeDoor');
-const ownerSafeInner=document.getElementById('ownerSafeInner');
-let ownerSafeMode='unlock',ownerSafeDraft=[],ownerSafeEntry=[],ownerSafeIsOpen=false;
+let ownerSafeMode='unlock',ownerSafeDraft=[],ownerSafeEntry=[],ownerSafeIsOpen=false,ownerMirrorIsOpen=false,ownerVaultIsOpen=false;
 function ownerSafeRender(){
  ownerSafeProgress.replaceChildren();
  const count=ownerSafeMode==='setup'?ownerSafeDraft.length:ownerSafeEntry.length;
  for(let i=0;i<8;i++){const dot=document.createElement('span');dot.className='owner-safe-step'+(i<count?' is-filled':'');dot.textContent=i<count?'●':'○';ownerSafeProgress.append(dot)}
  ownerSafeSetCode.textContent=ownerSafeMode==='setup'?'Avbryt kodinställning':'Ställ in kod';
- ownerSafeSaveCode.hidden=ownerSafeMode!=='setup';
- ownerSafeSaveCode.disabled=ownerSafeDraft.length!==8;
- ownerSafeReset.textContent=ownerSafeMode==='setup'?'Börja om':'Återställ';
+ ownerSafeSaveCode.hidden=ownerSafeMode!=='setup';ownerSafeSaveCode.disabled=ownerSafeDraft.length!==8;
  ownerSafeRelock.hidden=!ownerSafeIsOpen;
- ownerSafeObject.classList.toggle('is-open',ownerSafeIsOpen);
- ownerSafeInner.hidden=!ownerSafeIsOpen;
- ownerSafeDoor.setAttribute('aria-hidden',String(ownerSafeIsOpen));
+ ownerMiniSafeInside.hidden=!ownerSafeIsOpen;
+ ownerMiniSafeDoor.hidden=ownerSafeIsOpen;
  ownerSafeItems.forEach(button=>button.classList.toggle('is-selected',ownerSafeMode==='setup'&&ownerSafeDraft.length>0&&ownerSafeDraft[ownerSafeDraft.length-1]===button.dataset.safeItem));
 }
 function ownerSafeSetStatus(message){ownerSafeStatus.textContent=message}
+ownerMirrorReveal.addEventListener('click',()=>{ownerMirrorIsOpen=true;ownerSafeObject.classList.add('mirror-open');ownerVaultReveal.hidden=false;ownerMirror.setAttribute('aria-hidden','true');ownerMirrorReveal.disabled=true});
+ownerVaultOpen.addEventListener('click',()=>{ownerVaultIsOpen=true;ownerVaultClosed.hidden=true;ownerVaultInterior.hidden=false;ownerSafeSetStatus('Välj föremålen i rätt följd för att öppna det inre kassaskåpet.');});
 ownerSafeItems.forEach(button=>button.addEventListener('click',()=>{
- if(ownerSafeIsOpen)return;
+ if(!ownerVaultIsOpen||ownerSafeIsOpen)return;
  const item=button.dataset.safeItem,label=button.getAttribute('aria-label');
  if(ownerSafeMode==='setup'){
   if(ownerSafeDraft.length>=8)return;
-  ownerSafeDraft.push(item);
-  ownerSafeSetStatus('Kodinställning: '+ownerSafeDraft.length+' av 8 valda.');
-  ownerSafeRender();
-  return;
+  ownerSafeDraft.push(item);ownerSafeSetStatus('Kodinställning: '+ownerSafeDraft.length+' av 8 valda.');ownerSafeRender();return;
  }
  const code=ownerSessionDoc&&Array.isArray(ownerSessionDoc.safeCode)?ownerSessionDoc.safeCode:null;
  if(!code||code.length!==8){ownerSafeSetStatus('Ingen kod är inställd. Välj ”Ställ in kod” först.');return}
- if(item!==code[ownerSafeEntry.length]){
-  ownerSafeEntry=[];
-  ownerSafeSetStatus('Fel följd. Försök igen från början.');
-  ownerSafeRender();
-  return;
- }
+ if(item!==code[ownerSafeEntry.length]){ownerSafeEntry=[];ownerSafeSetStatus('Fel följd. Försök igen från början.');ownerSafeRender();return}
  ownerSafeEntry.push(item);
- if(ownerSafeEntry.length===8){
-  ownerSafeIsOpen=true;
-  ownerSafeSetStatus('Rätt kod. Kassaskåpet är upplåst.');
- }else ownerSafeSetStatus(label+' registrerad · '+ownerSafeEntry.length+' av 8.');
+ if(ownerSafeEntry.length===8){ownerSafeIsOpen=true;ownerSafeSetStatus('Rätt kod. Det inre kassaskåpet är upplåst.')}
+ else ownerSafeSetStatus(label+' registrerad · '+ownerSafeEntry.length+' av 8.');
  ownerSafeRender();
 }));
 ownerSafeSetCode.addEventListener('click',()=>{
- if(ownerSafeMode==='setup'){ownerSafeMode='unlock';ownerSafeDraft=[];ownerSafeSetStatus('Kodinställningen avbröts.');}
- else{ownerSafeMode='setup';ownerSafeDraft=[];ownerSafeEntry=[];ownerSafeSetStatus('Välj åtta föremål i önskad ordning. Upprepningar är tillåtna.');}
+ if(ownerSafeMode==='setup'){ownerSafeMode='unlock';ownerSafeDraft=[];ownerSafeSetStatus('Kodinställningen avbröts.')}
+ else{ownerSafeMode='setup';ownerSafeDraft=[];ownerSafeEntry=[];ownerSafeSetStatus('Välj åtta föremål i önskad ordning. Upprepningar är tillåtna.')}
  ownerSafeRender();
 });
 ownerSafeReset.addEventListener('click',()=>{
- if(ownerSafeMode==='setup'){ownerSafeDraft=[];ownerSafeSetStatus('Kodinställningen är tom. Välj åtta föremål.');}
- else{ownerSafeEntry=[];ownerSafeSetStatus('Inmatningen är återställd. Börja från första föremålet.');}
+ if(ownerSafeMode==='setup'){ownerSafeDraft=[];ownerSafeSetStatus('Kodinställningen är tom. Välj åtta föremål.')}
+ else{ownerSafeEntry=[];ownerSafeSetStatus('Inmatningen är återställd. Börja från första föremålet.')}
  ownerSafeRender();
 });
 ownerSafeSaveCode.addEventListener('click',()=>{
  if(ownerSafeDraft.length!==8||!ownerSessionDoc)return;
- ownerSessionDoc.safeCode=ownerSafeDraft.slice();
- ownerSafeMode='unlock';ownerSafeEntry=[];ownerSafeDraft=[];
- ownerSafeSetStatus('Ny åttastegskod sparad krypterat.');
- ownerSafeRender();
- ownerScheduleSave();
+ ownerSessionDoc.safeCode=ownerSafeDraft.slice();ownerSafeMode='unlock';ownerSafeEntry=[];ownerSafeDraft=[];
+ ownerSafeSetStatus('Ny åttastegskod sparad krypterat.');ownerSafeRender();ownerScheduleSave();
 });
 ownerSafeRelock.addEventListener('click',()=>{
- ownerSafeIsOpen=false;ownerSafeEntry=[];
- ownerSafeSetStatus('Kassaskåpet är låst igen.');
- ownerSafeRender();
+ ownerSafeIsOpen=false;ownerSafeEntry=[];ownerSafeSetStatus('Det inre kassaskåpet är låst igen.');ownerSafeRender();
 });
 ownerSafeRender();
 function ownerInitBookcaseDrag(){
@@ -953,34 +997,53 @@ window.addEventListener('pageshow',ownerTryRestoreSession);restoreNotesWidget();
 .owner-book-hotspot.owner-book-hotspot-2{left:27.5%!important;top:22.2%!important;width:6.2%!important;height:14.9%!important;border-radius:10px / 7px!important}
 </style>
 <style id="owner-safe-object-style">
-.owner-safe-object{position:absolute!important;z-index:18!important;left:clamp(120px,17vw,280px)!important;bottom:7%!important;height:54%!important;aspect-ratio:2/3!important;width:auto!important;max-width:30%!important;display:block!important;filter:drop-shadow(0 13px 17px #071a1a77)!important;pointer-events:auto!important}
-.owner-safe-frame{position:relative!important;width:100%!important;height:100%!important;box-sizing:border-box!important;padding:4.5%!important;border:5px solid #6f4324!important;border-radius:12px!important;background:linear-gradient(115deg,#c17b35 0%,#6e3c1d 13%,#d18a3d 23%,#65391e 50%,#c47a32 82%,#573018 100%)!important;box-shadow:inset 0 0 0 2px #e6b66b, inset 0 0 18px #24130d,0 8px 18px #071a1a66!important}
-.owner-safe-top{position:absolute!important;z-index:4!important;left:3%!important;right:3%!important;top:-7%!important;height:19%!important;display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;align-items:end!important;gap:1%!important;padding:0 1%!important}
-.owner-safe-item{min-width:0!important;height:100%!important;padding:0!important;border:0!important;background:transparent!important;color:#fff4d6!important;display:flex!important;align-items:center!important;justify-content:center!important;cursor:pointer!important;filter:drop-shadow(0 3px 2px #1c100b99)!important;transition:transform .14s ease,filter .14s ease!important}
-.owner-safe-item span{font-size:clamp(19px,2.4vw,36px)!important;line-height:1!important}
-.owner-safe-item:hover,.owner-safe-item:focus-visible{transform:translateY(-5px) scale(1.12)!important;filter:drop-shadow(0 0 5px #ffe6a0) drop-shadow(0 4px 3px #1c100b99)!important;outline:none!important}
-.owner-safe-item.is-selected{transform:translateY(-5px)!important;filter:drop-shadow(0 0 6px #ffe6a0)!important}
-.owner-safe-cabinet{position:absolute!important;inset:13% 5% 4%!important;border:4px solid #c18b43!important;border-radius:8px!important;background:linear-gradient(145deg,#29333a,#111b22 52%,#38434a)!important;box-shadow:inset 0 0 0 2px #39271b,inset 0 0 24px #000b!important;overflow:hidden!important}
-.owner-safe-door{position:absolute!important;inset:3%!important;z-index:3!important;border:4px solid #a87b3c!important;border-radius:7px!important;background:linear-gradient(135deg,#657078 0%,#303b42 18%,#151f26 48%,#39444b 78%,#18232a 100%)!important;box-shadow:inset 0 0 0 2px #d4ae69,inset 0 0 24px #000b,0 3px 8px #0009!important;transform-origin:left center!important;transition:transform .85s cubic-bezier(.2,.7,.2,1),opacity .4s ease!important}
-.owner-safe-door-inset{position:absolute!important;inset:7%!important;border:2px solid #b78a4b!important;border-radius:5px!important;box-shadow:inset 0 0 0 1px #171e22!important}
-.owner-safe-wheel{position:absolute!important;left:50%!important;top:44%!important;width:32%!important;aspect-ratio:1!important;transform:translate(-50%,-50%)!important;border:5px solid #c99a4e!important;border-radius:50%!important;background:radial-gradient(circle,#d5b16a 0 12%,#3d4549 14% 34%,#b88843 36% 43%,#283138 45% 100%)!important;box-shadow:0 0 0 3px #141b20,0 3px 8px #0009!important}
-.owner-safe-wheel:before,.owner-safe-wheel:after{content:""!important;position:absolute!important;left:50%!important;top:-13%!important;width:4px!important;height:126%!important;background:#d8b46d!important;transform:translateX(-50%)!important}
-.owner-safe-wheel:after{transform:translateX(-50%) rotate(90deg)!important}
-.owner-safe-wheel span{position:absolute!important;inset:28%!important;border:2px solid #e8cb8c!important;border-radius:50%!important}
-.owner-safe-door-mark{position:absolute!important;left:50%!important;bottom:9%!important;transform:translateX(-50%)!important;color:#d9b36b!important;font:700 clamp(12px,1.3vw,19px)/1 Georgia,serif!important;letter-spacing:.18em!important}
-.owner-safe-bolts{position:absolute!important;inset:0!important;pointer-events:none!important}
-.owner-safe-bolts:before,.owner-safe-bolts:after{content:""!important;position:absolute!important;left:5%!important;right:5%!important;top:16%!important;height:7px!important;border-radius:8px!important;background:linear-gradient(90deg,#d6b36c,#5e482b,#d6b36c)!important;box-shadow:0 calc(100% + 125px) 0 #b88d4c!important}
-.owner-safe-controls{position:absolute!important;z-index:5!important;left:3%!important;right:3%!important;bottom:2%!important;min-height:20%!important;padding:5px 6px!important;border-top:1px solid #b18b52!important;background:linear-gradient(180deg,#19242b,#0d151b)!important;color:#f6e8c7!important;text-align:center!important}
-.owner-safe-progress{display:flex!important;justify-content:center!important;gap:4px!important;font:11px/1 system-ui,sans-serif!important;color:#8f9da0!important}
+.owner-safe-object{position:absolute!important;z-index:18!important;left:clamp(150px,28vw,460px)!important;top:10%!important;height:68%!important;aspect-ratio:2/3!important;width:auto!important;max-width:29%!important;pointer-events:auto!important;filter:drop-shadow(0 13px 17px #071a1a77)!important}
+.owner-mirror-scene{position:relative!important;width:100%!important;height:100%!important}
+.owner-mirror{position:absolute!important;inset:0!important;z-index:4!important;transition:transform .75s cubic-bezier(.2,.7,.2,1),opacity .5s ease!important;transform-origin:right center!important}
+.owner-mirror-art{display:block!important;width:100%!important;height:100%!important;overflow:visible!important}
+.owner-mirror-reveal{position:absolute!important;right:7%!important;bottom:7%!important;width:15%!important;height:15%!important;border:0!important;border-radius:50%!important;background:radial-gradient(circle,#e9c477 0 12%,#8d5a2c 14% 30%,#3b271b 34% 100%)!important;box-shadow:0 0 0 2px #f4d18a,0 2px 6px #0009!important;cursor:pointer!important;opacity:.035!important;transition:opacity .2s ease,transform .2s ease!important}
+.owner-mirror:hover .owner-mirror-reveal,.owner-mirror-reveal:focus-visible{opacity:.9!important;transform:scale(1.08)!important;outline:2px solid #ffe6a0!important;outline-offset:2px!important}
+.owner-safe-object.mirror-open .owner-mirror{transform:perspective(900px) rotateY(-82deg) translateX(-8%);opacity:0;pointer-events:none}
+.owner-vault-reveal{position:absolute!important;inset:0!important;z-index:3!important}
+.owner-vault-reveal[hidden]{display:none!important}
+.owner-vault-outer{position:absolute!important;inset:0!important;display:flex!important;align-items:center!important;justify-content:center!important}
+.owner-vault-closed{position:absolute!important;inset:0!important;display:flex!important;align-items:center!important;justify-content:center!important;cursor:pointer!important}
+.owner-vault-art{width:100%!important;height:100%!important;display:block!important;filter:drop-shadow(0 7px 10px #0009)!important}
+.owner-vault-open{position:absolute!important;inset:7%!important;border:0!important;background:transparent!important;cursor:pointer!important}
+.owner-vault-closed[hidden],.owner-vault-interior[hidden]{display:none!important}
+.owner-vault-interior{position:absolute!important;inset:2%!important;overflow:hidden!important;border:7px solid #9a6b35!important;border-radius:14px!important;background:linear-gradient(145deg,#111a20,#303b3e 28%,#11191e 70%,#4c3522)!important;box-shadow:inset 0 0 0 3px #e0b56d,inset 0 0 30px #000!important;display:flex!important;flex-direction:column!important}
+.owner-vault-treasure{position:relative!important;flex:1 1 53%!important;min-height:0!important;margin:5%!important;border:3px solid #bd914e!important;border-radius:8px!important;background:radial-gradient(ellipse at 50% 35%,#9b682d 0,#3e2a1c 48%,#151c20 100%)!important;overflow:hidden!important}
+.owner-vault-treasure-glow{position:absolute!important;inset:0!important;background:radial-gradient(ellipse at 50% 45%,#ffdc7b66,transparent 65%)!important}
+.owner-vault-wealth{position:absolute!important;inset:4%!important}
+.owner-vault-diamond{position:absolute!important;top:5%!important;color:#b9f4f4!important;font-size:clamp(18px,2.1vw,30px)!important;text-shadow:0 0 10px #b6ffff!important}
+.owner-vault-diamond:nth-child(1){left:10%!important}.owner-vault-diamond:nth-child(2){left:47%!important;top:0!important}.owner-vault-diamond:nth-child(3){right:8%!important;top:13%!important}
+.owner-vault-cash{position:absolute!important;left:4%!important;bottom:13%!important;width:38%!important;height:29%!important;transform:rotate(-7deg)!important}
+.owner-vault-cash i{position:absolute!important;left:0!important;right:0!important;height:45%!important;border:2px solid #d5bd79!important;border-radius:4px!important;background:repeating-linear-gradient(90deg,#557b55 0 8px,#9bb27a 8px 11px,#426343 11px 18px)!important;box-shadow:0 3px 4px #0009!important}
+.owner-vault-cash i:nth-child(2){top:25%!important;left:7%!important}.owner-vault-cash i:nth-child(3){top:50%!important;left:13%!important}
+.owner-vault-goldbars{position:absolute!important;right:5%!important;bottom:13%!important;width:39%!important;height:32%!important}
+.owner-vault-goldbars i{position:absolute!important;bottom:0!important;width:44%!important;height:45%!important;border:2px solid #f5d27b!important;border-radius:4px!important;background:linear-gradient(135deg,#fff0a6,#c58a27 45%,#f8d76e)!important;transform:skewY(-9deg)!important;box-shadow:0 4px 5px #0009!important}
+.owner-vault-goldbars i:nth-child(2){left:28%!important;bottom:22%!important}.owner-vault-goldbars i:nth-child(3){right:0!important;bottom:0!important}
+.owner-vault-coins{position:absolute!important;left:28%!important;bottom:0!important;color:#edc45e!important;font-size:clamp(11px,1.3vw,19px)!important;letter-spacing:3px!important;text-shadow:0 2px 2px #000!important}
+.owner-mini-safe{position:absolute!important;right:7%!important;top:22%!important;width:31%!important;height:65%!important;border:3px solid #b98c4d!important;border-radius:7px!important;background:linear-gradient(145deg,#59636a,#151d23 48%,#303b42)!important;box-shadow:inset 0 0 0 2px #1a1713,0 5px 8px #000b!important;z-index:3!important}
+.owner-mini-safe-top{height:15%!important;text-align:center!important;padding-top:4%!important;box-sizing:border-box!important;color:#e8c67e!important;font:700 clamp(5px,.52vw,8px)/1 Georgia,serif!important;letter-spacing:.12em!important;border-bottom:1px solid #b58b4b!important}
+.owner-mini-safe-door{position:absolute!important;inset:19% 7% 7%!important;border:3px solid #c49a58!important;border-radius:5px!important;background:linear-gradient(135deg,#78828a,#202a31 45%,#49535a)!important;box-shadow:inset 0 0 0 2px #1a2024!important}
+.owner-mini-safe-wheel{position:absolute!important;left:50%!important;top:43%!important;width:47%!important;aspect-ratio:1!important;transform:translate(-50%,-50%)!important;border:4px solid #d6ad66!important;border-radius:50%!important;background:radial-gradient(circle,#d9b96d 0 18%,#333e43 20% 58%,#b88843 60% 100%)!important}
+.owner-mini-safe-mark{position:absolute!important;bottom:8%!important;left:0!important;right:0!important;text-align:center!important;color:#f1d08a!important;font:700 12px Georgia,serif!important}
+.owner-mini-safe-inside{position:absolute!important;inset:18% 6% 6%!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;background:radial-gradient(circle,#f3d37b55,#172026)!important;color:#f5d58d!important;font-size:clamp(6px,.65vw,10px)!important;text-align:center!important}
+.owner-mini-safe-inside[hidden]{display:none!important}.owner-mini-safe-inside span{font-size:24px!important;text-shadow:0 0 12px #ffcf69!important}
+.owner-vault-artifacts{flex:0 0 40%!important;min-height:0!important;padding:0 5% 5%!important;display:flex!important;flex-direction:column!important;gap:4px!important}
+.owner-vault-artifacts-title{margin:0!important;color:#f1d7a3!important;text-align:center!important;font:clamp(7px,.65vw,10px)/1.25 system-ui,sans-serif!important}
+.owner-vault-artifact-grid{display:grid!important;grid-template-columns:repeat(6,1fr)!important;gap:4px!important}
+.owner-vault-artifact{min-width:0!important;aspect-ratio:1!important;padding:3px!important;border:1px solid #b48b4f!important;border-radius:6px!important;background:linear-gradient(145deg,#47545a,#1b252b)!important;box-shadow:inset 0 0 0 1px #0a1014!important;cursor:pointer!important;transition:transform .14s ease,filter .14s ease!important}
+.owner-vault-artifact svg{display:block!important;width:100%!important;height:100%!important}
+.owner-vault-artifact:hover,.owner-vault-artifact:focus-visible,.owner-vault-artifact.is-selected{transform:translateY(-3px)!important;filter:drop-shadow(0 0 5px #ffe2a0)!important;outline:none!important}
+.owner-mini-safe-controls{min-height:0!important;display:flex!important;flex-direction:column!important;gap:3px!important}
+.owner-safe-progress{display:flex!important;justify-content:center!important;gap:4px!important;color:#87999a!important;font:10px/1 system-ui,sans-serif!important}
 .owner-safe-step.is-filled{color:#f3c66e!important;text-shadow:0 0 5px #e6a43b!important}
-.owner-safe-status{margin:5px 0!important;min-height:2.4em!important;font:clamp(8px,.72vw,11px)/1.25 system-ui,sans-serif!important;color:#e8d8b7!important}
-.owner-safe-actions{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:3px!important}
-.owner-safe-actions button{padding:3px 5px!important;border:1px solid #b58b4c!important;border-radius:4px!important;background:#34434a!important;color:#fff1d2!important;font:600 clamp(7px,.65vw,10px)/1.2 system-ui,sans-serif!important;cursor:pointer!important}
-.owner-safe-actions button:disabled{opacity:.35!important;cursor:default!important}.owner-safe-actions button[hidden]{display:none!important}
-.owner-safe-inner{position:absolute!important;inset:3%!important;z-index:2!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:7px!important;background:radial-gradient(ellipse,#f1c97955,#101b20 68%)!important;color:#f6d58e!important;text-align:center!important;font:700 10px/1.4 system-ui,sans-serif!important}
-.owner-safe-inner[hidden]{display:none!important}.owner-safe-inner-glow{font-size:32px!important;text-shadow:0 0 18px #ffcf69!important}
-.owner-safe-object.is-open .owner-safe-door{transform:perspective(700px) rotateY(-72deg)!important;opacity:.96!important}
-.owner-safe-object.is-open .owner-safe-inner{display:flex!important}
-@media(max-width:700px){.owner-safe-object{left:5%!important;bottom:10%!important;height:38%!important;max-width:36%!important}.owner-safe-item span{font-size:clamp(16px,4vw,25px)!important}.owner-safe-controls{min-height:22%!important}.owner-safe-actions button{font-size:8px!important}}
+.owner-safe-status{margin:2px 0!important;min-height:2em!important;color:#f0dfbd!important;text-align:center!important;font:clamp(7px,.6vw,9px)/1.2 system-ui,sans-serif!important}
+.owner-safe-actions{display:flex!important;justify-content:center!important;gap:4px!important;flex-wrap:wrap!important}
+.owner-safe-actions button{padding:3px 6px!important;border:1px solid #b58b4c!important;border-radius:4px!important;background:#34434a!important;color:#fff1d2!important;font:600 clamp(7px,.6vw,9px)/1.2 system-ui,sans-serif!important;cursor:pointer!important}
+.owner-safe-actions button:disabled{opacity:.35!important}.owner-safe-actions button[hidden]{display:none!important}
+@media(max-width:700px){.owner-safe-object{left:4%!important;top:8%!important;height:43%!important;max-width:37%!important}.owner-vault-artifacts{flex-basis:42%!important}.owner-vault-artifacts-title{font-size:7px!important}.owner-safe-status{font-size:7px!important}.owner-safe-actions button{font-size:7px!important}}
 </style></body>
 </html>
