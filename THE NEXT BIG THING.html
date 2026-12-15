@@ -94,14 +94,6 @@ header{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:
 .space .token{bottom:-12px;font-size:25px;z-index:4}
 @media(max-width:520px){.board{max-width:440px;aspect-ratio:.86;border-radius:16px}.space{width:18%;height:10.5%;border-radius:8px}.space .token{font-size:21px}.board-center{width:57%;padding:12px 7px}.board-center p{font-size:9px}}
 
-/* Full-size glossy player markers with step-by-step movement */
-.board{position:relative}
-.space{width:20.5%;height:17.8%;border-radius:50%;overflow:visible}
-.board-token{position:absolute;z-index:6;display:grid;place-items:center;border-radius:50%;box-sizing:border-box;pointer-events:none;will-change:left,top,transform;box-shadow:inset 0 4px 9px #ffffffbb,inset 0 -12px 18px #001c28cc,0 5px 10px #000b;border:3px solid #f4e4b7}
-.board-token:before{content:"";position:absolute;inset:5%;border-radius:50%;border:1px solid #ffffff99;pointer-events:none}
-.board-token.apple-token{background:radial-gradient(ellipse at 32% 22%,#fff 0 5%,#f8faf8 18%,#dce4e2 42%,#9eaaa9 72%,#43545a 100%);border-color:#fff}
-.board-token.microsoft-token{background:radial-gradient(ellipse at 32% 22%,#fff8 0 4%,#72caff 18%,#0877c9 52%,#06345e 100%);border-color:#d8f1ff}
-.board-token svg{position:relative;width:65%;height:65%;filter:drop-shadow(0 2px 2px #0007)}
 /* Illustrated board background and distinct player meeples */
 .board{aspect-ratio:1199/1312;background:#10232d url("assets/images/next-big-thing-board.jpg") center/100% 100% no-repeat;border:0;border-radius:0;box-shadow:none;max-width:560px;overflow:visible}
 .board:before,.board:after{display:none}
@@ -113,7 +105,15 @@ header{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:
 .space .token.apple-token{background:radial-gradient(circle at 35% 25%,#fff 0 7%,#dce4e2 24%,#87989a 65%,#35474d 100%);border:2px solid #f8ffff;color:#203238}
 .space .token.microsoft-token{background:radial-gradient(circle at 35% 25%,#fff 0 5%,#f4d28a 28%,#bd8138 72%,#64431f 100%);border:2px solid #fff0c8}
 .space .token svg{width:72%;height:72%;filter:drop-shadow(0 1px 1px #0006)}
-@media(max-width:520px){.board{aspect-ratio:1199/1312}.space{width:21%;height:15.5%}.space .token{width:clamp(22px,6vw,32px);height:clamp(22px,6vw,32px)}}</style></head>
+@media(max-width:520px){.board{aspect-ratio:1199/1312}.space{width:21%;height:15.5%}.space .token{width:clamp(22px,6vw,32px);height:clamp(22px,6vw,32px)}}/* Full-size glossy player markers with step-by-step movement */
+.board{position:relative}
+.space{width:20.5%;height:17.8%;border-radius:50%;overflow:visible}
+.board-token{position:absolute;z-index:6;display:grid;place-items:center;border-radius:50%;box-sizing:border-box;pointer-events:none;will-change:left,top,transform;box-shadow:inset 0 4px 9px #ffffffbb,inset 0 -12px 18px #001c28cc,0 5px 10px #000b;border:3px solid #f4e4b7}
+.board-token:before{content:"";position:absolute;inset:5%;border-radius:50%;border:1px solid #ffffff99;pointer-events:none}
+.board-token.apple-token{background:radial-gradient(ellipse at 32% 22%,#fff 0 5%,#f8faf8 18%,#dce4e2 42%,#9eaaa9 72%,#43545a 100%);border-color:#fff}
+.board-token.microsoft-token{background:radial-gradient(ellipse at 32% 22%,#fff8 0 4%,#72caff 18%,#0877c9 52%,#06345e 100%);border-color:#d8f1ff}
+.board-token svg{position:relative;width:65%;height:65%;filter:drop-shadow(0 2px 2px #0007)}
+</style></head>
 <body>
 <header><a href="./MiTiS%20Dashboard.html">← MiTiS</a><div><h1>THE NEXT BIG THING</h1><small>GEMENSAMT SPELRUM · MICROSOFT VS APPLE</small></div><span style="margin-left:auto" id="modeLabel">Standardläge</span></header>
 <main>
