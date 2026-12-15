@@ -659,16 +659,16 @@ function ownerInitMirrorDrag(){
  const scene=document.querySelector('.owner-office-scene');
  if(!scene||!ownerSafeObject||ownerSafeObject.dataset.dragReady==='1')return;
  ownerSafeObject.dataset.dragReady='1';
- const baseHeight=68,minScale=.72,maxScale=1.28;
+ const baseHeight=82,minScale=.75,maxScale=1.25;
  const savedScale=Number(state.ownerMirrorScale);
  const initialScale=Number.isFinite(savedScale)?Math.max(minScale,Math.min(maxScale,savedScale)):1;
  ownerSafeObject.style.setProperty('height',(baseHeight*initialScale)+'%','important');
- const sceneRect=scene.getBoundingClientRect(),mirrorRect=ownerSafeObject.getBoundingClientRect();
- ownerSafeObject.classList.add('owner-mirror-draggable');
+ const sceneRect=scene.getBoundingClientRect(),bookRect=ownerSafeObject.getBoundingClientRect();
+ ownerSafeObject.classList.add('bookcase-draggable');
  const saved=state.ownerMirrorPosition;
  const bounds=()=>({minX:-ownerSafeObject.offsetWidth*.75,maxX:scene.clientWidth-ownerSafeObject.offsetWidth*.25,minY:-ownerSafeObject.offsetHeight*.75,maxY:scene.clientHeight-ownerSafeObject.offsetHeight*.25});
  const initialBounds=bounds();
- let initialX=mirrorRect.left-sceneRect.left,initialY=mirrorRect.top-sceneRect.top;
+ let initialX=bookRect.left-sceneRect.left,initialY=bookRect.top-sceneRect.top;
  if(saved&&Number.isFinite(saved.x)&&Number.isFinite(saved.y)){
   initialX=initialBounds.minX+Math.max(0,Math.min(1,saved.x))*(initialBounds.maxX-initialBounds.minX);
   initialY=initialBounds.minY+Math.max(0,Math.min(1,saved.y))*(initialBounds.maxY-initialBounds.minY);
@@ -676,25 +676,37 @@ function ownerInitMirrorDrag(){
  ownerSafeObject.style.left=Math.round(initialX)+'px';
  ownerSafeObject.style.top=Math.round(initialY)+'px';
  let activeDrag=null,resizeMode=false,resizeStartY=0,resizeStartHeight=0,resizeBottom=0,suppressNextClick=false;
- function clampPosition(x,y){const b=bounds();return{x:Math.max(b.minX,Math.min(b.maxX,x)),y:Math.max(b.minY,Math.min(b.maxY,y))}}
+ function clampPosition(x,y){
+  const b=bounds();
+  return{x:Math.max(b.minX,Math.min(b.maxX,x)),y:Math.max(b.minY,Math.min(b.maxY,y))};
+ }
  function enterResizeMode(pointerY){
-  resizeMode=true;resizeStartY=pointerY;
+  resizeMode=true;
+  resizeStartY=pointerY;
   resizeStartHeight=ownerSafeObject.getBoundingClientRect().height;
   resizeBottom=parseFloat(ownerSafeObject.style.top||'0')+resizeStartHeight;
-  ownerSafeObject.classList.remove('is-dragging');ownerSafeObject.classList.add('is-resize-mode');scene.classList.add('bookcase-resize-mode');
-  ownerSafeObject.title='Justera spegelns storlek: dra uppåt för att förstora och nedåt för att förminska. Klicka för att bekräfta.';
+  ownerSafeObject.classList.remove('is-dragging');
+  ownerSafeObject.classList.add('is-resize-mode');
+  scene.classList.add('bookcase-resize-mode');
+  ownerSafeObject.title='Justera spegelns storlek: dra uppåt för att förstora och nedåt för att förminska. Klicka på spegeln för att bekräfta.';
  }
  function finishResizeMode(){
   const height=ownerSafeObject.getBoundingClientRect().height;
   const scale=Math.max(minScale,Math.min(maxScale,height/(scene.clientHeight*(baseHeight/100))));
-  const position=clampPosition(parseFloat(ownerSafeObject.style.left)||0,parseFloat(ownerSafeObject.style.top)||0),boundsNow=bounds();
-  state.ownerMirrorPosition={x:(position.x-boundsNow.minX)/Math.max(1,boundsNow.maxX-boundsNow.minX),y:(position.y-boundsNow.minY)/Math.max(1,boundsNow.maxY-boundsNow.minY)};
-  state.ownerMirrorScale=scale;ownerSafeObject.style.left=Math.round(position.x)+'px';ownerSafeObject.style.top=Math.round(position.y)+'px';
-  resizeMode=false;ownerSafeObject.classList.remove('is-resize-mode');scene.classList.remove('bookcase-resize-mode');
-  ownerSafeObject.title='Spegel · dra för att flytta, klicka efter flytt för att ändra storlek';save();
+  const position=clampPosition(parseFloat(ownerSafeObject.style.left)||0,parseFloat(ownerSafeObject.style.top)||0);
+  const b=bounds();
+  state.ownerMirrorPosition={x:(position.x-b.minX)/Math.max(1,b.maxX-b.minX),y:(position.y-b.minY)/Math.max(1,b.maxY-b.minY)};
+  state.ownerMirrorScale=scale;
+  ownerSafeObject.style.left=Math.round(position.x)+'px';
+  ownerSafeObject.style.top=Math.round(position.y)+'px';
+  resizeMode=false;
+  ownerSafeObject.classList.remove('is-resize-mode');
+  scene.classList.remove('bookcase-resize-mode');
+  ownerSafeObject.title='Spegel · dra för att flytta, klicka efter flytt för att ändra storlek';
+  save();
  }
  ownerSafeObject.addEventListener('pointerdown',event=>{
-  if(event.button!==0||activeDrag||resizeMode||event.target.closest('button'))return;
+  if(event.button!==0||activeDrag||resizeMode)return;
   const rect=ownerSafeObject.getBoundingClientRect(),sceneBounds=scene.getBoundingClientRect();
   activeDrag={pointerId:event.pointerId,startX:event.clientX,startY:event.clientY,left:rect.left-sceneBounds.left,top:rect.top-sceneBounds.top,moved:false};
  });
@@ -705,37 +717,51 @@ function ownerInitMirrorDrag(){
   activeDrag.moved=true;
   try{if(!ownerSafeObject.hasPointerCapture(event.pointerId))ownerSafeObject.setPointerCapture(event.pointerId)}catch{}
   const position=clampPosition(activeDrag.left+dx,activeDrag.top+dy);
-  ownerSafeObject.style.left=Math.round(position.x)+'px';ownerSafeObject.style.top=Math.round(position.y)+'px';
-  ownerSafeObject.classList.add('is-dragging');event.preventDefault();
+  ownerSafeObject.style.left=Math.round(position.x)+'px';
+  ownerSafeObject.style.top=Math.round(position.y)+'px';
+  ownerSafeObject.classList.add('is-dragging');
+  event.preventDefault();
  });
- function finishMirrorDrag(event){
+ function finishBookcaseDrag(event){
   if(!activeDrag||event.pointerId!==activeDrag.pointerId)return;
-  const moved=activeDrag.moved;activeDrag=null;ownerSafeObject.classList.remove('is-dragging');
-  if(moved){suppressNextClick=true;enterResizeMode(event.clientY)}
+  const moved=activeDrag.moved;
+  activeDrag=null;
+  ownerSafeObject.classList.remove('is-dragging');
+  if(moved){suppressNextClick=true;enterResizeMode(event.clientY);}
   try{if(ownerSafeObject.hasPointerCapture(event.pointerId))ownerSafeObject.releasePointerCapture(event.pointerId)}catch{}
  }
- ownerSafeObject.addEventListener('pointerup',finishMirrorDrag);
- ownerSafeObject.addEventListener('pointercancel',finishMirrorDrag);
- ownerSafeObject.addEventListener('lostpointercapture',event=>{if(activeDrag&&event.pointerId===activeDrag.pointerId)finishMirrorDrag(event)});
+ ownerSafeObject.addEventListener('pointerup',finishBookcaseDrag);
+ ownerSafeObject.addEventListener('pointercancel',finishBookcaseDrag);
+ ownerSafeObject.addEventListener('lostpointercapture',event=>{if(activeDrag&&event.pointerId===activeDrag.pointerId)finishBookcaseDrag(event)});
  window.addEventListener('pointermove',event=>{
   if(!resizeMode)return;
-  const delta=resizeStartY-event.clientY,minHeight=scene.clientHeight*(baseHeight/100)*minScale,maxHeight=scene.clientHeight*(baseHeight/100)*maxScale;
-  const nextHeight=Math.max(minHeight,Math.min(maxHeight,resizeStartHeight+delta)),nextTop=resizeBottom-nextHeight;
+  const delta=resizeStartY-event.clientY;
+  const minHeight=scene.clientHeight*(baseHeight/100)*minScale;
+  const maxHeight=scene.clientHeight*(baseHeight/100)*maxScale;
+  const nextHeight=Math.max(minHeight,Math.min(maxHeight,resizeStartHeight+delta));
+  const nextTop=resizeBottom-nextHeight;
   const position=clampPosition(parseFloat(ownerSafeObject.style.left)||0,nextTop);
-  ownerSafeObject.style.setProperty('height',nextHeight+'px','important');ownerSafeObject.style.top=Math.round(position.y)+'px';event.preventDefault();
+  ownerSafeObject.style.setProperty('height',nextHeight+'px','important');
+  ownerSafeObject.style.top=Math.round(position.y)+'px';
+  event.preventDefault();
  },{passive:false});
  ownerSafeObject.addEventListener('click',event=>{
-  if(event.target.closest('button'))return;
-  if(suppressNextClick){suppressNextClick=false;event.preventDefault();event.stopImmediatePropagation();return}
-  if(resizeMode){event.preventDefault();event.stopImmediatePropagation();finishResizeMode()}
+    if(event.target.closest('.owner-mirror-reveal'))return;
+    if(suppressNextClick){suppressNextClick=false;event.preventDefault();event.stopImmediatePropagation();return;}
+  
+  
+  if(resizeMode){event.preventDefault();event.stopImmediatePropagation();finishResizeMode();return;}
+  event.preventDefault();event.stopImmediatePropagation();
+  void 0;
  },true);
- window.addEventListener('resize',()=>{
+ownerSafeObject.addEventListener('keydown',event=>{if(event.target===ownerSafeObject&&(event.key==='Enter'||event.key===' ')){event.preventDefault();void 0}});
+window.addEventListener('resize',()=>{
   if(resizeMode)return;
   const position=clampPosition(parseFloat(ownerSafeObject.style.left)||0,parseFloat(ownerSafeObject.style.top)||0);
-  ownerSafeObject.style.left=Math.round(position.x)+'px';ownerSafeObject.style.top=Math.round(position.y)+'px';
+  ownerSafeObject.style.left=Math.round(position.x)+'px';
+  ownerSafeObject.style.top=Math.round(position.y)+'px';
  });
 }
-ownerInitMirrorDrag();
 function ownerInitBookcaseDrag(){
  const scene=document.querySelector('.owner-office-scene');
  if(!scene||!ownerBookcaseObject||ownerBookcaseObject.dataset.dragReady==='1')return;
