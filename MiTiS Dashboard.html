@@ -424,7 +424,43 @@ button,input,textarea,select{font:inherit}button{color:inherit}.topbar{min-heigh
 @media(max-width:700px){}
 </style>
 
-</head>
+<style id="owner-mirror-vault-rework">
+.owner-safe-object.owner-mirror-draggable{touch-action:none!important;cursor:grab!important;user-select:none!important;-webkit-user-select:none!important}
+.owner-safe-object.owner-mirror-draggable.is-dragging{cursor:grabbing!important;z-index:25!important}
+.owner-safe-object.owner-mirror-draggable .owner-mirror{cursor:grab!important}
+.owner-safe-object.owner-mirror-draggable .owner-mirror-reveal{opacity:0!important;background:transparent!important;box-shadow:none!important;border:0!important}
+.owner-safe-object.mirror-open .owner-mirror{transform:perspective(900px) rotateY(-88deg) translateX(-12%);opacity:0;pointer-events:none}
+.owner-vault-reveal{inset:-1%!important;z-index:3!important}
+.owner-vault-interior{inset:0!important;overflow:visible!important;border:10px solid #6c4328!important;border-radius:5px!important;background:linear-gradient(90deg,#20150f,#3c2518 12%,#120d0b 50%,#382116 88%,#170f0b)!important;box-shadow:inset 0 0 0 3px #b57b3e,inset 0 0 35px 12px #000!important;padding:5%!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important}
+.owner-vault-interior[hidden]{display:none!important}
+.owner-vault-treasure{position:relative!important;flex:1 1 60%!important;min-height:0!important;border:5px solid #714725!important;border-radius:5px!important;background:linear-gradient(180deg,#100c0a,#382216 46%,#120d0a)!important;box-shadow:inset 0 0 24px #000!important}
+.owner-vault-treasure:before,.owner-vault-treasure:after{content:""!important;position:absolute!important;left:0!important;right:0!important;height:9px!important;background:linear-gradient(#e0b36b,#77451f 45%,#3b2113)!important;border:1px solid #28160d!important;box-shadow:0 4px 7px #000b!important;z-index:3!important}
+.owner-vault-treasure:before{top:48%!important}.owner-vault-treasure:after{bottom:0!important}
+.owner-vault-wealth{position:absolute!important;inset:0!important;background:radial-gradient(ellipse at 50% 30%,#e7a83d33,transparent 65%)!important}
+.owner-vault-diamond{position:absolute!important;top:15%!important;font-size:clamp(20px,3vw,42px)!important;text-shadow:0 0 12px #8ceeff!important}
+.owner-vault-diamond:nth-child(1){left:12%!important;color:#48d9e8!important}.owner-vault-diamond:nth-child(2){left:43%!important;color:#c58cff!important}.owner-vault-diamond:nth-child(3){right:12%!important;color:#ff4c5c!important}
+.owner-vault-cash{position:absolute!important;left:7%!important;bottom:7%!important;width:30%!important;height:22%!important}
+.owner-vault-cash i{position:absolute!important;inset:auto 0 0;height:65%!important;border:2px solid #a9a16c!important;background:repeating-linear-gradient(0deg,#9caa78 0 5px,#d2c68b 6px 9px)!important;box-shadow:0 -4px 0 #536746!important;transform:rotate(-5deg)!important}
+.owner-vault-goldbars{position:absolute!important;right:8%!important;bottom:8%!important;width:28%!important;height:25%!important}
+.owner-vault-goldbars i{position:absolute!important;bottom:0!important;width:45%!important;height:48%!important;background:linear-gradient(135deg,#fff0a0,#c18a24 55%,#6e4714)!important;transform:skewY(-8deg)!important;border:1px solid #f5d477!important}
+.owner-vault-goldbars i:nth-child(2){left:30%!important;bottom:35%!important}.owner-vault-goldbars i:nth-child(3){right:0!important}
+.owner-vault-coins{position:absolute!important;left:37%!important;bottom:5%!important;color:#f5c34e!important;font-size:clamp(13px,2vw,24px)!important;text-shadow:0 2px 3px #000!important}
+.owner-mini-safe{position:absolute!important;z-index:5!important;left:36%!important;top:53%!important;width:30%!important;height:43%!important;border:4px solid #b88a4e!important;border-radius:8px!important;background:linear-gradient(145deg,#59636a,#151d22 55%,#38434a)!important;box-shadow:0 7px 13px #000c,inset 0 0 0 2px #111!important}
+.owner-mini-safe-top{font-size:clamp(5px,.7vw,9px)!important;letter-spacing:1px!important;color:#e4c17e!important;text-align:center!important;padding:3px!important}
+.owner-mini-safe-door{position:absolute!important;inset:18% 8% 8%!important;border:3px solid #a5a9a5!important;border-radius:5px!important;background:linear-gradient(145deg,#4c5961,#1a242a)!important;cursor:pointer!important}
+.owner-mini-safe-wheel{width:38%!important;aspect-ratio:1!important;position:absolute!important;left:31%!important;top:30%!important;border:4px solid #d7b36d!important;border-radius:50%!important;box-shadow:inset 0 0 0 4px #5b492d!important}
+.owner-mini-safe-mark{display:none!important}
+.owner-mini-safe-inside{position:absolute!important;inset:20% 8% 8%!important;background:#120d09!important;color:#f3ce78!important;display:grid!important;place-items:center!important}
+.owner-vault-artifacts{flex:0 0 auto!important;position:relative!important;z-index:6!important;margin-top:8px!important;padding:5px!important;background:#24160fdd!important;border:2px solid #8e6337!important}
+.owner-vault-artifact-grid{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:4px!important}
+.owner-vault-artifact{min-width:0!important;aspect-ratio:1!important;border:2px solid #987043!important;border-radius:7px!important;background:linear-gradient(145deg,#6c4a2b,#24170f)!important;box-shadow:0 3px 5px #0009!important;cursor:pointer!important;padding:3px!important}
+.owner-vault-artifact svg{width:100%!important;height:100%!important}
+.owner-vault-artifact.is-selected{outline:2px solid #ffe39a!important;filter:drop-shadow(0 0 7px #ffd36a)!important}
+.owner-mini-safe-controls{display:none!important}
+.owner-safe-status{display:none!important}
+.owner-safe-progress{display:none!important}
+@media(max-width:700px){.owner-vault-interior{padding:3%!important}.owner-vault-artifacts{margin-top:4px!important}.owner-vault-artifact-grid{gap:2px!important}}
+</style></head>
 <body>
 <header class="topbar"><div class="brand"><div class="brand-title">MiTiS</div></div><nav class="owner-dock" aria-label="Personliga ytor"><button class="owner-dock-btn" type="button" data-owner="Lowe Flemström">Lowe Flemström</button><button class="owner-dock-btn" type="button" data-owner="Niclas Walter">Niclas Walter</button></nav>
 <nav class="toolbar" aria-label="Dashboardfunktioner">
@@ -475,7 +511,7 @@ button,input,textarea,select{font:inherit}button{color:inherit}.topbar{min-heigh
       </div>
      </div>
      <div class="owner-vault-artifacts">
-      <p class="owner-vault-artifacts-title">Föremålens ordning öppnar det inre kassaskåpet</p>
+      
       <div class="owner-vault-artifact-grid">
        <button type="button" class="owner-vault-artifact" data-safe-item="key" aria-label="Gammal nyckel" title="Gammal nyckel"><svg viewBox="0 0 64 64"><path d="M39 11a15 15 0 1 0 0 30 15 15 0 0 0 0-30Zm-11 24L9 54m0 0h12v-9h9" fill="none" stroke="#e2bb70" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="39" cy="26" r="5" fill="#e2bb70"/></svg></button>
        <button type="button" class="owner-vault-artifact" data-safe-item="watch" aria-label="Fickur" title="Fickur"><svg viewBox="0 0 64 64"><circle cx="32" cy="35" r="21" fill="#a77a3c" stroke="#f2d18a" stroke-width="4"/><circle cx="32" cy="35" r="15" fill="#e9d8a8"/><path d="M32 23v13l9 5M27 8h10v7H27z" stroke="#6b4928" stroke-width="4" fill="none" stroke-linecap="round"/></svg></button>
@@ -619,7 +655,7 @@ function ownerSafeRender(){
  ownerSafeItems.forEach(button=>button.classList.toggle('is-selected',ownerSafeMode==='setup'&&ownerSafeDraft.length>0&&ownerSafeDraft[ownerSafeDraft.length-1]===button.dataset.safeItem));
 }
 function ownerSafeSetStatus(message){ownerSafeStatus.textContent=message}
-ownerMirrorReveal.addEventListener('click',()=>{ownerMirrorIsOpen=true;ownerSafeObject.classList.add('mirror-open');ownerVaultReveal.hidden=false;ownerMirror.setAttribute('aria-hidden','true');ownerMirrorReveal.disabled=true});
+ownerMirrorReveal.addEventListener('click',()=>{ownerMirrorIsOpen=true;ownerVaultIsOpen=true;ownerSafeObject.classList.add('mirror-open');ownerVaultReveal.hidden=false;ownerVaultClosed.hidden=true;ownerVaultInterior.hidden=false;ownerMirror.setAttribute('aria-hidden','true');ownerMirrorReveal.disabled=true;ownerSafeSetStatus('');ownerSafeRender()});
 ownerVaultOpen.addEventListener('click',()=>{ownerVaultIsOpen=true;ownerVaultClosed.hidden=true;ownerVaultInterior.hidden=false;ownerSafeSetStatus('Välj föremålen i rätt följd för att öppna det inre kassaskåpet.');});
 ownerSafeItems.forEach(button=>button.addEventListener('click',()=>{
  if(!ownerVaultIsOpen||ownerSafeIsOpen)return;
@@ -664,7 +700,7 @@ function ownerInitMirrorDrag(){
  const initialScale=Number.isFinite(savedScale)?Math.max(minScale,Math.min(maxScale,savedScale)):1;
  ownerSafeObject.style.setProperty('height',(baseHeight*initialScale)+'%','important');
  const sceneRect=scene.getBoundingClientRect(),bookRect=ownerSafeObject.getBoundingClientRect();
- ownerSafeObject.classList.add('bookcase-draggable');
+ ownerSafeObject.classList.add('owner-mirror-draggable');
  const saved=state.ownerMirrorPosition;
  const bounds=()=>({minX:-ownerSafeObject.offsetWidth*.75,maxX:scene.clientWidth-ownerSafeObject.offsetWidth*.25,minY:-ownerSafeObject.offsetHeight*.75,maxY:scene.clientHeight-ownerSafeObject.offsetHeight*.25});
  const initialBounds=bounds();
