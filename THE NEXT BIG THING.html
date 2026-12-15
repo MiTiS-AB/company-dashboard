@@ -93,6 +93,15 @@ header{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:
 .space.home2{background:linear-gradient(145deg,#9fd0e8,#397ba0);border-color:#d7f0ff;color:#102b3b;box-shadow:0 4px 0 #24516a,0 0 15px #69c5ff77}
 .space .token{bottom:-12px;font-size:25px;z-index:4}
 @media(max-width:520px){.board{max-width:440px;aspect-ratio:.86;border-radius:16px}.space{width:18%;height:10.5%;border-radius:8px}.space .token{font-size:21px}.board-center{width:57%;padding:12px 7px}.board-center p{font-size:9px}}
+
+/* Full-size glossy player markers with step-by-step movement */
+.board{position:relative}
+.space{width:20.5%;height:17.8%;border-radius:50%;overflow:visible}
+.board-token{position:absolute;z-index:6;display:grid;place-items:center;border-radius:50%;box-sizing:border-box;pointer-events:none;will-change:left,top,transform;box-shadow:inset 0 4px 9px #ffffffbb,inset 0 -12px 18px #001c28cc,0 5px 10px #000b;border:3px solid #f4e4b7}
+.board-token:before{content:"";position:absolute;inset:5%;border-radius:50%;border:1px solid #ffffff99;pointer-events:none}
+.board-token.apple-token{background:radial-gradient(ellipse at 32% 22%,#fff 0 5%,#f8faf8 18%,#dce4e2 42%,#9eaaa9 72%,#43545a 100%);border-color:#fff}
+.board-token.microsoft-token{background:radial-gradient(ellipse at 32% 22%,#fff8 0 4%,#72caff 18%,#0877c9 52%,#06345e 100%);border-color:#d8f1ff}
+.board-token svg{position:relative;width:65%;height:65%;filter:drop-shadow(0 2px 2px #0007)}
 /* Illustrated board background and distinct player meeples */
 .board{aspect-ratio:1199/1312;background:#10232d url("assets/images/next-big-thing-board.jpg") center/100% 100% no-repeat;border:0;border-radius:0;box-shadow:none;max-width:560px;overflow:visible}
 .board:before,.board:after{display:none}
@@ -175,11 +184,30 @@ function drawMarket(p){if(!advanced)return;if(!state.marketDeck.length)return; i
 function marketLanding(p,oldPos,newPos,steps){if(!advanced||!steps)return;if([2,5,9,12].includes(newPos)&&!marketQueue.includes(p)){marketQueue.push(p);log(p.name+" landade på NEXT GEN och får välja ett TECH EXPO-kort.");}}function cardMarkup(name,idx){const a=agentBy(name);return '<button class="card '+(selected.includes(idx)?'selected':'')+'" data-card="'+idx+'"><b>'+name+'</b><small>Agentkort</small><div class="levels">'+a.values.map(v=>v===null?'': '<span class="'+(v==="WIN"?'win':v==="LOSE"?'lose':'')+'">'+(v==="WIN"?'✓':v==="LOSE"?'X':v>0?'+'+v:v)+'</span>').join('')+'</div></button>'}
 function startMatrixRain(){const canvas=$("matrixRain");if(!canvas)return;const ctx=canvas.getContext("2d");let w=0,h=0,cols=[],raf=0;const chars="アイウエオカキクケコサシスセソタチツテト012345789ABCDEF<>/{}[]";function resize(){const r=canvas.getBoundingClientRect();const d=Math.min(devicePixelRatio||1,2);w=canvas.width=Math.floor(r.width*d);h=canvas.height=Math.floor(r.height*d);ctx.setTransform(d,0,0,d,0,0);cols=Array.from({length:Math.ceil(r.width/15)},()=>Math.random()*-40);canvas._cssW=r.width;canvas._cssH=r.height}function draw(){const cw=canvas._cssW||w,ch=canvas._cssH||h;ctx.fillStyle="rgba(1,10,9,.12)";ctx.fillRect(0,0,cw,ch);ctx.fillStyle="#29ff8a";ctx.font="12px monospace";cols.forEach((y,i)=>{const c=chars[Math.floor(Math.random()*chars.length)];ctx.fillText(c,i*15,y*15);if(y*15>ch&&Math.random()>.975)cols[i]=0;else cols[i]+=.65});raf=requestAnimationFrame(draw)}resize();window.addEventListener("resize",resize);draw();return()=>{cancelAnimationFrame(raf);window.removeEventListener("resize",resize)}}
 function renderBoard(){
- const board=$("board");board.querySelectorAll(".space").forEach(x=>x.remove());
+ const board=$("board");
+ board.querySelectorAll(".space,.board-token").forEach(x=>x.remove());
  const coords=[[3.5,3.25],[27.5,3.25],[51.5,3.25],[75.5,3.25],[75.5,22],[75.5,41.5],[75.5,60],[75.5,77],[51.5,77],[27.5,77],[3.5,77],[3.5,60],[3.5,41.5],[3.5,22]];
  const market=[0,3,7,10],appleHome=12,microsoftHome=5;
- coords.forEach((c,i)=>{const el=document.createElement("div");el.className="space"+(market.includes(i)?" market":"")+(i===appleHome?" home1":"")+(i===microsoftHome?" home2":"");el.style.left=c[0]+"%";el.style.top=c[1]+"%";el.innerHTML='<span class="n">'+(i+1)+'</span><span class="token" id="token'+i+'"></span>';board.appendChild(el)});
- state.players.forEach((p,i)=>{const spot=$("token"+p.pos);if(!spot)return;if(i===0){spot.classList.add("apple-token");spot.innerHTML='<svg viewBox="0 0 40 40" aria-label="Apple-spelarmarkör"><path fill="#263a40" d="M21 11c-2-5 2-9 7-9-1 5-3 8-7 9z"/><path fill="#263a40" d="M20 13c-5-5-14-2-14 8 0 9 6 16 11 16 2 0 3-1 5-1s3 1 5 1c5 0 11-8 11-16 0-9-8-13-15-8l-2 2z"/></svg>'}else{spot.classList.add("microsoft-token");spot.innerHTML='<svg viewBox="0 0 40 40" aria-label="Microsoft-spelarmarkör"><rect x="3" y="3" width="15" height="15" fill="#f25022"/><rect x="22" y="3" width="15" height="15" fill="#7fba00"/><rect x="3" y="22" width="15" height="15" fill="#00a4ef"/><rect x="22" y="22" width="15" height="15" fill="#ffb900"/></svg>'}});
+ coords.forEach((c,i)=>{const el=document.createElement("div");el.className="space"+(market.includes(i)?" market":"")+(i===appleHome?" home1":"")+(i===microsoftHome?" home2":"");el.style.left=c[0]+"%";el.style.top=c[1]+"%";el.innerHTML='<span class="n">'+(i+1)+'</span>';board.appendChild(el)});
+ const size=Math.min(board.clientWidth*.205,board.clientHeight*.178);
+ const center=i=>({x:coords[i][0]/100*board.clientWidth+size/2,y:coords[i][1]/100*board.clientHeight+size/2});
+ state.players.forEach((p,i)=>{
+  const token=document.createElement("div");
+  token.className="board-token "+(i===0?"apple-token":"microsoft-token");
+  token.id="boardToken"+i;
+  token.style.width=size+"px";token.style.height=size+"px";
+  token.innerHTML=i===0?'<svg viewBox="0 0 40 40" aria-label="Apple-spelmarkör"><path fill="#263a40" d="M21 11c-2-5 2-9 7-9-1 5-3 8-7 9z"/><path fill="#263a40" d="M20 13c-5-5-14-2-14 8 0 9 6 16 11 16 2 0 3-1 5-1s3 1 5 1c5 0 11-8 11-16 0-9-8-13-15-8l-2 2z"/></svg>':'<svg viewBox="0 0 40 40" aria-label="Microsoft-spelmarkör"><rect x="3" y="3" width="15" height="15" fill="#f25022"/><rect x="22" y="3" width="15" height="15" fill="#7fba00"/><rect x="3" y="22" width="15" height="15" fill="#00a4ef"/><rect x="22" y="22" width="15" height="15" fill="#ffb900"/></svg>';
+  board.appendChild(token);
+  const target=center(p.pos), moveInfo=(state.lastMoves||[]).find(x=>state.players.indexOf(x.p)===i);
+  if(moveInfo&&moveInfo.m.steps!==0){
+   const count=Math.abs(moveInfo.m.steps),dir=Math.sign(moveInfo.m.steps),from=((p.pos-moveInfo.m.steps)%14+14)%14,path=[];
+   for(let s=0;s<=count;s++){const pos=((from+dir*s)%14+14)%14;path.push(center(pos));}
+   const frames=path.map((pt,s)=>({left:(pt.x-size/2)+"px",top:(pt.y-size/2-(s>0&&s<count?6:0))+"px",transform:s===count?"scale(1)":"scale(1.045)"}));
+   token.style.left=(path[0].x-size/2)+"px";token.style.top=(path[0].y-size/2)+"px";
+   token.animate(frames,{duration:count*270,easing:"ease-in-out",fill:"forwards"}).onfinish=()=>{token.style.left=(target.x-size/2)+"px";token.style.top=(target.y-size/2)+"px";token.style.transform="";};
+  }else{token.style.left=(target.x-size/2)+"px";token.style.top=(target.y-size/2)+"px";}
+ });
+ state.lastMoves=[];
  $("boardMessage").textContent=state.winner?state.winner+" vann!":"Rekrytera agenter. Förflytta dig. Fånga motståndaren.";
 }
 
