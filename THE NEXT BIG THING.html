@@ -45,6 +45,37 @@ header{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:
 .turn-lock-card p{color:#d1dfe2;margin:0 0 18px}
 .turn-lock-card button{border:0;border-radius:9px;padding:11px 18px;background:#e7c982;color:#172b34;font-weight:800;cursor:pointer}
 </style>
+
+<style>
+.office-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(230px,.8fr);gap:12px;margin-top:14px}
+.office-board{border:1px solid #6d8b8b;border-radius:12px;padding:12px;background:linear-gradient(145deg,#172b30,#102027)}
+.office-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.office-heading h2{margin:0;color:#e7c982;font:700 15px Georgia,serif;letter-spacing:.08em}
+.office-heading small{color:#a9bec4}
+.office-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.employee-panel{position:relative;min-width:0;overflow:hidden;border:2px solid #d5c9a7;border-radius:8px;background:#eee6c9;color:#1c2a2a;box-shadow:3px 3px 0 #071216;display:flex;flex-direction:column}
+.employee-art{height:88px;display:grid;place-items:center;position:relative;background:radial-gradient(circle at 50% 35%,#fff8 0 20%,transparent 21%),linear-gradient(145deg,var(--agent),#263b43)}
+.employee-art:after{content:"";position:absolute;inset:5px;border:1px solid #fff9;pointer-events:none}
+.employee-art svg{width:72px;height:76px;filter:drop-shadow(2px 3px 0 #18232788)}
+.employee-name{font:800 10px/1.1 system-ui;text-align:center;padding:6px 4px 3px;min-height:29px;letter-spacing:.02em}
+.employee-count{text-align:center;font-size:10px;color:#40504c;padding-bottom:5px}
+.employee-values{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #a7a084}
+.employee-values div{padding:5px 3px;text-align:center;font-size:9px}
+.employee-values div+div{border-left:1px solid #a7a084;background:#f8edc8}
+.employee-values b{display:block;font-size:14px;color:#1e5140}
+.employee-values .next b{color:#a45b28}
+.employee-values small{display:block;font-size:8px;color:#59645c}
+.employee-panel.empty{opacity:.68}
+.opponent-list{border:1px solid #6d8b8b;border-radius:12px;padding:12px;background:#142832}
+.opponent-list h3{margin:0 0 9px;color:#e7c982;font-size:13px;letter-spacing:.07em}
+.opponent-row{display:flex;justify-content:space-between;gap:8px;padding:7px 2px;border-bottom:1px solid #ffffff18;font-size:11px}
+.opponent-row:last-child{border-bottom:0}
+.opponent-row strong{font-size:11px}
+.opponent-row span{color:#c2d2d6;text-align:right}
+.office-footnote{font-size:10px;color:#a9bec4;margin:9px 0 0}
+@media(max-width:900px){.office-layout{grid-template-columns:1fr}.office-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:520px){.office-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.employee-art{height:100px}.employee-name{font-size:11px}.employee-values div{font-size:10px}}
+</style>
 </head>
 <body>
 <header><a href="./MiTiS%20Dashboard.html">← MiTiS</a><div><h1>THE NEXT BIG THING</h1><small>GEMENSAMT SPELRUM · MICROSOFT VS APPLE</small></div><span style="margin-left:auto" id="modeLabel">Avancerat läge</span></header>
@@ -53,7 +84,7 @@ header{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:
 <h2>Digital spelplan</h2>
 <div class="statusline"><span id="turnLabel">Förbereder spel</span><span id="deckLabel">Agentkort: 38</span><span id="roundLabel">Runda 1</span></div>
 <div class="board" id="board"><canvas id="matrixRain" aria-hidden="true"></canvas><div class="board-center"><strong>THE NEXT BIG THING</strong><p id="boardMessage">Rekrytera agenter. Förflytta dig. Fånga motståndaren.</p></div></div>
-<div class="players" id="players"></div>
+<section class="office-layout" id="officeLayout"><div class="office-board"><div class="office-heading"><h2 id="officeTitle">APPLE · EGET KONTOR</h2><small>PERSONAL & REKRYTERING</small></div><div class="office-grid" id="ownOffice"></div><p class="office-footnote">Nuvarande värde visar utfallet med befintligt antal. Nästa rekrytering visar värdet om ytterligare en sådan medarbetare anställs.</p></div><aside class="opponent-list"><h3 id="opponentTitle">MOTSTÅNDARENS PERSONAL</h3><div id="opponentAgents"></div></aside></section>
 <div class="controls" style="margin-top:12px"><button class="btn primary" id="setupBtn">Nytt spel</button><button class="btn" id="modeBtn">Växla enkelt/avancerat</button><button class="btn" id="rulesBtn">Regler</button></div>
 </section>
 <div class="right">
@@ -118,7 +149,23 @@ function marketLanding(p,oldPos,newPos,steps){if(!advanced||!steps)return;if([2,
 function startMatrixRain(){const canvas=$("matrixRain");if(!canvas)return;const ctx=canvas.getContext("2d");let w=0,h=0,cols=[],raf=0;const chars="アイウエオカキクケコサシスセソタチツテト012345789ABCDEF<>/{}[]";function resize(){const r=canvas.getBoundingClientRect();const d=Math.min(devicePixelRatio||1,2);w=canvas.width=Math.floor(r.width*d);h=canvas.height=Math.floor(r.height*d);ctx.setTransform(d,0,0,d,0,0);cols=Array.from({length:Math.ceil(r.width/15)},()=>Math.random()*-40);canvas._cssW=r.width;canvas._cssH=r.height}function draw(){const cw=canvas._cssW||w,ch=canvas._cssH||h;ctx.fillStyle="rgba(1,10,9,.12)";ctx.fillRect(0,0,cw,ch);ctx.fillStyle="#29ff8a";ctx.font="12px monospace";cols.forEach((y,i)=>{const c=chars[Math.floor(Math.random()*chars.length)];ctx.fillText(c,i*15,y*15);if(y*15>ch&&Math.random()>.975)cols[i]=0;else cols[i]+=.65});raf=requestAnimationFrame(draw)}resize();window.addEventListener("resize",resize);draw();return()=>{cancelAnimationFrame(raf);window.removeEventListener("resize",resize)}}
 function renderBoard(){const board=$("board");board.querySelectorAll(".space").forEach(x=>x.remove());const coords=[[8,8],[29,8],[50,8],[71,8],[84,26],[84,48],[84,70],[71,84],[50,84],[29,84],[8,84],[1,62],[1,40],[1,18]];coords.forEach((c,i)=>{const el=document.createElement("div");el.className="space"+([2,5,9,12].includes(i)?" market":"")+(i===0?" home1":"")+(i===7?" home2":"");el.style.left=c[0]+"%";el.style.top=c[1]+"%";el.innerHTML='<span class="n">'+(i+1)+'</span>'+([2,5,9,12].includes(i)?'NEXT GEN':'')+'<span class="token" id="token'+i+'"></span>';board.appendChild(el)});state.players.forEach((p,i)=>{const spot=$("token"+p.pos);if(spot)spot.innerHTML+=i===0?'<svg viewBox="0 0 40 40" width="32" height="32" aria-label="Apple"><path fill="#f3f5f7" d="M21 11c-2-5 2-9 7-9-1 5-3 8-7 9z"/><path fill="#f3f5f7" d="M20 13c-5-5-14-2-14 8 0 9 6 16 11 16 2 0 3-1 5-1s3 1 5 1c5 0 11-8 11-16 0-9-8-13-15-8l-2 2z"/><path fill="#07110d" d="M31 17c5-1 6 5 3 8-1-4-2-6-3-8z"/></svg>':'<svg viewBox="0 0 40 40" width="32" height="32" aria-label="Microsoft"><rect x="3" y="3" width="15" height="15" fill="#f25022"/><rect x="22" y="3" width="15" height="15" fill="#7fba00"/><rect x="3" y="22" width="15" height="15" fill="#00a4ef"/><rect x="22" y="22" width="15" height="15" fill="#ffb900"/></svg>'});$("boardMessage").textContent=state.winner?state.winner+" vann!":"Kodregnet visar vägen. Microsoft och Apple tävlar om nästa stora genombrott."}
 
-function renderPlayers(){ $("players").innerHTML=state.players.map((p,i)=>'<div class="player '+(state.active===i?'active':'')+'"><h3>'+(i===0?' ':'▦ ')+p.name+'</h3><div class="score">Position '+(p.pos+1)+' · Förflyttning totalt '+p.progress+'</div><div class="mini-cards">'+AGENTS.map(a=>{const n=p.agents.filter(x=>x===a.name).length;return n?'<span class="pill">'+a.name+' ×'+n+'</span>':''}).join('')+'</div><div class="score">Specialkort: '+p.market.length+' aktiva</div></div>').join('');}
+function officeAvatar(agent){
+ const initials=agent.name.split(" ").map(x=>x[0]).join("").slice(0,2);
+ return '<svg viewBox="0 0 100 100" role="img" aria-label="'+agent.name+'"><path d="M12 95 Q15 65 34 61 L66 61 Q85 65 88 95Z" fill="#172a32" stroke="#f5edcf" stroke-width="3"/><path d="M31 40 Q26 12 50 10 Q76 12 69 43 L65 58 Q50 72 35 58Z" fill="#f1c9a4" stroke="#172a32" stroke-width="4"/><path d="M29 36 Q24 7 51 7 Q78 8 72 38 L64 28 Q48 35 31 27Z" fill="'+agent.color+'" stroke="#172a32" stroke-width="4"/><circle cx="41" cy="43" r="3" fill="#172a32"/><circle cx="59" cy="43" r="3" fill="#172a32"/><path d="M43 54 Q50 59 57 54" fill="none" stroke="#8b4540" stroke-width="3" stroke-linecap="round"/><path d="M17 81 L29 73 L35 95 M83 81 L71 73 L65 95" fill="none" stroke="'+agent.color+'" stroke-width="7" stroke-linecap="round"/><path d="M8 16 L18 9 L25 18 L16 27Z M79 12 L89 17 L83 27 L74 22Z" fill="#f5d76e" stroke="#172a32" stroke-width="2"/><text x="50" y="91" text-anchor="middle" font-size="9" font-weight="900" fill="#fff">'+initials+'</text></svg>';
+}
+function valueLabel(v){return v===null?"—":v==="WIN"?"VINST":v==="LOSE"?"FÖRLUST":v>0?"+"+v:String(v)}
+function renderOffice(){
+ const own=state.players[roomView],opp=state.players[1-roomView];
+ $("officeTitle").textContent=own.name.toUpperCase()+" · EGET KONTOR";
+ $("opponentTitle").textContent=opp.name.toUpperCase()+" · PERSONAL";
+ $("ownOffice").innerHTML=AGENTS.map(a=>{
+  const count=own.agents.filter(n=>n===a.name).length;
+  const current=count? a.values[Math.min(count,3)-1]:null;
+  const next=a.values[Math.min(count+1,3)-1];
+  return '<article class="employee-panel '+(!count?'empty':'')+'" style="--agent:'+a.color+'"><div class="employee-art">'+officeAvatar(a)+'</div><div class="employee-name">'+a.name+'</div><div class="employee-count">'+count+' anställd'+(count===1?'':'a')+'</div><div class="employee-values"><div><small>NUVARANDE</small><b>'+(count?valueLabel(current):'—')+'</b><small>'+(count?count+' kort':'ingen')+'</small></div><div class="next"><small>NÄSTA ANSTÄLLNING</small><b>'+valueLabel(next)+'</b><small>'+(count+1)+' kort totalt</small></div></div></article>';
+ }).join("");
+ $("opponentAgents").innerHTML=AGENTS.map(a=>{const n=opp.agents.filter(x=>x===a.name).length;return n?'<div class="opponent-row"><strong>'+a.name+'</strong><span>× '+n+' · '+valueLabel(a.values[Math.min(n,3)-1])+'</span></div>':''}).join("")||'<p class="muted">Motståndaren har ännu inga anställda.</p>';
+}
 function renderHands(){const p=state.players[roomView];$("hands").innerHTML='<div style="margin-bottom:10px"><strong>'+p.name+' · Privat hand</strong><div class="muted">'+(roomView===state.active?'Aktiv spelare':'Visningsläge – inte aktiv tur')+'</div></div><div class="hand">'+p.hand.map((n,j)=>cardMarkup(n,j)).join('')+'</div><p class="muted">Växla mellan Apple och Microsoft utan att ändra turordningen.</p>';}function renderMarket(){
  $("marketDeckLabel").textContent=state.marketDeck.length+" av 15 standardkort kvar";
  $("marketDiscardLabel").textContent=state.marketDiscard.length+" använda";
@@ -134,7 +181,7 @@ function renderHands(){const p=state.players[roomView];$("hands").innerHTML='<di
 }
 function actionPlayer(){if(!state)return 0;if(state.phase==="recruit")return 1-state.active;if(state.phase==="market")return marketQueue.length?state.players.indexOf(marketQueue[0]):state.active;return state.active}
 function renderTurnLock(){const lock=$("turnLock");if(!lock||!state)return;const required=actionPlayer(),allowed=roomView===required;lock.classList.toggle("visible",!allowed&&!state.winner);$("lockTitle").textContent=state.players[required].name+" har turen";$("lockMessage").textContent="Spelet är låst för "+state.players[roomView].name+". Endast "+state.players[required].name+" kan utföra nästa steg.";}
-function render(){if(!state)return;renderBoard();renderPlayers();renderHands();renderMarket();$("turnLabel").textContent=state.players[state.active].name+" · "+state.phase.toUpperCase();$("deckLabel").textContent="Agentkort: "+state.deck.length;$("roundLabel").textContent="Runda "+state.round;$("modeLabel").textContent=advanced?"Avancerat läge":"Enkelt läge";$("log").innerHTML=state.log.map(t=>'<div>'+t+'</div>').join('');$("agentReference").innerHTML=AGENTS.map(a=>'<tr><td>'+a.name+'</td><td>'+fmt(a.values[0])+'</td><td>'+fmt(a.values[1])+'</td><td>'+fmt(a.values[2])+'</td></tr>').join('');renderPhase();renderTurnLock()}
+function render(){if(!state)return;renderBoard();renderOffice();renderHands();renderMarket();$("turnLabel").textContent=state.players[state.active].name+" · "+state.phase.toUpperCase();$("deckLabel").textContent="Agentkort: "+state.deck.length;$("roundLabel").textContent="Runda "+state.round;$("modeLabel").textContent=advanced?"Avancerat läge":"Enkelt läge";$("log").innerHTML=state.log.map(t=>'<div>'+t+'</div>').join('');$("agentReference").innerHTML=AGENTS.map(a=>'<tr><td>'+a.name+'</td><td>'+fmt(a.values[0])+'</td><td>'+fmt(a.values[1])+'</td><td>'+fmt(a.values[2])+'</td></tr>').join('');renderPhase();renderTurnLock()}
 function fmt(v){return v===null?'—':v==="WIN"?'✓ Vinst':v==="LOSE"?'X Förlust':v>0?'+'+v:v}
 function renderPhase(){const p=state.players[state.active];const box=$("phaseControls");box.innerHTML="";if(state.winner){$("phaseText").innerHTML='<strong>'+state.winner+' vann spelet.</strong>';addButton(box,"Nytt spel",newGame,true);return}
 if(state.phase==="play"){$("phaseText").innerHTML='<b>Steg 1 · Play.</b> Välj två agentkort från den aktiva spelarens hand. Det ena visas öppet och det andra spelas dolt. Du kan byta bort kort före spel, högst fyra gånger per spelare.';addButton(box,"Spela valda kort",playCards,true,selected.length!==2||roomView!==state.active);addButton(box,"Byt ett kort",discardCard,false,p.discardCount>=4||!p.hand.length||!state.deck.length);$("phaseText").innerHTML+='<p class="muted">Valda kort: '+selected.length+'/2 · Kortleken drar upp till 4 kort efter att båda korten spelats.</p>'}
