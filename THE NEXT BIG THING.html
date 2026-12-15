@@ -288,14 +288,14 @@ function renderTurnLock(){const lock=$("turnLock");if(!lock||!state)return;const
 function render(){if(!state)return;renderBoard();renderOffice();renderHands();renderMarket();const actor=actionPlayer(),player=state.players[actor],isMyAction=roomView===actor;const apple='<svg viewBox="0 0 40 40" aria-label="Apple" style="width:19px;height:19px;vertical-align:middle"><path fill="currentColor" d="M21 11c-2-5 2-9 7-9-1 5-3 8-7 9z"/><path fill="currentColor" d="M20 13c-5-5-14-2-14 8 0 9 6 16 11 16 2 0 3-1 5-1s3 1 5 1c5 0 11-8 11-16 0-9-8-13-15-8l-2 2z"/></svg>';const microsoft='<svg viewBox="0 0 40 40" aria-label="Microsoft" style="width:18px;height:18px;vertical-align:middle"><rect x="3" y="3" width="15" height="15" fill="#f25022"/><rect x="22" y="3" width="15" height="15" fill="#7fba00"/><rect x="3" y="22" width="15" height="15" fill="#00a4ef"/><rect x="22" y="22" width="15" height="15" fill="#ffb900"/></svg>';$("turnLabel").innerHTML='<span style="display:inline-flex;align-items:center;gap:7px;color:'+(isMyAction?'#55e58b':'#fff')+';font-weight:800">'+(actor===0?apple:microsoft)+'<span>'+state.phase.toUpperCase()+'</span></span>';$("deckLabel").textContent="Agentkort: "+state.deck.length;$("roundLabel").textContent="Runda "+state.round;$("modeLabel").textContent="Standardläge";$("log").innerHTML=state.log.map(t=>'<div>'+t+'</div>').join('');$("agentReference").innerHTML=AGENTS.map(a=>'<tr><td>'+a.name+'</td><td>'+fmt(a.values[0])+'</td><td>'+fmt(a.values[1])+'</td><td>'+fmt(a.values[2])+'</td></tr>').join('');renderPhase();renderTurnLock()}
 function fmt(v){return v===null?'—':v==="WIN"?'✓ Vinst':v==="LOSE"?'X Förlust':v>0?'+'+v:v}
 function renderPhase(){const p=state.players[state.active];const box=$("phaseControls");box.innerHTML="";if(state.winner){$("phaseText").innerHTML='<strong>'+state.winner+' vann spelet.</strong>';addButton(box,"Nytt spel",newGame,true);return}
-if(state.phase==="play"){$("phaseText").innerHTML='<b>Steg 1 · Play.</b> Välj två agentkort från den aktiva spelarens hand. Det ena visas öppet och det andra spelas dolt. Du kan byta bort kort före spel, högst fyra gånger per spelare.';addButton(box,"Spela valda kort",playCards,true,selected.length!==2||roomView!==state.active);addButton(box,"REJECTION",discardCard,false,p.discardCount>=4||!p.hand.length||!state.deck.length);$("phaseText").innerHTML+='<p class="muted">Valda kort: '+selected.length+'/2 · Kortleken drar upp till 4 kort efter att båda korten spelats.</p>'}
+if(state.phase==="play"){$("phaseText").innerHTML='<b>Steg 1 · Play.</b> Välj två anställdkort från din PIPELINE. Det ena visas öppet och det andra spelas dolt. You may use REJECTION up to four times per player.';addButton(box,"Spela valda kort",playCards,true,selected.length!==2||roomView!==state.active);addButton(box,"REJECTION",discardCard,false,p.discardCount>=4||!p.hand.length||!state.deck.length);$("phaseText").innerHTML+='<p class="muted">Valda kort: '+selected.length+'/2 · PIPELINE refills to 4 cards after both cards have been played.</p>'}
 else if(state.phase==="market"){$("phaseText").innerHTML="<b>Specialkort.</b> "+marketQueue[0].name+" väljer ett av de tre synliga korten. Kortet ersätts omedelbart innan effekten löses.";return}
 else if(state.phase==="recruit"){const chooser=1-state.active;const canChoose=roomView===chooser;$("phaseText").innerHTML='<b>Steg 2 · Recruit.</b> '+state.players[chooser].name+' ska välja vilket kort som rekryteras. Det valda kortet går till '+state.players[chooser].name+'; det andra går till '+p.name+'.'+(canChoose?'<p class="muted">Du är den som väljer. Välj ett av korten nedan.</p>':'<p class="muted">Väntar på motståndaren. Den aktiva spelaren får inte göra rekryteringsvalet.</p>');addButton(box,"Rekrytera öppet: "+pendingPair[0],()=>recruit(0),true,!canChoose);addButton(box,"Rekrytera dolt kort",()=>recruit(1),false,!canChoose)}
 else if(state.phase==="market"){$("phaseText").innerHTML='<b>TECH EXPO.</b> Välj ett av de tre synliga korten. Kortet ersätts omedelbart från leken innan dess effekt hanteras.'}
 else if(state.phase==="end"){$("phaseText").innerHTML='<b>Steg 3 · End.</b> Kontrollera vinst- och förlustvillkor efter båda markörernas förflyttning.';addButton(box,"Avsluta tur",endTurn,true)}
 }
 function addButton(box,label,fn,primary=false,disabled=false){const b=document.createElement("button");b.className="btn"+(primary?" primary":"");b.textContent=label;b.disabled=!!disabled;b.onclick=fn;box.appendChild(b)}
-function discardCard(){if(roomView!==state.active||state.phase!=="play")return;const p=state.players[state.active];if(p.discardCount>=4||!p.hand.length||!state.deck.length)return;const ix=Number(prompt('Vilket kort vill du kasta? Ange nummer 1–'+p.hand.length+'\n'+p.hand.map((n,i)=>(i+1)+'. '+n).join('\n')));if(!Number.isInteger(ix)||ix<1||ix>p.hand.length)return;p.hand.splice(ix-1,1);p.discardCount++;draw(p);log(p.name+' bytte ett kort ('+p.discardCount+'/4).');render()}
+function discardCard(){if(roomView!==state.active||state.phase!=="play")return;const p=state.players[state.active];if(p.discardCount>=4||!p.hand.length||!state.deck.length)return;const ix=Number(prompt('Which card do you want to reject? Enter number 1–'+p.hand.length+'\n'+p.hand.map((n,i)=>(i+1)+'. '+n).join('\n')));if(!Number.isInteger(ix)||ix<1||ix>p.hand.length)return;p.hand.splice(ix-1,1);p.discardCount++;draw(p);log(p.name+' bytte ett kort ('+p.discardCount+'/4).');render()}
 function playCards(){if(roomView!==state.active||state.phase!=="play")return;const p=state.players[state.active];if(roomView!==state.active){alert("Byt till den aktiva spelarens rum innan du spelar.");return}if(selected.length!==2)return;const a=p.hand[selected[0]],b=p.hand[selected[1]];const pair=[a,b];p.hand=p.hand.filter((_,i)=>!selected.includes(i));draw(p);pendingPair=pair;state.played=pair;selected=[];state.phase="recruit";log(p.name+" spelade två agentkort och fyllde handen till fyra.");render()}
 function recruit(which){if(state.phase!=="recruit"||roomView!==1-state.active)return;const active=state.players[state.active],op=state.players[1-state.active];const chosen= pendingPair[which],other=pendingPair[1-which];op.agents.push(chosen);active.agents.push(other);log(op.name+" rekryterade "+chosen+". "+active.name+" rekryterade "+other+".");const old=[op.pos,active.pos];const mo=move(op,chosen),ma=move(active,other);marketLanding(active,old[1],active.pos,ma.steps);marketLanding(op,old[0],op.pos,mo.steps);log(op.name+": "+chosen+" ("+mo.count+" st) gav "+fmt(mo.value)+" steg.");log(active.name+": "+other+" ("+ma.count+" st) gav "+fmt(ma.value)+" steg.");state.lastMoves=[{p:op,m:mo},{p:active,m:ma}];state.phase=marketQueue.length?"market":"end";render()}
 function endTurn(){if(state.phase!=="end"||roomView!==state.active)return;const active=state.players[state.active];const outcomes=[];state.players.forEach((x,i)=>{const other=state.players[1-i];if(x.agents.filter(n=>n==="BRAINIAC").length>=3)outcomes.push({player:i,type:"win",why:"3 BRAINIAC"});if(x.agents.filter(n=>n==="CUT CORNERS").length>=3&&!x.market.some(c=>c.id==="topdog"))outcomes.push({player:1-i,type:"lose",why:"3 CUT CORNERS"});if(x.market.some(c=>c.id==="topdog")&&x.agents.filter(n=>n==="CUT CORNERS").length>=3)outcomes.push({player:i,type:"win",why:"TOP DOG"});if(x.market.some(c=>c.id==="allstar")&&new Set(x.agents).size>=7)outcomes.push({player:i,type:"win",why:"ALL-STAR TEAM"});if(x.market.some(c=>c.id==="honeypot")&&other.pos===x.home)outcomes.push({player:i,type:"win",why:"HONEYPOT"});if(x.market.some(c=>c.id==="turncoat")&&x.agents.includes("THE MOLE")&&i===state.active)outcomes.push({player:i,type:"win",why:"TURNCOAT"});if(x.progress>=other.progress+14)outcomes.push({player:i,type:"win",why:"fångade motståndarens markör"});});if(outcomes.length){const distinct=new Set(outcomes.map(x=>x.player));const types=new Set(outcomes.map(x=>x.type));let winner;if(outcomes.length>1||distinct.size>1||types.size>1)winner=state.active;else winner=outcomes[0].player;state.winner=state.players[winner].name;log("Slutvillkor: "+outcomes.map(x=>x.why).join(", ")+". "+state.winner+" vinner enligt turordningens utslagsregel.");render();return}const opponent=state.players[1-state.active];if(!state.deck.length&&opponent.hand.length<2){const gapA=14-(((active.progress-opponent.progress)%14+14)%14);const gapB=14-(((opponent.progress-active.progress)%14+14)%14);state.winner=gapA<=gapB?active.name:opponent.name;log("Kortleken tog slut och motståndaren har färre än två kort. "+state.winner+" vinner på avståndet till fångst.");render();return}state.active=1-state.active;roomView=state.active;state.round++;state.phase="play";pendingPair=null;selected=[];render();$("roomApple").classList.toggle("active",roomView===0);$("roomMicrosoft").classList.toggle("active",roomView===1);$("roomNote").textContent="Privat vy: "+state.players[roomView].name+". Turordningen har växlat."}
@@ -324,55 +324,55 @@ if(c.id==="collapse"){
 function showRules(){
  $("dialog").innerHTML=`
  <div class="rules-book">
-  <h2>Spelregler</h2>
-  <p class="rules-lead">Rekrytera anställda, bygg upp din organisation och fånga motståndarens markör innan din egen blir fångad.</p>
+  <h2>Game Rules</h2>
+  <p class="rules-lead">Recruit employees, build your organisation and catch your opponent's marker before they catch yours.</p>
   <section class="rules-section">
-   <h3>01 · Spelstart</h3>
+   <h3>01 · Setup</h3>
    <ul>
-    <li>Varje spelare börjar på sin egen hemruta.</li>
-    <li>Blanda anställdkortleken och dela ut fyra kort till varje spelare.</li>
-    <li>Resten bildar anställdkortleken. Blanda TECH EXPO-korten separat och lägg tre öppna kort i utbudet.</li>
+    <li>Each player starts on their own Home space.</li>
+    <li>Shuffle the Employee deck and deal four cards to each player.</li>
+    <li>The remaining cards form the Employee deck. Shuffle the TECH EXPO deck separately and reveal three cards to create the supply.</li>
    </ul>
   </section>
   <section class="rules-section">
-   <h3>02 · En spelrunda</h3>
-   <div class="rules-step"><b>PLAY</b><p>Spela två anställdkort från handen: ett öppet och ett dolt. Korten ska normalt ha olika namn. Fyll därefter på handen till fyra kort.</p></div>
-   <div class="rules-step"><b>RECRUIT</b><p>Motståndaren väljer vilket av de två korten hen vill rekrytera. Motståndaren får det valda kortet; du rekryterar det andra. Båda lägger sina kort öppet i sina respektive spelområden.</p></div>
-   <div class="rules-step"><b>END</b><p>Kontrollera vinst- och förlustvillkoren. Om spelet fortsätter går turen över till motståndaren.</p></div>
+   <h3>02 · A Turn</h3>
+   <div class="rules-step"><b>PLAY</b><p>Play two Employee cards from your PIPELINE: one face up and one face down. The cards should normally have different names. Refill your PIPELINE to four cards afterwards.</p></div>
+   <div class="rules-step"><b>RECRUIT</b><p>Your opponent chooses one of the two cards to recruit. They recruit the chosen card; you recruit the other. Both employees are placed face up in the respective play areas.</p></div>
+   <div class="rules-step"><b>END</b><p>Check all win and loss conditions. If the game continues, the turn passes to your opponent.</p></div>
   </section>
   <section class="rules-section">
-   <h3>03 · Uppgradera dina anställda</h3>
-   <p>Varje anställd har tre nivåer. När du rekryterar en kopia av en anställd uppgraderas den anställda automatiskt till nästa nivå. Nivån avgör hur långt markören flyttas:</p>
-   <div class="rules-values"><span><b>Nivå 1</b> · Övre värdet</span><span><b>Nivå 2</b> · Mittenvärdet</span><span><b>Nivå 3</b> · Nedre värdet</span></div>
+   <h3>03 · Employee Upgrades</h3>
+   <p>Every employee has three levels. Recruiting a copy of an employee automatically upgrades that employee to the next level. The level determines how far your marker moves:</p>
+   <div class="rules-values"><span><b>Level 1</b> · Top value</span><span><b>Level 2</b> · Middle value</span><span><b>Level 3</b> · Bottom value</span></div>
    <ul>
-    <li>Positivt värde: flytta medurs.</li>
-    <li>Negativt värde: flytta moturs.</li>
-    <li>Värdet 0 eller en tom symbol: stå kvar.</li>
+    <li>Positive value: move clockwise.</li>
+    <li>Negative value: move counter-clockwise.</li>
+    <li>Value 0 or an empty symbol: do not move.</li>
    </ul>
   </section>
   <section class="rules-section">
-   <h3>04 · Vinst och förlust</h3>
+   <h3>04 · Winning and Losing</h3>
    <ul>
-    <li><b>Fånga motståndaren:</b> Om din markör når eller passerar motståndarens position fångar du den.</li>
-    <li><b>Tre BRAINIAC:</b> Du vinner.</li>
-    <li><b>Tre CUT CORNERS:</b> Du förlorar, om inte en aktiv effekt som TOP DOG ändrar utfallet.</li>
-    <li>Vinst och förlust avgörs först under END-steget. Om båda spelarna uppfyller avgörande villkor vinner den aktiva spelaren.</li>
-    <li>Om agentkortleken är tom och motståndaren har färre än två kort på hand avslutas spelet. Den som är närmast att fånga motståndaren vinner.</li>
+    <li><b>Catch your opponent:</b> If your marker reaches or passes your opponent's position, you catch them.</li>
+    <li><b>Three BRAINIAC employees:</b> You win.</li>
+    <li><b>Three CUT CORNERS employees:</b> You lose, unless an active effect such as TOP DOG changes the outcome.</li>
+    <li>Win and loss conditions are checked during the END step. If both players meet decisive conditions, the active player wins.</li>
+    <li>If the Employee deck is empty and your opponent has fewer than two cards in their PIPELINE, the game ends. The player closest to catching their opponent wins.</li>
    </ul>
   </section>
   <section class="rules-section">
    <h3>05 · TECH EXPO</h3>
-   <p>Landar din markör exakt på en NEXT GEN-ruta får du välja ett av de tre öppna TECH EXPO-korten. Fyll på utbudet direkt från TECH EXPO-leken.</p>
-   <div class="rules-types"><div><b>INSTANT</b><p>Effekten löses omedelbart. Lägg sedan kortet i kasthögen.</p></div><div><b>ONGOING</b><p>Lägg kortet framför dig. Effekten gäller så länge kortet ligger kvar i spel.</p></div></div>
+   <p>If your marker lands exactly on a NEXT GEN space, choose one of the three face-up TECH EXPO cards. Refill the supply immediately from the TECH EXPO deck.</p>
+   <div class="rules-types"><div><b>INSTANT</b><p>Resolve the effect immediately, then place the card in the discard pile.</p></div><div><b>ONGOING</b><p>Place the card in front of you. Its effect remains active while the card stays in play.</p></div></div>
    <ul>
-    <li>Det gäller även om du landar på rutan genom att flytta bakåt.</li>
-    <li>Att passera en NEXT GEN-ruta räcker inte.</li>
-    <li>Om en effekt flyttar dig till ytterligare en NEXT GEN-ruta får du välja ett nytt kort efter att den pågående effekten lösts.</li>
-    <li>Om båda spelarna landar på en sådan ruta under samma tur väljer den aktiva spelaren först och löser hela sin effekt innan den andra spelaren väljer.</li>
+    <li>This also applies when moving backwards onto a NEXT GEN space.</li>
+    <li>Passing over a NEXT GEN space does not count.</li>
+    <li>If an effect moves you onto another NEXT GEN space, resolve the current effect first, then choose another card.</li>
+    <li>If both players land on a NEXT GEN space during the same turn, the active player chooses and fully resolves their card first.</li>
    </ul>
   </section>
   <section class="rules-section">
-   <h3>06 · Våra anställda</h3>
+   <h3>06 · Our Employees</h3>
    <div class="rules-agents">
     <span><b>THE LEAK</b> · Double Agent</span><span><b>IT SECURITY</b> · Enforcer</span>
     <span><b>BRAINIAC</b> · Codebreaker</span><span><b>DADDY'S GIRL</b> · Saboteur</span>
@@ -380,11 +380,10 @@ function showRules(){
     <span><b>THE LUCKY ONE</b> · Sidekick</span><span><b>THE MOLE</b> · Mole</span>
    </div>
   </section>
-  <button class="btn primary" onclick="closeModal()">Stäng regelboken</button>
+  <button class="btn primary" onclick="closeModal()">Close Rulebook</button>
  </div>`;
  $("modal").hidden=false;
-}
-function closeModal(){$("modal").hidden=true}
+}function closeModal(){$("modal").hidden=true}
 $("lockSwitch").onclick=()=>switchRoom(actionPlayer());$("setupBtn").onclick=newGame;$("rulesBtn").onclick=showRules;$("modal").onclick=e=>{if(e.target===$("modal"))closeModal()};
 $("hands").addEventListener("click",e=>{const b=e.target.closest("[data-card]");if(!b||state.phase!=="play"||roomView!==state.active)return;const i=Number(b.dataset.card);selected=selected.includes(i)?selected.filter(x=>x!==i):selected.length<2?[...selected,i]:[selected[1],i];render()});
 $("marketSupply").addEventListener("click",e=>{const b=e.target.closest("[data-market]");if(b)chooseMarket(Number(b.dataset.market))});
