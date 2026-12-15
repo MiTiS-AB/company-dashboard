@@ -375,64 +375,95 @@ if(c.id==="collapse"){
 function showRules(){
  $("dialog").innerHTML=`
  <div class="rules-book">
-  <h2>Game Rules</h2>
-  <p class="rules-lead">LAUNCH FIRST — build your organisation and catch your opponent before they catch you.</p>
+  <h2>THE NEXT BIG THING</h2>
+  <p class="rules-kicker">LAUNCH FIRST</p>
+  <p class="rules-lead">Build your organisation. Recruit the right Talents. Catch your opponent before they catch you.</p>
   <section class="rules-section">
-   <h3>01 · Setup</h3>
+   <h3>01 · SETUP</h3>
    <ul>
-    <li>Each player starts on their own Home space.</li>
-    <li>Each player starts with four random Talent cards in their PIPELINE.</li>
-    <li>The remaining cards form the Talent Scout deck. The NEXT GEN deck is shuffled separately, and three cards are revealed at TECH EXPO to create the supply.</li>
+    <li>Apple starts on APPLE HOME. Microsoft starts on MICROSOFT HOME.</li>
+    <li>Each player draws four random Talents into their PIPELINE.</li>
+    <li>The remaining Talents form the TALENT SCOUT deck.</li>
+    <li>Shuffle the 17 GAME CHANGERS into the separate NEXT GEN deck. Reveal three GAME CHANGERS at TECH EXPO.</li>
    </ul>
   </section>
   <section class="rules-section">
-   <h3>02 · A Turn</h3>
-   <div class="rules-step"><b>PLAY</b><p>Play two Talent cards from your PIPELINE: one face up and one face down. The cards should normally have different names. Your PIPELINE is then refilled to four cards, one at a time, with each new card revealed in sequence.</p></div>
-   <div class="rules-step"><b>RECRUIT</b><p>Your opponent chooses one of the two cards to recruit. They recruit the chosen card; you recruit the other. Both Talents are placed face up in the respective play areas.</p></div>
-   <div class="rules-step"><b>END</b><p>Check all win and loss conditions. If the game continues, the turn passes to your opponent.</p></div>
+   <h3>02 · YOUR TURN</h3>
+   <div class="rules-step"><b>PLAY</b><p>Play two Talents from your PIPELINE: one face up and one face down. They should normally have different names. Refill your PIPELINE to four cards, drawing one Talent at a time and revealing each draw in sequence.</p></div>
+   <div class="rules-step"><b>RECRUIT</b><p>Your opponent chooses which of the two Talents they want. They recruit the chosen Talent; you recruit the other. Both Talents are placed face up in their owners' play areas.</p></div>
+   <div class="rules-step"><b>END</b><p>Check all win and loss conditions. If nobody wins or loses, the turn passes to your opponent.</p></div>
   </section>
   <section class="rules-section">
-   <h3>03 · Talent Upgrades</h3>
-   <p>Every Talent has three levels. Recruiting a copy of a Talent automatically upgrades that Talent to the next level. The level determines how far your marker moves:</p>
-   <div class="rules-values"><span><b>Level 1</b> · Top value</span><span><b>Level 2</b> · Middle value</span><span><b>Level 3</b> · Bottom value</span></div>
+   <h3>03 · REJECTION</h3>
+   <p>During PLAY, you may use REJECTION up to four times per player during the game. Choose one Talent in your PIPELINE, discard it, and draw a replacement from TALENT SCOUT.</p>
+  </section>
+  <section class="rules-section">
+   <h3>04 · TALENT LEVELS</h3>
+   <p>Recruiting a Talent you already have upgrades it to the next level. Its level determines how far your marker moves:</p>
+   <div class="rules-values"><span><b>Level 1</b> · First value</span><span><b>Level 2</b> · Second value</span><span><b>Level 3</b> · Third value</span></div>
    <ul>
-    <li>Positive value: move clockwise.</li>
-    <li>Negative value: move counter-clockwise.</li>
-    <li>Value 0 or an empty symbol: do not move.</li>
+    <li>Positive value: move forward.</li>
+    <li>Negative value: move backwards.</li>
+    <li>Value 0 or an empty level: do not move.</li>
    </ul>
   </section>
   <section class="rules-section">
-   <h3>04 · Winning and Losing</h3>
+   <h3>05 · WINNING & LOSING</h3>
    <ul>
-    <li><b>Catch your opponent:</b> If your marker reaches or passes your opponent's position, you catch them.</li>
-    <li><b>Three BRAINIAC Talents:</b> You win.</li>
-    <li><b>Three CUT CORNERS Talents:</b> You lose, unless an active effect such as TOP DOG changes the outcome.</li>
-    <li>Win and loss conditions are checked during the END step. If both players meet decisive conditions, the active player wins.</li>
-    <li>If the Talent Scout is empty and your opponent has fewer than two cards in their PIPELINE, the game ends. The player closest to catching their opponent wins.</li>
+    <li><b>LAUNCH FIRST:</b> Catch your opponent by reaching or passing their marker.</li>
+    <li><b>Three BRAINIAC:</b> You win.</li>
+    <li><b>Three CUT CORNERS:</b> You lose, unless TOP DOG changes the outcome.</li>
+    <li><b>ALL-STAR TEAM:</b> You win if you have seven different Talents in play.</li>
+    <li><b>HONEYPOT:</b> You win if your opponent is on your HOME space at the end step.</li>
+    <li><b>TURNCOAT:</b> You win if THE MOLE is in your play area when your turn ends.</li>
+    <li>Win and loss conditions are checked during END. If both players meet decisive conditions, the active player wins.</li>
+    <li>If TALENT SCOUT is empty and your opponent has fewer than two Talents in their PIPELINE, the game ends. The player closest to catching their opponent wins.</li>
    </ul>
   </section>
   <section class="rules-section">
-   <h3>05 · NEXT GEN & TECH EXPO</h3>
-   <p>The NEXT GEN deck contains 17 GAME CHANGERS, including CORPORATE COLLAPSE and TURNCOAT. If your marker lands exactly on a NEXT GEN space, choose one of the three face-up GAME CHANGERS at TECH EXPO. Refill the supply immediately from the NEXT GEN deck.</p>
-   <div class="rules-types"><div><b>INSTANT</b><p>Resolve the effect immediately, then place the card in the discard pile.</p></div><div><b>ONGOING</b><p>Place the card in front of you. Its effect remains active while the card stays in play.</p></div></div>
+   <h3>06 · NEXT GEN & TECH EXPO</h3>
+   <p>The NEXT GEN deck contains 17 GAME CHANGERS. When your marker lands exactly on a NEXT GEN space, choose one of the three face-up GAME CHANGERS at TECH EXPO. Refill the empty space from NEXT GEN immediately, before resolving the chosen card.</p>
+   <div class="rules-types"><div><b>INSTANT</b><p>Resolve the effect immediately, then put the GAME CHANGER in the discard pile.</p></div><div><b>ONGOING</b><p>Keep the GAME CHANGER in front of you. Its effect remains active while it is in play.</p></div></div>
    <ul>
-    <li>This also applies when moving backwards onto a NEXT GEN space.</li>
+    <li>Landing backwards on a NEXT GEN space also counts.</li>
     <li>Passing over a NEXT GEN space does not count.</li>
-    <li>If an effect moves you onto another NEXT GEN space, resolve the current effect first, then choose another card.</li>
-    <li>If both players land on a NEXT GEN space during the same turn, the active player chooses and fully resolves their card first.</li>
+    <li>If an effect moves you onto another NEXT GEN space, finish the current effect before choosing another GAME CHANGER.</li>
+    <li>If both players land on NEXT GEN during the same turn, the active player chooses and resolves their GAME CHANGER first.</li>
    </ul>
   </section>
   <section class="rules-section">
-   <h3>06 · Our Talents</h3>
+   <h3>07 · THE 17 GAME CHANGERS</h3>
    <div class="rules-Talents">
-    <div class="rules-talent"><strong>THE LEAK</strong><small>Double Talent</small><div class="rules-ladder"><span>LEVEL 1<b>−1</b></span><span>LEVEL 2<b>+6</b></span><span>LEVEL 3<b>−1</b></span></div></div>
-    <div class="rules-talent"><strong>IT SECURITY</strong><small>Enforcer</small><div class="rules-ladder"><span>LEVEL 1<b>+1</b></span><span>LEVEL 2<b>+2</b></span><span>LEVEL 3<b>+3</b></span></div></div>
-    <div class="rules-talent"><strong>BRAINIAC</strong><small>Codebreaker</small><div class="rules-ladder"><span>LEVEL 1<b>0</b></span><span>LEVEL 2<b>0</b></span><span>LEVEL 3<b>WIN</b></span></div></div>
-    <div class="rules-talent"><strong>DADDY'S GIRL</strong><small>Saboteur</small><div class="rules-ladder"><span>LEVEL 1<b>−1</b></span><span>LEVEL 2<b>−1</b></span><span>LEVEL 3<b>−2</b></span></div></div>
-    <div class="rules-talent"><strong>CUT CORNERS</strong><small>Daredevil</small><div class="rules-ladder"><span>LEVEL 1<b>+2</b></span><span>LEVEL 2<b>+3</b></span><span>LEVEL 3<b>LOSS</b></span></div></div>
-    <div class="rules-talent"><strong>THE SECRETARY</strong><small>Sentinel</small><div class="rules-ladder"><span>LEVEL 1<b>0</b></span><span>LEVEL 2<b>+2</b></span><span>LEVEL 3<b>+6</b></span></div></div>
-    <div class="rules-talent"><strong>THE LUCKY ONE</strong><small>Sidekick</small><div class="rules-ladder"><span>LEVEL 1<b>+4</b></span><span>LEVEL 2<b>—</b></span><span>LEVEL 3<b>—</b></span></div></div>
-    <div class="rules-talent"><strong>THE MOLE</strong><small>Mole</small><div class="rules-ladder"><span>LEVEL 1<b>−3</b></span><span>LEVEL 2<b>—</b></span><span>LEVEL 3<b>—</b></span></div></div>
+    <div class="rules-talent"><strong>HONEYPOT · ONGOING</strong><small>Win at END if your opponent is on your HOME space.</small></div>
+    <div class="rules-talent"><strong>OVERCLOCK · ONGOING</strong><small>When you land exactly on your HOME space, move 3 additional spaces forward.</small></div>
+    <div class="rules-talent"><strong>REDEPLOYMENT · INSTANT</strong><small>Return one of your Talents in play to your PIPELINE. You may recruit it again immediately.</small></div>
+    <div class="rules-talent"><strong>ALL-STAR TEAM · ONGOING</strong><small>Win at END if you have seven different Talents in play.</small></div>
+    <div class="rules-talent"><strong>OFF-BOOKS HIRE · INSTANT</strong><small>Recruit a Talent from your PIPELINE that you do not already have in play.</small></div>
+    <div class="rules-talent"><strong>PREDICTIVE TRACKING · INSTANT</strong><small>Move one space forward.</small></div>
+    <div class="rules-talent"><strong>BULL RUN · ONGOING</strong><small>When you recruit BRAINIAC, move three spaces forward.</small></div>
+    <div class="rules-talent"><strong>BRANCH OFFICE · INSTANT</strong><small>Recruit THE SECRETARY from your PIPELINE.</small></div>
+    <div class="rules-talent"><strong>TOP DOG · ONGOING</strong><small>If you have three CUT CORNERS in play, win at END instead of losing.</small></div>
+    <div class="rules-talent"><strong>YOUNG TALENT · INSTANT</strong><small>Recruit the top Talent from TALENT SCOUT.</small></div>
+    <div class="rules-talent"><strong>ANTIVIRUS UPDATE · ONGOING</strong><small>When you recruit IT SECURITY, move two additional spaces forward.</small></div>
+    <div class="rules-talent"><strong>TALENT POACHING · INSTANT</strong><small>Take one Talent from your opponent's play area and put it in your PIPELINE.</small></div>
+    <div class="rules-talent"><strong>FRESH CAPITAL · ONGOING</strong><small>When you recruit DADDY'S GIRL, move forward instead of backwards.</small></div>
+    <div class="rules-talent"><strong>TWIN TALENTS · INSTANT</strong><small>Reveal two identical Talents from your PIPELINE. Recruit one and keep the other in your PIPELINE.</small></div>
+    <div class="rules-talent"><strong>TWO-FACED · ONGOING</strong><small>When you recruit THE LEAK, move twice as far, forward or backwards.</small></div>
+    <div class="rules-talent"><strong>CORPORATE COLLAPSE · INSTANT</strong><small>Permanently clear both players' Talent play areas. Those Talents are removed from the game.</small></div>
+    <div class="rules-talent"><strong>TURNCOAT · ONGOING</strong><small>Win if THE MOLE is in your play area when your turn ends.</small></div>
+   </div>
+  </section>
+  <section class="rules-section">
+   <h3>08 · TALENT ROSTER</h3>
+   <div class="rules-Talents">
+    <div class="rules-talent"><strong>THE LEAK</strong><small>LEVEL 1 −1 · LEVEL 2 +6 · LEVEL 3 −1</small></div>
+    <div class="rules-talent"><strong>IT SECURITY</strong><small>LEVEL 1 +1 · LEVEL 2 +2 · LEVEL 3 +3</small></div>
+    <div class="rules-talent"><strong>BRAINIAC</strong><small>LEVEL 1 0 · LEVEL 2 0 · LEVEL 3 WIN</small></div>
+    <div class="rules-talent"><strong>DADDY'S GIRL</strong><small>LEVEL 1 −1 · LEVEL 2 −1 · LEVEL 3 −2</small></div>
+    <div class="rules-talent"><strong>CUT CORNERS</strong><small>LEVEL 1 +2 · LEVEL 2 +3 · LEVEL 3 LOSS</small></div>
+    <div class="rules-talent"><strong>THE SECRETARY</strong><small>LEVEL 1 0 · LEVEL 2 +2 · LEVEL 3 +6</small></div>
+    <div class="rules-talent"><strong>THE LUCKY ONE</strong><small>LEVEL 1 +4 · No further levels</small></div>
+    <div class="rules-talent"><strong>THE MOLE</strong><small>LEVEL 1 −3 · No further levels</small></div>
    </div>
   </section>
   <button class="btn primary" onclick="closeModal()">Close Rulebook</button>
