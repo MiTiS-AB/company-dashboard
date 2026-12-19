@@ -874,7 +874,7 @@ window.addEventListener('pageshow',ownerTryRestoreSession);restoreNotesWidget();
 (()=>{
  const overlay=document.getElementById("nextBigThingOverlay");
  const frame=document.getElementById("nextBigThingFrame");
- const gameHref=new URL("./THE%20NEXT%20BIG%20THING.html",location.href).href;
+ const gameUrl=new URL("./THE%20NEXT%20BIG%20THING.html",location.href);gameUrl.searchParams.set("v",String(Date.now()));const gameHref=gameUrl.href;
  let loaded=false;
  async function openGame(event){
   if(event){event.preventDefault();event.stopPropagation();}
