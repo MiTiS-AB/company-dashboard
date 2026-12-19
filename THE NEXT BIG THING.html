@@ -237,6 +237,13 @@ header{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:
 .office-subpanel{min-width:0}
 @media(max-width:900px){.office-layout{grid-template-columns:1fr}.office-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.office-side{display:grid;grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.office-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.talent-art{height:clamp(125px,36vw,190px)}.office-side{grid-template-columns:1fr}}
+
+/* GAME CHANGER artwork */
+.tech-expo-slots .market-card{overflow:hidden;display:flex;flex-direction:column;align-items:stretch}
+.game-changer-art{display:block;width:100%;aspect-ratio:5/3;object-fit:cover;object-position:center;border-radius:6px;margin:0 0 8px;background:#160f25}
+.active-changer-art{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center;border-radius:5px;margin-bottom:6px;background:#160f25}
+.tech-expo-slots .market-card p{flex:1}
+@media(max-width:600px){.tech-expo-slots{grid-template-columns:1fr}.game-changer-art{aspect-ratio:16/9}}
 </style>\n</head>
 <body>
 <header><a href="./MiTiS%20Dashboard.html">← MiTiS</a><div><h1>THE NEXT BIG THING</h1><small>GEMENSAMT SPELRUM · MICROSOFT VS APPLE</small></div><span style="margin-left:auto" id="modeLabel">Standardläge</span></header>
@@ -287,6 +294,8 @@ const GAME_CHANGERS=[
 {name:"CORPORATE COLLAPSE",kind:"instant",id:"collapse",text:"Töm båda spelarnas OFFICES permanent."},
 {name:"TURNCOAT",kind:"ongoing",id:"turncoat",text:"Du vinner om THE MOLE finns i ditt eget play area när din tur avslutas."}
 ];
+function gameChangerImage(card){const index=GAME_CHANGERS.indexOf(card)+1;const filename=String(index).padStart(2,"0")+"-"+card.name.replace(/[^A-Z0-9]+/g,"-")+".webp";return "assets/the-next-big-thing/game-changers/"+filename;}
+
 const $=id=>document.getElementById(id);
 let state=null,advanced=true,selected=[],pendingPair=null,marketQueue=[],roomView=0,animatedCardIndex=-1;
 let newGameConfirmations=[false,false];
@@ -363,7 +372,7 @@ function renderOffice(){
   return '<article class="talent-panel '+(!count?'empty':'')+'" style="--Employee:'+a.color+'"><div class="talent-art"><img src="'+agentOfficeImage(a)+'" alt="'+a.name+' OFFICE" style="width:100%;height:100%;object-fit:cover"></div><div class="talent-name">'+a.name+'</div><div class="talent-count">'+count+' Talent'+(count===1?'':'s')+'</div><div class="talent-values"><div><small>NOW</small><b>'+(count?valueLabel(current):'—')+'</b><small>'+(count?count+' cards':'none')+'</small></div><div class="next"><small>NEXT HIRE</small><b>'+valueLabel(next)+'</b><small>'+(count+1)+' total</small></div></div></article>';
  }).join("");
  $("opponentEmployees").innerHTML=AGENTS.map(a=>{const n=opp.Employees.filter(x=>x===a.name).length;return n?'<div class="office-employee"><span class="opponent-agent-symbol" style="--agent-color:'+a.color+'">'+officeAvatar(a)+'</span><span class="opponent-agent-name"><strong>'+a.name+'</strong><small>× '+n+' · '+valueLabel(a.values[Math.min(n,3)-1])+'</small></span></div>':''}).join("")||'<p class="muted">No Talents hired yet.</p>';
- const activeMarkup=p=>p.market.map(c=>'<div class="active-changer"><strong>'+c.name+'</strong><br><small>'+(c.kind==="instant"?"INSTANT":"ONGOING")+'</small></div>').join("")||'<p class="muted">No active GAME CHANGERS.</p>';
+ const activeMarkup=p=>p.market.map(c=>'<div class="active-changer"><img class="active-changer-art" src="'+gameChangerImage(c)+'" alt="'+c.name+'" loading="lazy"><strong>'+c.name+'</strong><br><small>'+(c.kind==="instant"?"INSTANT":"ONGOING")+'</small></div>').join("")||'<p class="muted">No active GAME CHANGERS.</p>';
  $("ownActiveChangers").innerHTML=activeMarkup(own);
  $("opponentActiveChangers").innerHTML=activeMarkup(opp);
 }
@@ -371,7 +380,7 @@ function renderHands(){const p=state.players[roomView];$("hands").innerHTML='<di
  $("marketDeckLabel").textContent=state.marketDeck.length+" av 17 GAME CHANGERS kvar";
  $("marketDiscardLabel").textContent=state.marketDiscard.length+" använda";
  $("marketSupply").innerHTML=advanced ? state.supply.slice(0,3).map((card,i)=>(
-  '<div class="market-card"><strong>'+card.name+'</strong><small>'+
+  '<div class="market-card"><img class="game-changer-art" src="'+gameChangerImage(card)+'" alt="'+card.name+'" loading="lazy"><strong>'+card.name+'</strong><small>'+
   (card.kind==="instant"?"⚡ Omedelbar":"∞ Pågående")+
   '</small><p>'+card.text+'</p><button class="btn" data-market="'+i+'">Choose</button></div>'
  )).join("") || '<p class="muted">TECH EXPO fylls när en markör landar på NEXT GEN.</p>' :
