@@ -425,6 +425,14 @@ button,input,textarea,select{font:inherit}button{color:inherit}.topbar{min-heigh
 @media(max-width:700px){}
 </style>
 
+
+<style id="next-big-thing-launcher-style">
+#nextBigThingOverlay{position:fixed;inset:0;z-index:10000;background:#101c24;display:none}
+#nextBigThingOverlay.open{display:block}
+#nextBigThingOverlay iframe{display:block;width:100%;height:100%;border:0;background:#101c24}
+body.game-overlay-open{overflow:hidden}
+</style>
+
 </head>
 <body>
 <header class="topbar"><div class="brand"><div class="brand-title">MiTiS</div></div><nav class="owner-dock" aria-label="Personliga ytor"><button class="owner-dock-btn" type="button" data-owner="Lowe Flemström">Lowe Flemström</button><button class="owner-dock-btn" type="button" data-owner="Niclas Walter">Niclas Walter</button></nav>
@@ -851,5 +859,53 @@ window.addEventListener('pageshow',ownerTryRestoreSession);restoreNotesWidget();
 .owner-book-hotspot.owner-book-hotspot-1{left:19.2%!important;top:19.5%!important;width:7.5%!important;height:17.6%!important;border-radius:12px / 8px!important}
 .owner-book-hotspot.owner-book-hotspot-2{left:27.5%!important;top:22.2%!important;width:6.2%!important;height:14.9%!important;border-radius:10px / 7px!important}
 </style>
+
+<div id="nextBigThingOverlay" aria-hidden="true">
+ <iframe id="nextBigThingFrame" title="THE NEXT BIG THING" allow="fullscreen"></iframe>
+</div>
+<script id="next-big-thing-launcher">
+(()=>{
+ const overlay=document.getElementById("nextBigThingOverlay");
+ const frame=document.getElementById("nextBigThingFrame");
+ const gameHref=new URL("./THE%20NEXT%20BIG%20THING.html",location.href).href;
+ let loaded=false;
+ function openGame(event){
+  if(event){event.preventDefault();event.stopPropagation();}
+  if(!loaded){frame.src=gameHref;loaded=true;}
+  overlay.classList.add("open");
+  overlay.setAttribute("aria-hidden","false");
+  document.body.classList.add("game-overlay-open");
+  frame.focus();
+ }
+ function closeGame(){
+  if(!overlay.classList.contains("open"))return;
+  overlay.classList.remove("open");
+  overlay.setAttribute("aria-hidden","true");
+  document.body.classList.remove("game-overlay-open");
+ }
+ document.querySelectorAll('a[href="./THE%20NEXT%20BIG%20THING.html"],a[href="./THE NEXT BIG THING.html"]').forEach(link=>{
+  link.addEventListener("click",openGame);
+ });
+ document.addEventListener("keydown",event=>{
+  if(event.key==="Escape"&&overlay.classList.contains("open")){
+   event.preventDefault();event.stopPropagation();closeGame();
+  }
+ },true);
+ frame.addEventListener("load",()=>{
+  try{
+   frame.contentWindow.addEventListener("keydown",event=>{
+    if(event.key==="Escape"){
+     event.preventDefault();
+     parent.postMessage({type:"MITIS_CLOSE_GAME"},location.origin);
+    }
+   },true);
+  }catch(error){console.warn("Could not attach game keyboard handler.",error);}
+ });
+ window.addEventListener("message",event=>{
+  if(event.origin===location.origin&&event.source===frame.contentWindow&&event.data?.type==="MITIS_CLOSE_GAME")closeGame();
+ });
+})();
+</script>
+
 </body>
 </html>
