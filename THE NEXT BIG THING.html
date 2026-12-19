@@ -59,8 +59,7 @@ header{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:
 .pipeline-panel{border:1px solid #6d8b8b;border-radius:12px;padding:12px;background:linear-gradient(145deg,#172b30,#102027)}
 .pipeline-panel .hand{grid-template-columns:repeat(5,minmax(0,1fr))}
 .tech-expo-panel{border:2px solid #c45bd8;background:radial-gradient(ellipse at top,#59246e,#201b38 70%);box-shadow:inset 0 0 24px #e04cff22}
-.tech-expo-title{padding:8px;text-align:center;border:2px solid #e6a9ff;border-radius:9px;background:linear-gradient(90deg,#4c1766,#9b37a9,#4c1766);color:#fff0ff;font:900 19px Georgia,serif;letter-spacing:.12em}
-.next-gen-display{display:flex;align-items:center;gap:9px;margin:9px 0;padding:8px;border:1px solid #c17ce3;border-radius:9px;background:linear-gradient(135deg,#251047,#57217c)}
+.next-gen-heading{padding:5px 8px 10px;text-align:center}.next-gen-heading h2{margin:2px 0;color:#fff0ff;font:900 25px Georgia,serif;letter-spacing:.16em;text-shadow:0 0 14px #e6a9ff88}.next-gen-kicker{display:block;color:#e5b7f5;font-size:9px;font-weight:800;letter-spacing:.22em}.next-gen-total{color:#d9c2e8;font-size:10px;letter-spacing:.16em}.next-gen-status{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 14px}.next-gen-stat{display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 7px;border:1px solid #bd79d2;border-radius:9px;background:linear-gradient(135deg,#251047,#57217c);box-shadow:inset 0 0 14px #e04cff18}.next-gen-stat strong{color:#fff;font:900 24px Georgia,serif;text-shadow:0 0 10px #e6a9ff88}.next-gen-stat span{color:#f0d7fa;font-size:9px;font-weight:900;letter-spacing:.12em}.tech-expo-title{margin:0;padding:9px;text-align:center;border:1px solid #e6a9ff;border-radius:9px;background:linear-gradient(90deg,#4c1766,#9b37a9,#4c1766);color:#fff0ff;font:900 17px Georgia,serif;letter-spacing:.18em}
 .next-gen-cardback{width:64px;aspect-ratio:3/4;display:grid;place-items:center;border:3px solid #e5c4ff;border-radius:7px;background:repeating-linear-gradient(135deg,#4c1a70 0 8px,#762c9c 8px 16px);color:white;font-weight:1000;text-align:center;box-shadow:3px 3px 0 #120a1d}
 .tech-expo-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
 .tech-expo-slots .market-card{border:2px solid #e0a7f5;background:linear-gradient(155deg,#50216b,#211a3a);min-height:145px}
@@ -267,7 +266,7 @@ header{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:
 <div class="right">
 <section class="panel"><h2>Turens steg</h2><div id="phaseText">Starta ett nytt spel.</div><div id="phaseControls" class="controls" style="margin-top:10px"></div></section>
 <section class="panel pipeline-panel"><h2>PIPELINE · TALENTS <small class="muted">4 standard · upp till 5</small></h2><div id="hands"></div></section>
-<section class="panel tech-expo-panel"><div class="tech-expo-title">TECH EXPO</div><div class="next-gen-display"><div class="next-gen-cardback">NEXT<br>GEN</div><div><strong>NEXT GEN</strong><div class="muted">17 GAME CHANGERS</div><div class="statusline"><span id="marketDeckLabel">14 kort i leken</span><span id="marketDiscardLabel">0 använda</span></div></div></div><div id="marketSupply" class="tech-expo-slots"></div><div id="ongoing" hidden></div></section>
+<section class="panel tech-expo-panel"><div class="next-gen-heading"><span class="next-gen-kicker">THE GAME CHANGER DECK</span><h2>NEXT GEN</h2><span class="next-gen-total">17 GAME CHANGERS</span></div><div class="next-gen-status"><div class="next-gen-stat"><strong id="marketDeckLabel">14</strong><span>KORT KVAR</span></div><div class="next-gen-stat"><strong id="marketDiscardLabel">0</strong><span>KORT ANVÄNDA</span></div></div><div class="tech-expo-title">TECH EXPO</div><div id="marketSupply" class="tech-expo-slots"></div><div id="ongoing" hidden></div></section>
 <section class="panel"><h2>Spellogg</h2><div class="log" id="log"></div></section>
 </div>
 </main>
@@ -409,8 +408,8 @@ function renderOffice(){
  $("opponentActiveChangers").innerHTML=activeMarkup(opp);
 }
 function renderHands(){const p=state.players[roomView];$("hands").innerHTML='<div style="margin-bottom:10px"><strong>'+p.name+' · Privat hand</strong><div class="muted">'+(roomView===state.active?'Aktiv spelare':'Visningsläge – inte aktiv tur')+'</div></div><div class="hand">'+p.hand.map((n,j)=>cardMarkup(n,j)).join('')+'</div>';}function renderMarket(){
- $("marketDeckLabel").textContent=state.marketDeck.length+" av 17 GAME CHANGERS kvar";
- $("marketDiscardLabel").textContent=state.marketDiscard.length+" använda";
+ $("marketDeckLabel").textContent=state.marketDeck.length;
+ $("marketDiscardLabel").textContent=state.marketDiscard.length;
  $("marketSupply").innerHTML=advanced ? state.supply.slice(0,3).map((card,i)=>(
   '<button type="button" class="market-card'+(selectedMarketIndex===i?' selected':'')+'" data-market="'+i+'" aria-label="Välj '+card.name+'"><img class="game-changer-art" src="'+gameChangerImage(card)+'" alt="'+card.name+'" loading="lazy"></button>'
  )).join("") || '<p class="muted">TECH EXPO fylls när en markör landar på NEXT GEN.</p>' :
