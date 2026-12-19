@@ -274,6 +274,28 @@ header{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:
 <div class="outcome-screen" id="outcomeScreen" aria-live="assertive"><div class="disco-rays"></div><div class="pastel-orb one"></div><div class="pastel-orb two"></div><div class="pastel-orb three"></div><div class="outcome-card" id="outcomeCard"></div></div>
 <div class="turn-lock" id="turnLock" role="dialog" aria-modal="true" aria-live="polite"><div class="turn-lock-card"><div class="turn-lock-icon">🔒</div><h2 id="lockTitle">Spelet är pausat</h2><p id="lockMessage">Vänta på din tur.</p><button id="lockSwitch" type="button">Byt till rätt spelarrum</button></div></div>
 <div class="modal" id="modal" hidden><div class="dialog" id="dialog"></div></div>
+
+<style>
+/* GAME CHANGER cards: preserve the complete 300x350 artwork everywhere */
+.tech-expo-slots{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;grid-auto-rows:auto}
+.tech-expo-slots .market-card{
+  display:block;width:100%;height:auto;min-height:0;aspect-ratio:6/7;
+  box-sizing:border-box;padding:4px;overflow:hidden;line-height:0;
+}
+.tech-expo-slots .market-card .game-changer-art{
+  position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);
+  aspect-ratio:6/7;object-fit:contain;object-position:center;margin:0;
+}
+.active-changer{min-width:0;overflow:hidden}
+.active-changer-art{
+  width:100%;height:auto;aspect-ratio:6/7;object-fit:contain;object-position:center;
+  display:block;margin:0 auto 6px;background:transparent;
+}
+@media(max-width:600px){
+  .tech-expo-slots{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .active-changers{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
 <script>
 const AGENTS=[
 {name:"THE LEAK",values:[-1,6,-1],qty:6,color:"#6caa91"},
