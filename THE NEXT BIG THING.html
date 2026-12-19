@@ -213,7 +213,31 @@ header{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:
 @keyframes cardFallD{to{transform:translate(-115px,120px) rotate(-35deg);opacity:0}}
 @keyframes cardFallE{to{transform:translate(120px,130px) rotate(42deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){.outcome-screen *, .outcome-screen{animation:none!important}}
-</style>\n<style id="office-visual-refresh">\n/* OFFICE: eight full-size positions, with opponent hires shown as a compact icon list. */\n.office-layout{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(230px,.78fr);gap:14px;align-items:start}\n.office-board{min-width:0}\n.office-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}\n.talent-panel{min-width:0}\n.talent-art{height:clamp(125px,14vw,205px);overflow:hidden;background:#10232b}\n.talent-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}\n.talent-name{font-size:clamp(10px,.9vw,13px);min-height:34px;padding:7px 4px 4px}\n.talent-count{font-size:11px;padding-bottom:7px}\n.talent-values div{padding:7px 3px;font-size:10px}\n.talent-values b{font-size:clamp(14px,1.3vw,18px)}\n.office-employee-grid{display:flex;flex-direction:column;gap:5px}\n.office-employee{display:flex;align-items:center;gap:9px;padding:7px 6px;min-width:0}\n.office-employee img{display:none}\n.opponent-agent-symbol{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border:1px solid var(--agent-color);border-radius:8px;background:color-mix(in srgb,var(--agent-color) 25%,#102630);overflow:hidden}\n.opponent-agent-symbol svg{width:30px;height:30px;filter:drop-shadow(1px 2px 1px #0008)}\n.opponent-agent-name{display:flex;flex-direction:column;gap:2px;min-width:0}\n.opponent-agent-name strong{font-size:11px;line-height:1.2}\n.opponent-agent-name small{font-size:10px;color:#c2d2d6}\n.office-side{gap:12px}\n.office-subpanel{min-width:0}\n@media(max-width:900px){.office-layout{grid-template-columns:1fr}.office-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.office-side{display:grid;grid-template-columns:1fr 1fr}}\n@media(max-width:600px){.office-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.talent-art{height:clamp(125px,36vw,190px)}.office-side{grid-template-columns:1fr}}\n</style>\n</head>
+</style>\n<style id="office-visual-refresh">
+/* OFFICE: eight full-size positions, with opponent hires shown as a compact icon list. */
+.office-layout{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(230px,.78fr);gap:14px;align-items:start}
+.office-board{min-width:0}
+.office-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.talent-panel{min-width:0}
+.talent-art{height:clamp(125px,14vw,205px);overflow:hidden;background:#10232b}
+.talent-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.talent-name{font-size:clamp(10px,.9vw,13px);min-height:34px;padding:7px 4px 4px}
+.talent-count{font-size:11px;padding-bottom:7px}
+.talent-values div{padding:7px 3px;font-size:10px}
+.talent-values b{font-size:clamp(14px,1.3vw,18px)}
+.office-employee-grid{display:flex;flex-direction:column;gap:5px}
+.office-employee{display:flex;align-items:center;gap:9px;padding:7px 6px;min-width:0}
+.office-employee img{display:none}
+.opponent-agent-symbol{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border:1px solid var(--agent-color);border-radius:8px;background:color-mix(in srgb,var(--agent-color) 25%,#102630);overflow:hidden}
+.opponent-agent-symbol svg{width:30px;height:30px;filter:drop-shadow(1px 2px 1px #0008)}
+.opponent-agent-name{display:flex;flex-direction:column;gap:2px;min-width:0}
+.opponent-agent-name strong{font-size:11px;line-height:1.2}
+.opponent-agent-name small{font-size:10px;color:#c2d2d6}
+.office-side{gap:12px}
+.office-subpanel{min-width:0}
+@media(max-width:900px){.office-layout{grid-template-columns:1fr}.office-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.office-side{display:grid;grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.office-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.talent-art{height:clamp(125px,36vw,190px)}.office-side{grid-template-columns:1fr}}
+</style>\n</head>
 <body>
 <header><a href="./MiTiS%20Dashboard.html">← MiTiS</a><div><h1>THE NEXT BIG THING</h1><small>GEMENSAMT SPELRUM · MICROSOFT VS APPLE</small></div><span style="margin-left:auto" id="modeLabel">Standardläge</span></header>
 <main>
