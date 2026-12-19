@@ -332,6 +332,31 @@ header.game-header{flex-wrap:nowrap}
  .header-game-actions .btn{flex:1}
 }
 </style>
+
+<style>
+/* Let the turn/status panel use the available banner width naturally. */
+header.game-header .header-turn{
+  flex:1 1 520px;
+  min-width:0;
+  max-width:none;
+}
+header.game-header .header-turn-copy{
+  flex:1 1 auto;
+  min-width:0;
+}
+header.game-header .header-phase-text{
+  max-width:none;
+  line-height:1.4;
+  overflow-wrap:normal;
+}
+@media(max-width:700px){
+  header.game-header .header-turn{
+    flex:1 1 100%;
+    width:100%;
+  }
+}
+</style>
+
 </head>
 <body>
 <header class="game-header"><a href="./MiTiS%20Dashboard.html">← MiTiS</a><div class="game-brand"><h1>THE NEXT BIG THING</h1></div><div class="header-turn"><div class="room-switch"><button id="roomApple" class="active" aria-label="Apple player room" title="Apple" onclick="switchRoom(0)"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M21 11c-2-5 2-9 7-9-1 5-3 8-7 9z"/><path fill="currentColor" d="M20 13c-5-5-14-2-14 8 0 9 6 16 11 16 2 0 3-1 5-1s3 1 5 1c5 0 11-8 11-16 0-9-8-13-15-8l-2 2z"/></svg></button><button id="roomMicrosoft" aria-label="Microsoft player room" title="Microsoft" onclick="switchRoom(1)"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="15" height="15" fill="#f25022"/><rect x="22" y="3" width="15" height="15" fill="#7fba00"/><rect x="3" y="22" width="15" height="15" fill="#00a4ef"/><rect x="22" y="22" width="15" height="15" fill="#ffb900"/></svg></button></div><div class="header-turn-copy"><span>TURN</span><strong id="headerTurnLabel">APPLE</strong><div id="phaseText" class="header-phase-text">Start a new game.</div><div id="phaseControls" class="controls header-phase-controls"></div></div></div><button type="button" class="opponent-header-btn" id="opponentViewBtn" onclick="openOpponentView()" aria-label="View opponent office" title="Opponent view"><span id="opponentHeaderIcon"></span><small>OPPONENT</small></button></div><div class="header-game-actions"><button type="button" class="btn log-open-btn" id="logBtn" aria-label="Open game log">☷ <span>Game Log</span></button><button type="button" class="btn primary" id="setupBtn">New Game</button><button type="button" class="btn" id="rulesBtn">Rules</button></div></header>
