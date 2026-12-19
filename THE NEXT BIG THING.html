@@ -248,9 +248,10 @@ header{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:
 /* TECH EXPO: artwork-only selection */
 .tech-expo-slots .market-card{display:block;width:100%;min-height:0;padding:5px;border:2px solid #e0a7f5;border-radius:10px;background:transparent;cursor:pointer;line-height:0;transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease}
 .tech-expo-slots .market-card:hover{transform:translateY(-2px)}
-.tech-expo-slots .market-card .game-changer-art{display:block;width:100%;height:100%;aspect-ratio:3/4;object-fit:contain;object-position:center;margin:0;border-radius:5px}
-.tech-expo-slots .market-card{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.tech-expo-slots{align-items:stretch}
+.tech-expo-slots{align-items:stretch;grid-auto-rows:1fr}
+.tech-expo-slots .market-card{position:relative;display:block;width:100%;height:auto;aspect-ratio:3/4;min-height:0;padding:5px;border:2px solid #e0a7f5;border-radius:10px;background:#160f25;overflow:hidden;cursor:pointer;line-height:0;transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease}
+.tech-expo-slots .market-card .game-changer-art{position:absolute;inset:5px;width:calc(100% - 10px);height:calc(100% - 10px);display:block;aspect-ratio:auto;object-fit:cover;object-position:center;margin:0;border-radius:5px}
+@media(max-width:600px){.tech-expo-slots{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 .tech-expo-slots .market-card.selected{border-color:#fff;box-shadow:0 0 7px 2px #fff,0 0 22px 7px #fff9,0 0 38px #d9b8ff;transform:scale(1.015)}
 </style>\n</head>
