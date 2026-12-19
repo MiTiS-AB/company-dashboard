@@ -364,9 +364,16 @@ header.game-header .header-phase-text{
 }
 </style>
 
+
+<style>
+#fullscreenBtn{white-space:nowrap}
+:fullscreen{background:#101c24}
+:fullscreen body{min-height:100%;background:#101c24}
+</style>
+
 </head>
 <body>
-<header class="game-header"><a href="./MiTiS%20Dashboard.html">← MiTiS</a><div class="game-brand"><h1>THE NEXT BIG THING</h1></div><div class="header-turn"><div class="room-switch"><button id="roomApple" class="active" aria-label="Apple player room" title="Apple" onclick="switchRoom(0)"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M21 11c-2-5 2-9 7-9-1 5-3 8-7 9z"/><path fill="currentColor" d="M20 13c-5-5-14-2-14 8 0 9 6 16 11 16 2 0 3-1 5-1s3 1 5 1c5 0 11-8 11-16 0-9-8-13-15-8l-2 2z"/></svg></button><button id="roomMicrosoft" aria-label="Microsoft player room" title="Microsoft" onclick="switchRoom(1)"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="15" height="15" fill="#f25022"/><rect x="22" y="3" width="15" height="15" fill="#7fba00"/><rect x="3" y="22" width="15" height="15" fill="#00a4ef"/><rect x="22" y="22" width="15" height="15" fill="#ffb900"/></svg></button></div><div class="header-turn-copy"><span>TURN</span><strong id="headerTurnLabel">APPLE</strong><div id="phaseText" class="header-phase-text">Start a new game.</div><div id="phaseControls" class="controls header-phase-controls"></div></div></div><button type="button" class="opponent-header-btn" id="opponentViewBtn" onclick="openOpponentView()" aria-label="View opponent office" title="Opponent view"><span id="opponentHeaderIcon"></span><small>OPPONENT</small></button></div><div class="header-game-actions"><button type="button" class="btn log-open-btn" id="logBtn" aria-label="Open game log">☷ <span>Game Log</span></button><button type="button" class="btn primary" id="setupBtn">New Game</button><button type="button" class="btn" id="rulesBtn">Rules</button></div></header>
+<header class="game-header"><a href="./MiTiS%20Dashboard.html">← MiTiS</a><div class="game-brand"><h1>THE NEXT BIG THING</h1></div><div class="header-turn"><div class="room-switch"><button id="roomApple" class="active" aria-label="Apple player room" title="Apple" onclick="switchRoom(0)"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M21 11c-2-5 2-9 7-9-1 5-3 8-7 9z"/><path fill="currentColor" d="M20 13c-5-5-14-2-14 8 0 9 6 16 11 16 2 0 3-1 5-1s3 1 5 1c5 0 11-8 11-16 0-9-8-13-15-8l-2 2z"/></svg></button><button id="roomMicrosoft" aria-label="Microsoft player room" title="Microsoft" onclick="switchRoom(1)"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="15" height="15" fill="#f25022"/><rect x="22" y="3" width="15" height="15" fill="#7fba00"/><rect x="3" y="22" width="15" height="15" fill="#00a4ef"/><rect x="22" y="22" width="15" height="15" fill="#ffb900"/></svg></button></div><div class="header-turn-copy"><span>TURN</span><strong id="headerTurnLabel">APPLE</strong><div id="phaseText" class="header-phase-text">Start a new game.</div><div id="phaseControls" class="controls header-phase-controls"></div></div></div><button type="button" class="opponent-header-btn" id="opponentViewBtn" onclick="openOpponentView()" aria-label="View opponent office" title="Opponent view"><span id="opponentHeaderIcon"></span><small>OPPONENT</small></button></div><div class="header-game-actions"><button type="button" class="btn" id="fullscreenBtn" title="Play fullscreen">⛶ Fullscreen</button><button type="button" class="btn log-open-btn" id="logBtn" aria-label="Open game log">☷ <span>Game Log</span></button><button type="button" class="btn primary" id="setupBtn">New Game</button><button type="button" class="btn" id="rulesBtn">Rules</button></div></header>
 <main>
 <section class="panel board-wrap">
 <div class="statusline"><span id="turnLabel">Preparing game</span><span id="deckLabel">TALENT SCOUT: 38</span><span id="roundLabel">Round 1</span></div>
@@ -693,6 +700,23 @@ function showRules(){
 $("marketDeckButton").onclick=()=>showChangerList(false);$("marketDiscardButton").onclick=()=>showChangerList(true);$("logBtn").onclick=showLog;$("lockSwitch").onclick=()=>switchRoom(actionPlayer());$("setupBtn").onclick=requestNewGame;$("rulesBtn").onclick=showRules;$("modal").onclick=e=>{if(e.target===$("modal"))closeModal()};
 $("hands").addEventListener("click",e=>{const b=e.target.closest("[data-card]");if(!b||!state||state.phase!=="play"||roomView!==state.active)return;const i=Number(b.dataset.card);if(!Number.isInteger(i)||i<0||i>=state.players[roomView].hand.length)return;selected=selected.includes(i)?selected.filter(x=>x!==i):selected.length<2?[...selected,i]:[selected[1],i];render()});
 $("marketSupply").addEventListener("click",e=>{const b=e.target.closest("[data-market]");if(!b)return;const i=Number(b.dataset.market);if(selectedMarketIndex!==i){selectedMarketIndex=i;renderMarket();return;}const card=state.supply[i];if(!card)return;if(window.confirm("Vill du plocka upp "+card.name+"?")){selectedMarketIndex=-1;chooseMarket(i);}else{selectedMarketIndex=-1;renderMarket();}});
+
+
+/* Fullscreen play mode: Escape exits fullscreen and returns to the normal dashboard view. */
+const fullscreenBtn=$("fullscreenBtn");
+if(fullscreenBtn){
+ fullscreenBtn.addEventListener("click",async()=>{
+  try{
+   if(!document.fullscreenElement) await document.documentElement.requestFullscreen();
+  }catch(error){
+   console.warn("Fullscreen mode could not be started:",error);
+  }
+ });
+ document.addEventListener("fullscreenchange",()=>{
+  fullscreenBtn.textContent=document.fullscreenElement?"⤢ Minimize":"⛶ Fullscreen";
+  fullscreenBtn.title=document.fullscreenElement?"Exit fullscreen (Esc)":"Play fullscreen";
+ });
+}
 
 renderLobby();
 </script>
