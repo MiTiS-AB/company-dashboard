@@ -27,7 +27,7 @@ header{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:
 .statusline{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;color:var(--muted);font-size:12px}
 .controls{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid #83a9b555;background:#2c4b57;color:var(--text);border-radius:8px;padding:8px 11px;cursor:pointer}.btn:hover{background:#3a6371}.btn.primary{background:var(--gold);color:#25342e;border-color:var(--gold);font-weight:750}.btn:disabled{opacity:.35;cursor:not-allowed}
 .players{display:grid;grid-template-columns:1fr 1fr;gap:10px}.player{border:1px solid var(--line);border-radius:10px;padding:10px;background:#12263066}.player.active{border-color:var(--gold);box-shadow:0 0 0 1px #e7c98244}.player h3{margin:0 0 4px;font-size:13px}.player .score{font-size:12px;color:var(--muted)}.mini-cards{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.pill{font-size:10px;padding:3px 6px;border-radius:5px;background:#37525d;color:#eaf4f4}
-.hand{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.card{border:1px solid #b7c9bd;border-radius:9px;background:linear-gradient(145deg,#e9e5c9,#c4d9c5);color:#1b302d;padding:7px 6px;min-height:108px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between}.card.selected{outline:3px solid var(--gold);transform:translateY(-3px)}.card.draw-in{animation:cardDeal .42s cubic-bezier(.2,.8,.25,1) both}@keyframes cardDeal{0%{opacity:0;transform:translateY(-22px) scale(.88);filter:brightness(1.7)}65%{opacity:1;transform:translateY(3px) scale(1.03)}100%{opacity:1;transform:translateY(0) scale(1);filter:none}}.card b{font:700 12px Georgia,serif}.card small{font-size:10px}.levels{display:flex;gap:3px}.levels span{background:#e5e9d9;border:1px solid #7f9a88;border-radius:4px;padding:2px 4px;font-weight:800;font-size:10px}.levels .win{background:#f2d879}.levels .lose{background:#333;color:white}
+.hand{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.card{border:1px solid #b7c9bd;border-radius:9px;background:linear-gradient(145deg,#e9e5c9,#c4d9c5);color:#1b302d;padding:7px 6px;min-height:108px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between}.card.selected{outline:3px solid var(--gold);transform:translateY(-3px)}.card.draw-in{animation:cardDeal .42s cubic-bezier(.2,.8,.25,1) both}@keyframes cardDeal{0%{opacity:0;transform:translateY(-22px) scale(.88);filter:brightness(1.7)}65%{opacity:1;transform:translateY(3px) scale(1.03)}100%{opacity:1;transform:translateY(0) scale(1);filter:none}}.card b{font:700 12px Georgia,serif}.card small{font-size:10px}.levels{display:flex;gap:3px}.levels span{background:#e5e9d9;border:1px solid #7f9a88;border-radius:4px;padding:2px 4px;font-weight:800;font-size:10px}.levels .win{background:#f2d879}.levels .lose{background:#333;color:white}
 .log{max-height:190px;overflow:auto;font-size:11px;color:#c2d2d6;display:flex;flex-direction:column;gap:5px}.log div{border-bottom:1px solid #ffffff12;padding-bottom:4px}
 .blackmarket{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.market-card{padding:9px;border:1px solid #b8a2d0;border-radius:8px;background:linear-gradient(145deg,#4a3c68,#263849);font-size:11px;min-height:82px}.market-card strong{display:block;color:#f2d9a1;margin-bottom:4px}.market-card small{color:#d0c8e3}.market-card button{margin-top:5px}
 .Talent-table{width:100%;border-collapse:collapse;font-size:11px}.Talent-table td,.Talent-table th{padding:5px;border-bottom:1px solid #ffffff18;text-align:left}.Talent-table th{color:var(--muted)}
@@ -47,6 +47,25 @@ header{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:
 </style>
 
 <style>
+
+.office-layout{grid-template-columns:minmax(0,2fr) minmax(245px,.9fr)}
+.office-side{display:flex;flex-direction:column;gap:10px;min-width:0}
+.office-subpanel{border:1px solid #6d8b8b;border-radius:10px;padding:10px;background:linear-gradient(145deg,#172b30,#102027)}
+.office-subpanel h3{margin:0 0 8px;color:#e7c982;font-size:12px;letter-spacing:.06em}
+.office-employee-grid,.active-changers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.office-employee{display:flex;align-items:center;gap:6px;padding:5px;border:1px solid #ffffff20;border-radius:7px;background:#102630;font-size:10px}
+.office-employee img{width:44px;height:44px;object-fit:cover;border-radius:5px}
+.active-changer{padding:6px;border:1px solid #b8a2d0;border-radius:7px;background:linear-gradient(145deg,#4a3c68,#263849);font-size:10px;color:#f2d9a1}
+.pipeline-panel{border:1px solid #6d8b8b;border-radius:12px;padding:12px;background:linear-gradient(145deg,#172b30,#102027)}
+.pipeline-panel .hand{grid-template-columns:repeat(5,minmax(0,1fr))}
+.tech-expo-panel{border:2px solid #c45bd8;background:radial-gradient(ellipse at top,#59246e,#201b38 70%);box-shadow:inset 0 0 24px #e04cff22}
+.tech-expo-title{padding:8px;text-align:center;border:2px solid #e6a9ff;border-radius:9px;background:linear-gradient(90deg,#4c1766,#9b37a9,#4c1766);color:#fff0ff;font:900 19px Georgia,serif;letter-spacing:.12em}
+.next-gen-display{display:flex;align-items:center;gap:9px;margin:9px 0;padding:8px;border:1px solid #c17ce3;border-radius:9px;background:linear-gradient(135deg,#251047,#57217c)}
+.next-gen-cardback{width:64px;aspect-ratio:3/4;display:grid;place-items:center;border:3px solid #e5c4ff;border-radius:7px;background:repeating-linear-gradient(135deg,#4c1a70 0 8px,#762c9c 8px 16px);color:white;font-weight:1000;text-align:center;box-shadow:3px 3px 0 #120a1d}
+.tech-expo-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.tech-expo-slots .market-card{border:2px solid #e0a7f5;background:linear-gradient(155deg,#50216b,#211a3a);min-height:145px}
+.office-active-own{margin-top:10px}
+@media(max-width:900px){.office-layout{grid-template-columns:1fr}}
 .office-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(230px,.8fr);gap:12px;margin-top:14px}
 .office-board{border:1px solid #6d8b8b;border-radius:12px;padding:12px;background:linear-gradient(145deg,#172b30,#102027)}
 .office-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
@@ -201,16 +220,15 @@ header{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:
 <section class="panel board-wrap"><div class="room-access"><button id="roomApple" class="active" onclick="switchRoom(0)">APPLE · Spelarrum 1</button><button id="roomMicrosoft" onclick="switchRoom(1)">MICROSOFT · Spelarrum 2</button></div>
 <div class="statusline"><span id="turnLabel">Förbereder spel</span><span id="deckLabel">TALENT SCOUT: 38</span><span id="roundLabel">Runda 1</span></div>
 <div class="board" id="board" role="img" aria-label="THE NEXT BIG THING-spelplan med 14 positioner, fyra NEXT GEN-rutor, Apple Home och Microsoft Home"></div><p class="muted" style="text-align:center">NEXT GEN spaces · TECH EXPO · APPLE HOME · MICROSOFT HOME</p>
-<section class="office-layout" id="officeLayout"><div class="office-board"><div class="office-heading"><h2 id="officeTitle">APPLE · EGET KONTOR</h2><small>TALENTS & RECRUITMENT</small></div><div class="office-grid" id="ownOffice"></div><p class="office-footnote">Nuvarande värde visar utfallet med befintligt antal Talents. Nästa rekrytering visar värdet om ytterligare en Talent rekryteras.</p></div><aside class="opponent-list"><h3 id="opponentTitle">MOTSTÅNDARENS OFFICE</h3><div id="opponentEmployees"></div></aside></section>
+<section class="office-layout" id="officeLayout"><div class="office-board"><div class="office-heading"><h2 id="officeTitle">APPLE · OFFICE</h2><small>YOUR EIGHT TALENT POSITIONS</small></div><div class="office-grid" id="ownOffice"></div><div class="office-subpanel office-active-own"><h3>MY ACTIVE GAME CHANGERS</h3><div class="active-changers" id="ownActiveChangers"></div></div></div><aside class="office-side"><div class="office-subpanel"><h3 id="opponentTitle">OPPONENT · OFFICE</h3><div class="office-employee-grid" id="opponentEmployees"></div></div><div class="office-subpanel"><h3>OPPONENT’S ACTIVE GAME CHANGERS</h3><div class="active-changers" id="opponentActiveChangers"></div></div></aside></section>
 <div class="controls" style="margin-top:12px"><button class="btn primary" id="setupBtn">Bekräfta nytt spel · 0/2</button><button class="btn" id="rulesBtn">Regler</button></div><p class="muted" id="newGameStatus" aria-live="polite">Ett nytt spel startar när båda spelarna har bekräftat.</p>
 </section>
 <div class="right">
 <section class="panel"><h2>Turens steg</h2><div id="phaseText">Starta ett nytt spel.</div><div id="phaseControls" class="controls" style="margin-top:10px"></div></section>
-<section class="panel"><h2>PIPELINE · TALENTS</h2><div id="hands"></div></section>
-<section class="panel"><h2>TECH EXPO · GAME CHANGERS</h2><div class="statusline"><span id="marketDeckLabel">15 kort i leken</span><span id="marketDiscardLabel">0 använda</span></div><div id="marketSupply" class="blackmarket" style="margin-top:8px"></div><p class="muted">Landar en markör exakt på en NEXT GEN-ruta får spelaren välja ett av tre synliga GAME CHANGERS-kort på TECH EXPO. NEXT GEN-leken innehåller 17 GAME CHANGERS, inklusive CORPORATE COLLAPSE och TURNCOAT.</p><div id="ongoing"></div></section>
+<section class="panel pipeline-panel"><h2>PIPELINE · TALENTS <small class="muted">4 standard · upp till 5</small></h2><div id="hands"></div></section>
+<section class="panel tech-expo-panel"><div class="tech-expo-title">TECH EXPO</div><div class="next-gen-display"><div class="next-gen-cardback">NEXT<br>GEN</div><div><strong>NEXT GEN</strong><div class="muted">17 GAME CHANGERS</div><div class="statusline"><span id="marketDeckLabel">15 kort i leken</span><span id="marketDiscardLabel">0 använda</span></div></div></div><div id="marketSupply" class="tech-expo-slots"></div><div id="ongoing" hidden></div></section>
 <section class="panel"><h2>Spellogg</h2><div class="log" id="log"></div></section>
 </div>
-<section class="panel"><h2>TALENT LEVELS</h2><table class="Talent-table"><thead><tr><th>Talent</th><th>1 kort</th><th>2 kort</th><th>3+ kort</th></tr></thead><tbody id="TalentReference"></tbody></table></section>
 </main>
 <div class="outcome-screen" id="outcomeScreen" aria-live="assertive"><div class="disco-rays"></div><div class="pastel-orb one"></div><div class="pastel-orb two"></div><div class="pastel-orb three"></div><div class="outcome-card" id="outcomeCard"></div></div>
 <div class="turn-lock" id="turnLock" role="dialog" aria-modal="true" aria-live="polite"><div class="turn-lock-card"><div class="turn-lock-icon">🔒</div><h2 id="lockTitle">Spelet är pausat</h2><p id="lockMessage">Vänta på din tur.</p><button id="lockSwitch" type="button">Byt till rätt spelarrum</button></div></div>
@@ -306,25 +324,32 @@ function officeAvatar(Employee){
  return '<svg viewBox="0 0 100 100" role="img" aria-label="'+Employee.name+'"><path d="M12 95 Q15 65 34 61 L66 61 Q85 65 88 95Z" fill="#172a32" stroke="#f5edcf" stroke-width="3"/><path d="M31 40 Q26 12 50 10 Q76 12 69 43 L65 58 Q50 72 35 58Z" fill="#f1c9a4" stroke="#172a32" stroke-width="4"/><path d="M29 36 Q24 7 51 7 Q78 8 72 38 L64 28 Q48 35 31 27Z" fill="'+Employee.color+'" stroke="#172a32" stroke-width="4"/><circle cx="41" cy="43" r="3" fill="#172a32"/><circle cx="59" cy="43" r="3" fill="#172a32"/><path d="M43 54 Q50 59 57 54" fill="none" stroke="#8b4540" stroke-width="3" stroke-linecap="round"/><path d="M17 81 L29 73 L35 95 M83 81 L71 73 L65 95" fill="none" stroke="'+Employee.color+'" stroke-width="7" stroke-linecap="round"/><path d="M8 16 L18 9 L25 18 L16 27Z M79 12 L89 17 L83 27 L74 22Z" fill="#f5d76e" stroke="#172a32" stroke-width="2"/><text x="50" y="91" text-anchor="middle" font-size="9" font-weight="900" fill="#fff">'+initials+'</text></svg>';
 }
 function valueLabel(v){return v===null?"—":v==="WIN"?"VINST":v==="LOSE"?"FÖRLUST":v>0?"+"+v:String(v)}
+function agentOfficeImage(a){
+ const slug={"THE LEAK":"the-leak","IT SECURITY":"it-security","BRAINIAC":"brainiac","DADDY'S GIRL":"daddys-girl","CUT CORNERS":"cut-corners","THE SECRETARY":"the-secretary","THE LUCKY ONE":"the-lucky-one","THE MOLE":"the-mole"}[a.name];
+ return 'assets/the-next-big-thing/'+slug+'/'+slug+'-office.webp';
+}
 function renderOffice(){
  const own=state.players[roomView],opp=state.players[1-roomView];
- $("officeTitle").textContent=own.name.toUpperCase()+" · EGET KONTOR";
- $("opponentTitle").textContent=opp.name.toUpperCase()+" · PERSONAL";
+ $("officeTitle").textContent=own.name.toUpperCase()+" · OFFICE";
+ $("opponentTitle").textContent=opp.name.toUpperCase()+" · OFFICE";
  $("ownOffice").innerHTML=AGENTS.map(a=>{
   const count=own.Employees.filter(n=>n===a.name).length;
-  const current=count? a.values[Math.min(count,3)-1]:null;
+  const current=count?a.values[Math.min(count,3)-1]:null;
   const next=a.values[Math.min(count+1,3)-1];
-  return '<article class="talent-panel '+(!count?'empty':'')+'" style="--Employee:'+a.color+'"><div class="talent-art">'+officeAvatar(a)+'</div><div class="talent-name">'+a.name+'</div><div class="talent-count">'+count+' Talent'+(count===1?'':'s')+'</div><div class="talent-values"><div><small>NUVARANDE</small><b>'+(count?valueLabel(current):'—')+'</b><small>'+(count?count+' kort':'ingen')+'</small></div><div class="next"><small>NÄSTA REKRYTERING</small><b>'+valueLabel(next)+'</b><small>'+(count+1)+' kort totalt</small></div></div></article>';
+  return '<article class="talent-panel '+(!count?'empty':'')+'" style="--Employee:'+a.color+'"><div class="talent-art"><img src="'+agentOfficeImage(a)+'" alt="'+a.name+' OFFICE" style="width:100%;height:100%;object-fit:cover"></div><div class="talent-name">'+a.name+'</div><div class="talent-count">'+count+' Talent'+(count===1?'':'s')+'</div><div class="talent-values"><div><small>NOW</small><b>'+(count?valueLabel(current):'—')+'</b><small>'+(count?count+' cards':'none')+'</small></div><div class="next"><small>NEXT HIRE</small><b>'+valueLabel(next)+'</b><small>'+(count+1)+' total</small></div></div></article>';
  }).join("");
- $("opponentEmployees").innerHTML=AGENTS.map(a=>{const n=opp.Employees.filter(x=>x===a.name).length;return n?'<div class="opponent-row"><strong>'+a.name+'</strong><span>× '+n+' · '+valueLabel(a.values[Math.min(n,3)-1])+'</span></div>':''}).join("")||'<p class="muted">Motståndaren har ännu inga Talents.</p>';
+ $("opponentEmployees").innerHTML=AGENTS.map(a=>{const n=opp.Employees.filter(x=>x===a.name).length;return n?'<div class="office-employee"><img src="'+agentOfficeImage(a)+'" alt=""><span><strong>'+a.name+'</strong><br>× '+n+' · '+valueLabel(a.values[Math.min(n,3)-1])+'</span></div>':''}).join("")||'<p class="muted">No Talents hired yet.</p>';
+ const activeMarkup=p=>p.market.map(c=>'<div class="active-changer"><strong>'+c.name+'</strong><br><small>'+(c.kind==="instant"?"INSTANT":"ONGOING")+'</small></div>').join("")||'<p class="muted">No active GAME CHANGERS.</p>';
+ $("ownActiveChangers").innerHTML=activeMarkup(own);
+ $("opponentActiveChangers").innerHTML=activeMarkup(opp);
 }
-function renderHands(){const p=state.players[roomView];$("hands").innerHTML='<div style="margin-bottom:10px"><strong>'+p.name+' · Privat hand</strong><div class="muted">'+(roomView===state.active?'Aktiv spelare':'Visningsläge – inte aktiv tur')+'</div></div><div class="hand">'+p.hand.map((n,j)=>cardMarkup(n,j)).join('')+'</div><p class="muted">Växla mellan Apple och Microsoft utan att ändra turordningen.</p>';}function renderMarket(){
+function renderHands(){const p=state.players[roomView];$("hands").innerHTML='<div style="margin-bottom:10px"><strong>'+p.name+' · Privat hand</strong><div class="muted">'+(roomView===state.active?'Aktiv spelare':'Visningsläge – inte aktiv tur')+'</div></div><div class="hand">'+p.hand.map((n,j)=>cardMarkup(n,j)).join('')+'</div>';}function renderMarket(){
  $("marketDeckLabel").textContent=state.marketDeck.length+" av 17 GAME CHANGERS kvar";
  $("marketDiscardLabel").textContent=state.marketDiscard.length+" använda";
- $("marketSupply").innerHTML=advanced ? state.supply.map((card,i)=>(
+ $("marketSupply").innerHTML=advanced ? state.supply.slice(0,3).map((card,i)=>(
   '<div class="market-card"><strong>'+card.name+'</strong><small>'+
   (card.kind==="instant"?"⚡ Omedelbar":"∞ Pågående")+
-  '</small><p>'+card.text+'</p><button class="btn" data-market="'+i+'">Välj kort</button></div>'
+  '</small><p>'+card.text+'</p><button class="btn" data-market="'+i+'">Choose</button></div>'
  )).join("") || '<p class="muted">TECH EXPO fylls när en markör landar på NEXT GEN.</p>' :
  '<p class="muted">TECH EXPO används endast i avancerat läge.</p>';
  $("ongoing").innerHTML=state.players.map(player=>player.market.map(card=>(
@@ -337,7 +362,7 @@ function render(){if(!state)return;renderBoard();renderOffice();renderHands();re
 function fmt(v){return v===null?'—':v==="WIN"?'✓ Vinst':v==="LOSE"?'X Förlust':v>0?'+'+v:v}
 function renderOutcome(){const screen=$("outcomeScreen");if(!screen||!state)return;const finished=state.winnerIndex!==null&&state.winnerIndex!==undefined;const isWinner=finished&&roomView===state.winnerIndex;screen.className="outcome-screen"+(finished?" visible "+(isWinner?"win":"lose"):"");if(!finished){$("outcomeCard").innerHTML="";return}const count=newGameConfirmations.filter(Boolean).length;const otherName=state.players[1-roomView].name;const confirmation='<p class="muted">'+count+'/2 spelare har bekräftat ett nytt spel.</p><button type="button" onclick="requestNewGame()">Bekräfta nytt spel · '+count+'/2</button><button type="button" style="margin-left:8px" onclick="switchRoom(1-roomView)">Byt till '+otherName+' och bekräfta</button>';if(isWinner){$("outcomeCard").innerHTML='<div class="disco-ball" aria-hidden="true">🪩</div><h2>YOU WIN!</h2><p>'+state.players[roomView].name+' har vunnit THE NEXT BIG THING.</p>'+confirmation;}else{$("outcomeCard").innerHTML='<div class="cardhouse" aria-hidden="true"><div class="house-card a"></div><div class="house-card b"></div><div class="house-card c"></div><div class="house-card d"></div><div class="house-card e"></div></div><h2>GAME OVER</h2><p>'+state.players[roomView].name+' har förlorat. Korthuset rasar.</p>'+confirmation;}}
 function renderPhase(){const p=state.players[state.active];const box=$("phaseControls");box.innerHTML="";if(state.phase==="draw"){$("phaseText").innerHTML="<b>Drawing from Talent Scout…</b> Your PIPELINE is being refilled one card at a time.";return}if(state.winner){$("phaseText").innerHTML='<strong>'+state.winner+' vann spelet.</strong>';addButton(box,"Bekräfta nytt spel · "+newGameConfirmations.filter(Boolean).length+"/2",requestNewGame,true);return}
-if(state.phase==="play"){$("phaseText").innerHTML='<b>Steg 1 · Play.</b> Välj två anställdkort från din PIPELINE. Det ena visas öppet och det andra spelas dolt. You may use REJECTION up to four times per player.';addButton(box,"Spela valda kort",playCards,true,selected.length!==2||roomView!==state.active);addButton(box,"REJECTION",discardCard,false,p.discardCount>=4||!p.hand.length||!state.deck.length);$("phaseText").innerHTML+='<p class="muted">Valda kort: '+selected.length+'/2 · PIPELINE refills to 4 cards after both cards have been played.</p>'}
+if(state.phase==="play"){$("phaseText").innerHTML='<b>Steg 1 · Play.</b> Välj två Talents från din PIPELINE. Det ena visas öppet och det andra spelas dolt. You may use REJECTION up to four times per player.';addButton(box,"Spela valda kort",playCards,true,selected.length!==2||roomView!==state.active);addButton(box,"REJECTION",discardCard,false,p.discardCount>=4||!p.hand.length||!state.deck.length);$("phaseText").innerHTML+='<p class="muted">Valda kort: '+selected.length+'/2 · PIPELINE refills to 4 cards after both cards have been played.</p>'}
 else if(state.phase==="market"){$("phaseText").innerHTML="<b>Specialkort.</b> "+marketQueue[0].name+" väljer ett av de tre synliga korten. Kortet ersätts omedelbart innan effekten löses.";return}
 else if(state.phase==="recruit"){const chooser=1-state.active;const canChoose=roomView===chooser;$("phaseText").innerHTML='<b>Steg 2 · Recruit.</b> '+state.players[chooser].name+' ska välja vilket kort som rekryteras. Det valda kortet går till '+state.players[chooser].name+'; det andra går till '+p.name+'.'+(canChoose?'<p class="muted">Du är den som väljer. Välj ett av korten nedan.</p>':'<p class="muted">Väntar på motståndaren. Den aktiva spelaren får inte göra rekryteringsvalet.</p>');addButton(box,"Rekrytera öppet: "+pendingPair[0],()=>recruit(0),true,!canChoose);addButton(box,"Rekrytera dolt kort",()=>recruit(1),false,!canChoose)}
 else if(state.phase==="market"){$("phaseText").innerHTML='<b>TECH EXPO.</b> Välj ett av de tre synliga korten. Kortet ersätts omedelbart från leken innan dess effekt hanteras.'}
