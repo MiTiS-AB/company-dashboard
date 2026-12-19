@@ -902,9 +902,12 @@ window.addEventListener('pageshow',ownerTryRestoreSession);restoreNotesWidget();
  document.addEventListener("fullscreenchange",()=>{
   if(!document.fullscreenElement&&overlay.classList.contains("open"))closeGame();
  });
- document.querySelectorAll('a[href="./THE%20NEXT%20BIG%20THING.html"],a[href="./THE NEXT BIG THING.html"]').forEach(link=>{
-  link.addEventListener("click",openGame);
- });
+ /* Delegate the launcher click so it keeps working if the toolbar is rebuilt. */
+ document.addEventListener("click",event=>{
+  const link=event.target.closest('a.game-launcher, a[href*="THE%20NEXT%20BIG%20THING.html"], a[href*="THE NEXT BIG THING.html"]');
+  if(!link)return;
+  openGame(event);
+ },true);
  document.addEventListener("keydown",event=>{
   if(event.key==="Escape"&&overlay.classList.contains("open")){
    event.preventDefault();event.stopPropagation();closeGame();
