@@ -408,7 +408,7 @@ function renderOffice(){
  $("ownActiveChangers").innerHTML=activeMarkup(own);
  $("opponentActiveChangers").innerHTML=activeMarkup(opp);
 }
-function renderHands(){const p=state.players[roomView];$("hands").innerHTML='<div style="margin-bottom:10px"><strong>'+p.name+' · Private Hand</strong><div class="muted">'+(roomView===state.active?'Active Player':'Viewing Mode – Not Your Turn')+'</div></div><div class="hand">'+p.hand.map((n,j)=>cardMarkup(n,j)).join('')+'</div>';}function renderMarket(){
+function renderHands(){const p=state.players[roomView];$("hands").innerHTML='<div class="hand">'+p.hand.map((n,j)=>cardMarkup(n,j)).join('')+'</div>';}function renderMarket(){
  $("marketDeckLabel").textContent=state.marketDeck.length;
  $("marketDiscardLabel").textContent=state.marketDiscard.length;
  $("marketSupply").innerHTML=advanced ? state.supply.slice(0,3).map((card,i)=>(
