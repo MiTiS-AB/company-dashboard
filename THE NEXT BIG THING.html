@@ -299,7 +299,7 @@ main{width:100%;max-width:none;height:calc(100dvh - 76px);box-sizing:border-box;
 #hands .card{position:relative;width:min(100%,165px);min-height:0;aspect-ratio:3/4;margin:0 0 -35px;padding:5px;flex:none;z-index:1;overflow:hidden}
 #hands .card:last-child{margin-bottom:0}
 #hands .card.selected{z-index:5;transform:translateY(-5px);outline:2px solid #e7c982}
-.office-layout{grid-column:1 / span 2;grid-row:2;display:block!important;min-height:0;height:100%;overflow:hidden}
+.office-layout{grid-column:1 / span 2;grid-row:2;display:block!important;min-height:0;height:100%;overflow:hidden;margin-top:-5px}
 .office-board{height:100%;display:flex;flex-direction:column;min-height:0;position:relative}
 .office-heading{flex:none;margin:0 0 6px}
 .office-heading h2{font-size:12px}
@@ -308,7 +308,7 @@ main{width:100%;max-width:none;height:calc(100dvh - 76px);box-sizing:border-box;
 .talent-panel.office-art-only{min-height:0;height:100%;border-width:1px}
 .talent-panel.office-art-only .talent-art{height:100%!important;min-height:0;aspect-ratio:auto!important}
 .talent-panel.office-art-only .talent-art img{object-fit:contain!important}
-.office-active-own{flex:none;margin-top:6px;padding:5px 8px;background:transparent;border:0;border-top:1px solid #6d8b8b;border-radius:0}
+.office-active-own{flex:none;margin-top:4px;padding:4px 8px;background:transparent;border:0;border-top:1px solid #6d8b8b;border-radius:0}
 .office-active-own h3{font-size:10px;margin:0 0 3px}
 .office-active-own .active-changers{display:block}
 .office-active-own .active-changer-effects{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0;padding-left:17px;font-size:10px;line-height:1.3}
@@ -339,7 +339,7 @@ header.game-header{flex-wrap:nowrap}
 <section class="panel board-wrap">
 <div class="statusline"><span id="turnLabel">Preparing game</span><span id="deckLabel">TALENT SCOUT: 38</span><span id="roundLabel">Round 1</span></div>
 <div class="board" id="board" role="img" aria-label="THE NEXT BIG THING-spelplan med 14 positioner, fyra NEXT GEN-rutor, Apple Home och Microsoft Home"></div><p class="muted" style="text-align:center">NEXT GEN spaces · TECH EXPO · APPLE HOME · MICROSOFT HOME</p>
-<section class="office-layout" id="officeLayout"><div class="office-board"><div class="office-heading"><h2 id="officeTitle">APPLE · OFFICE</h2><small>YOUR EIGHT TALENT POSITIONS</small></div><div class="office-grid" id="ownOffice"></div><div class="office-subpanel office-active-own"><h3>MY ACTIVE GAME CHANGERS</h3><div class="active-changers" id="ownActiveChangers"></div></div></div></section>
+<section class="office-layout" id="officeLayout"><div class="office-board"><div class="office-grid" id="ownOffice"></div><div class="office-subpanel office-active-own"><div class="active-changers" id="ownActiveChangers"></div></div></div></section>
 <div class="controls new-game-controls" id="newGameControls" hidden></div><p class="muted" id="newGameStatus" aria-live="polite">Select each player room and confirm the new game.</p>
 </section>
 <div class="right">
