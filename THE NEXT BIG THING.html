@@ -375,7 +375,17 @@ header.game-header .header-phase-text{
 
 
 <style id="office-gallery-styles">
-.office-layout{display:block!important;min-width:0}.office-board{min-width:0;min-height:0}.office-gallery{display:grid;grid-template-columns:clamp(38px,5vw,68px) minmax(0,1fr) clamp(38px,5vw,68px);align-items:stretch;gap:clamp(6px,1vw,14px);width:100%;height:clamp(250px,48vh,640px);min-height:0}.office-gallery-frame{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;overflow:hidden;border:1px solid #6d8b8b;border-radius:8px;background:#0d1b20;box-shadow:inset 0 0 24px #0007}.office-gallery-frame img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}.office-gallery-arrow{align-self:stretch;border:1px solid #6d8b8b;border-radius:9px;background:linear-gradient(145deg,#263f49,#142630);color:#e7c982;font:700 clamp(27px,4vw,48px)/1 Georgia,serif;cursor:pointer;box-shadow:0 3px 0 #071216;transition:background .15s,transform .15s}.office-gallery-arrow:hover:not(:disabled){background:#355762;transform:scale(1.03)}.office-gallery-arrow:focus-visible{outline:2px solid #e7c982;outline-offset:2px}.office-gallery-arrow:disabled{opacity:.3;cursor:default}.office-heading small{font-variant-numeric:tabular-nums}@media(min-width:1100px){.office-gallery{flex:1;height:auto;min-height:0}.office-board{overflow:hidden}.office-active-own{max-height:24%;overflow:auto}}@media(max-width:1099px){.office-gallery{height:clamp(230px,44vh,560px)}}@media(max-width:520px){.office-board{padding:9px}.office-gallery{grid-template-columns:38px minmax(0,1fr) 38px;gap:5px;height:clamp(210px,39vh,390px)}.office-gallery-arrow{font-size:30px;border-radius:7px}.office-gallery-frame{border-radius:6px}}
+.office-layout{display:block!important;width:100%;height:100%;min-width:0;min-height:0;margin:0!important;padding:0!important}
+.office-board{position:relative;width:100%;height:100%;min-width:0;min-height:0;padding:0!important;overflow:hidden;border:0!important;border-radius:0!important;background:transparent!important}
+.office-gallery{position:relative;display:flex;align-items:flex-start;justify-content:center;width:100%;height:100%;min-height:0;overflow:hidden;background:transparent}
+.office-gallery img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:fill;object-position:center;user-select:none}
+.office-gallery img.office-page-compact{height:33.333%;object-fit:fill;object-position:top center}
+.office-gallery-arrow{position:absolute;z-index:3;top:50%;display:grid;place-items:center;width:38px;height:54px;padding:0;transform:translateY(-50%);border:1px solid #e7c98288;border-radius:9px;background:#10202777;color:#f2d58c;font:700 29px/1 Georgia,serif;cursor:pointer;backdrop-filter:blur(2px);box-shadow:0 2px 8px #0005;transition:background .15s,opacity .15s}
+.office-gallery-arrow:hover:not(:disabled){background:#102027bb}.office-gallery-arrow:focus-visible{outline:2px solid #e7c982;outline-offset:2px}.office-gallery-arrow:disabled{opacity:.34;cursor:default}
+#officePrev{left:12px}#officeNext{right:12px}
+@media(min-width:1100px){.office-gallery{flex:1}}
+@media(max-width:1099px){.office-layout{height:clamp(240px,46vh,520px)}}
+@media(max-width:520px){.office-layout{height:clamp(220px,42vh,420px)}.office-gallery-arrow{width:34px;height:48px;font-size:26px}#officePrev{left:8px}#officeNext{right:8px}}
 </style>
 </head>
 <body>
@@ -384,7 +394,7 @@ header.game-header .header-phase-text{
 <section class="panel board-wrap">
 <div class="statusline"><span id="turnLabel">Preparing game</span><span id="deckLabel">TALENT SCOUT: 38</span><span id="roundLabel">Round 1</span></div>
 <div class="board" id="board" role="img" aria-label="THE NEXT BIG THING-spelplan med 14 positioner, fyra NEXT GEN-rutor, Apple Home och Microsoft Home"></div><p class="muted" style="text-align:center">NEXT GEN spaces · TECH EXPO · APPLE HOME · MICROSOFT HOME</p>
-<section class="office-layout" id="officeLayout"><div class="office-board"><div class="office-heading"><h2 id="officeTitle">OFFICE</h2><small id="officePageStatus" aria-live="polite">1 / 3</small></div><div class="office-gallery" aria-label="Officebilder"><button type="button" class="office-gallery-arrow" id="officePrev" aria-label="Föregående officebild" title="Föregående">‹</button><div class="office-gallery-frame"><img id="officePageImage" src="assets/the-next-big-thing/office-pages/01-brainiac-cut-corners-secretary.svg" alt="Brainiac, Cut Corners och The Secretary" draggable="false"></div><button type="button" class="office-gallery-arrow" id="officeNext" aria-label="Nästa officebild" title="Nästa">›</button></div><div class="office-subpanel office-active-own"><div class="active-changers" id="ownActiveChangers"></div></div></div></section>
+<section class="office-layout" id="officeLayout"><div class="office-board"><div class="office-gallery" aria-label="Officebilder"><img id="officePageImage" src="assets/the-next-big-thing/office-pages/01-brainiac-cut-corners-secretary.svg" alt="Brainiac, Cut Corners och The Secretary" draggable="false"><button type="button" class="office-gallery-arrow" id="officePrev" aria-label="Föregående officebild" title="Föregående">‹</button><button type="button" class="office-gallery-arrow" id="officeNext" aria-label="Nästa officebild" title="Nästa">›</button></div></div></section>
 <div class="controls new-game-controls" id="newGameControls" hidden></div><p class="muted" id="newGameStatus" aria-live="polite">Select each player room and confirm the new game.</p>
 </section>
 <div class="right">
@@ -525,19 +535,11 @@ const OFFICE_PAGES=[
 let officePageIndex=0;
 function renderOfficeGallery(){
  const page=OFFICE_PAGES[officePageIndex];
- const image=$("officePageImage");if(image){image.src=page.src;image.alt=page.alt;}
- const status=$("officePageStatus");if(status)status.textContent=(officePageIndex+1)+" / "+OFFICE_PAGES.length;
+ const image=$("officePageImage");if(image){image.src=page.src;image.alt=page.alt;image.classList.toggle("office-page-compact",officePageIndex===2);}
  const prev=$("officePrev"),next=$("officeNext");if(prev)prev.disabled=officePageIndex===0;if(next)next.disabled=officePageIndex===OFFICE_PAGES.length-1;
 }
 function changeOfficePage(delta){officePageIndex=Math.max(0,Math.min(OFFICE_PAGES.length-1,officePageIndex+delta));renderOfficeGallery();}
-function renderOffice(){
- const own=state.players[roomView];
- const title=$("officeTitle");if(title)title.textContent=own.name.toUpperCase()+" · OFFICE";
- renderOfficeGallery();
- const activeMarkup=p=>p.market.length?'<ul class="active-changer-effects">'+p.market.map(c=>'<li>'+c.text+'</li>').join("")+'</ul>':'<p class="muted">No active GAME CHANGERS.</p>';
- $("ownActiveChangers").innerHTML=activeMarkup(own);
-}
-function opponentLogoMarkup(team){return team==="Apple"?'<svg viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M21 11c-2-5 2-9 7-9-1 5-3 8-7 9z"/><path fill="currentColor" d="M20 13c-5-5-14-2-14 8 0 9 6 16 11 16 2 0 3-1 5-1s3 1 5 1c5 0 11-8 11-16 0-9-8-13-15-8l-2 2z"/></svg>':'<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="15" height="15" fill="#f25022"/><rect x="22" y="3" width="15" height="15" fill="#7fba00"/><rect x="3" y="22" width="15" height="15" fill="#00a4ef"/><rect x="22" y="22" width="15" height="15" fill="#ffb900"/></svg>'}
+function renderOffice(){renderOfficeGallery();}function opponentLogoMarkup(team){return team==="Apple"?'<svg viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M21 11c-2-5 2-9 7-9-1 5-3 8-7 9z"/><path fill="currentColor" d="M20 13c-5-5-14-2-14 8 0 9 6 16 11 16 2 0 3-1 5-1s3 1 5 1c5 0 11-8 11-16 0-9-8-13-15-8l-2 2z"/></svg>':'<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="15" height="15" fill="#f25022"/><rect x="22" y="3" width="15" height="15" fill="#7fba00"/><rect x="3" y="22" width="15" height="15" fill="#00a4ef"/><rect x="22" y="22" width="15" height="15" fill="#ffb900"/></svg>'}
 function updateOpponentButton(){const el=$("opponentHeaderIcon");if(!el)return;const team=state?state.players[1-roomView].team:(roomView===0?"Microsoft":"Apple");el.innerHTML=opponentLogoMarkup(team)}
 function openOpponentView(){const content=$("opponentModalContent");if(!content)return;const opp=state?state.players[1-roomView]:null;const team=opp?opp.team:(roomView===0?"Microsoft":"Apple");const employees=opp?opp.Employees:[];const market=opp?opp.market:[];content.innerHTML='<section class="opponent-office"><h3>'+team.toUpperCase()+' · THE OFFICE</h3><div class="opponent-office-grid">'+AGENTS.map(a=>{const n=employees.filter(x=>x===a.name).length;return '<article class="opponent-talent-card '+(!n?'empty':'')+'"><img src="'+agentOfficeImage(a)+'" alt="'+a.name+' OFFICE"><strong>'+a.name+'</strong><small>'+(n?n+' Talents':'0 Talents')+'</small></article>'}).join('')+'</div><div class="opponent-effects"><h3>ACTIVE GAME CHANGERS</h3>'+(market.length?'<ul>'+market.map(c=>'<li>'+c.text+'</li>').join('')+'</ul>':'<p class="muted">No active GAME CHANGERS.</p>')+'</div></section>';$("opponentModal").hidden=false}
 function closeOpponentView(){$("opponentModal").hidden=true}
