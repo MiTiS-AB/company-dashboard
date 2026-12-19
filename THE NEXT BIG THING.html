@@ -529,7 +529,7 @@ function showRules(){
 $("lockSwitch").onclick=()=>switchRoom(actionPlayer());$("setupBtn").onclick=requestNewGame;$("rulesBtn").onclick=showRules;$("modal").onclick=e=>{if(e.target===$("modal"))closeModal()};
 $("hands").addEventListener("click",e=>{const b=e.target.closest("[data-card]");if(!b||state.phase!=="play"||roomView!==state.active)return;const i=Number(b.dataset.card);selected=selected.includes(i)?selected.filter(x=>x!==i):selected.length<2?[...selected,i]:[selected[1],i];render()});
 $("marketSupply").addEventListener("click",e=>{const b=e.target.closest("[data-market]");if(b)chooseMarket(Number(b.dataset.market))});
-$("TalentReference").innerHTML=AGENTS.map(a=>'<tr><td>'+a.name+'</td><td>'+fmt(a.values[0])+'</td><td>'+fmt(a.values[1])+'</td><td>'+fmt(a.values[2])+'</td></tr>').join('');
+
 startNewGame();
 </script>
 </body></html>
