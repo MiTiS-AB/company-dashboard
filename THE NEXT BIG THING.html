@@ -378,8 +378,9 @@ header.game-header .header-phase-text{
 .office-layout{display:block!important;width:100%;height:100%;min-width:0;min-height:0;margin:0!important;padding:0!important}
 .office-board{position:relative;width:100%;height:100%;min-width:0;min-height:0;padding:0!important;overflow:hidden;border:0!important;border-radius:0!important;background:transparent!important}
 .office-gallery{position:relative;display:flex;align-items:flex-start;justify-content:center;width:100%;height:100%;min-height:0;overflow:hidden;background:transparent}
-.office-gallery img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:fill;object-position:center;user-select:none}
-.office-gallery img.office-page-compact{height:33.333%;object-fit:fill;object-position:top center}
+.office-gallery::before{content:"";position:absolute;z-index:0;inset:-18px;background-image:var(--office-gallery-background);background-position:center;background-size:cover;filter:blur(18px) brightness(.48) saturate(.8);opacity:.8}
+.office-gallery img{position:absolute;z-index:1;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center;transform:scale(1.14);user-select:none}
+.office-gallery img.office-page-compact{height:33.333%;object-fit:cover;object-position:center;transform:none}
 .office-gallery-arrow{position:absolute;z-index:3;top:50%;display:grid;place-items:center;width:38px;height:54px;padding:0;transform:translateY(-50%);border:1px solid #e7c98288;border-radius:9px;background:#10202777;color:#f2d58c;font:700 29px/1 Georgia,serif;cursor:pointer;backdrop-filter:blur(2px);box-shadow:0 2px 8px #0005;transition:background .15s,opacity .15s}
 .office-gallery-arrow:hover:not(:disabled){background:#102027bb}.office-gallery-arrow:focus-visible{outline:2px solid #e7c982;outline-offset:2px}.office-gallery-arrow:disabled{opacity:.34;cursor:default}
 #officePrev{left:12px}#officeNext{right:12px}
@@ -535,7 +536,7 @@ const OFFICE_PAGES=[
 let officePageIndex=0;
 function renderOfficeGallery(){
  const page=OFFICE_PAGES[officePageIndex];
- const image=$("officePageImage");if(image){image.src=page.src;image.alt=page.alt;image.classList.toggle("office-page-compact",officePageIndex===2);}
+ const image=$("officePageImage");if(image){image.src=page.src;image.alt=page.alt;image.classList.toggle("office-page-compact",officePageIndex===2);const gallery=image.closest(".office-gallery");if(gallery)gallery.style.setProperty("--office-gallery-background","url("+JSON.stringify(page.src)+")");}
  const prev=$("officePrev"),next=$("officeNext");if(prev)prev.disabled=officePageIndex===0;if(next)next.disabled=officePageIndex===OFFICE_PAGES.length-1;
 }
 function changeOfficePage(delta){officePageIndex=Math.max(0,Math.min(OFFICE_PAGES.length-1,officePageIndex+delta));renderOfficeGallery();}
