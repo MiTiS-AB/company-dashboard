@@ -244,6 +244,12 @@ header{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:
 .active-changer-art{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center;border-radius:5px;margin-bottom:6px;background:#160f25}
 .tech-expo-slots .market-card p{flex:1}
 @media(max-width:600px){.tech-expo-slots{grid-template-columns:1fr}.game-changer-art{aspect-ratio:16/9}}
+
+/* TECH EXPO: artwork-only selection */
+.tech-expo-slots .market-card{display:block;width:100%;min-height:0;padding:5px;border:2px solid #e0a7f5;border-radius:10px;background:transparent;cursor:pointer;line-height:0;transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease}
+.tech-expo-slots .market-card:hover{transform:translateY(-2px)}
+.tech-expo-slots .market-card .game-changer-art{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;margin:0;border-radius:5px}
+.tech-expo-slots .market-card.selected{border-color:#fff;box-shadow:0 0 7px 2px #fff,0 0 22px 7px #fff9,0 0 38px #d9b8ff;transform:scale(1.015)}
 </style>\n</head>
 <body>
 <header><a href="./MiTiS%20Dashboard.html">← MiTiS</a><div><h1>THE NEXT BIG THING</h1><small>GEMENSAMT SPELRUM · MICROSOFT VS APPLE</small></div><span style="margin-left:auto" id="modeLabel">Standardläge</span></header>
@@ -297,7 +303,7 @@ const GAME_CHANGERS=[
 function gameChangerImage(card){const index=GAME_CHANGERS.indexOf(card)+1;const filename=String(index).padStart(2,"0")+"-"+card.name.replace(/[^A-Z0-9]+/g,"-")+".webp";return "assets/the-next-big-thing/game-changers/"+filename;}
 
 const $=id=>document.getElementById(id);
-let state=null,advanced=true,selected=[],pendingPair=null,marketQueue=[],roomView=0,animatedCardIndex=-1;
+let state=null,advanced=true,selected=[],pendingPair=null,marketQueue=[],roomView=0,animatedCardIndex=-1,selectedMarketIndex=-1;
 let newGameConfirmations=[false,false];
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const EmployeeBy=n=>AGENTS.find(a=>a.name===n);
@@ -380,9 +386,7 @@ function renderHands(){const p=state.players[roomView];$("hands").innerHTML='<di
  $("marketDeckLabel").textContent=state.marketDeck.length+" av 17 GAME CHANGERS kvar";
  $("marketDiscardLabel").textContent=state.marketDiscard.length+" använda";
  $("marketSupply").innerHTML=advanced ? state.supply.slice(0,3).map((card,i)=>(
-  '<div class="market-card"><img class="game-changer-art" src="'+gameChangerImage(card)+'" alt="'+card.name+'" loading="lazy"><strong>'+card.name+'</strong><small>'+
-  (card.kind==="instant"?"⚡ Omedelbar":"∞ Pågående")+
-  '</small><p>'+card.text+'</p><button class="btn" data-market="'+i+'">Choose</button></div>'
+  '<button type="button" class="market-card'+(selectedMarketIndex===i?' selected':'')+'" data-market="'+i+'" aria-label="Välj '+card.name+'"><img class="game-changer-art" src="'+gameChangerImage(card)+'" alt="'+card.name+'" loading="lazy"></button>'
  )).join("") || '<p class="muted">TECH EXPO fylls när en markör landar på NEXT GEN.</p>' :
  '<p class="muted">TECH EXPO används endast i avancerat läge.</p>';
  $("ongoing").innerHTML=state.players.map(player=>player.market.map(card=>(
@@ -537,7 +541,7 @@ function showRules(){
 }function closeModal(){$("modal").hidden=true}
 $("lockSwitch").onclick=()=>switchRoom(actionPlayer());$("setupBtn").onclick=requestNewGame;$("rulesBtn").onclick=showRules;$("modal").onclick=e=>{if(e.target===$("modal"))closeModal()};
 $("hands").addEventListener("click",e=>{const b=e.target.closest("[data-card]");if(!b||state.phase!=="play"||roomView!==state.active)return;const i=Number(b.dataset.card);selected=selected.includes(i)?selected.filter(x=>x!==i):selected.length<2?[...selected,i]:[selected[1],i];render()});
-$("marketSupply").addEventListener("click",e=>{const b=e.target.closest("[data-market]");if(b)chooseMarket(Number(b.dataset.market))});
+$("marketSupply").addEventListener("click",e=>{const b=e.target.closest("[data-market]");if(!b)return;const i=Number(b.dataset.market);if(selectedMarketIndex!==i){selectedMarketIndex=i;renderMarket();return;}const card=state.supply[i];if(!card)return;if(window.confirm("Vill du plocka upp "+card.name+"?")){selectedMarketIndex=-1;chooseMarket(i);}else{selectedMarketIndex=-1;renderMarket();}});
 
 startNewGame();
 </script>
