@@ -378,8 +378,8 @@ header.game-header .header-phase-text{
 .office-layout{display:block!important;width:100%;height:100%;min-width:0;min-height:0;margin:0!important;padding:0!important}
 .office-board{position:relative;display:grid!important;grid-template-columns:minmax(0,2.35fr) minmax(240px,1fr);gap:5px;width:100%;height:100%;min-width:0;min-height:0;padding:0!important;overflow:hidden;border:0!important;border-radius:0!important;background:transparent!important}
 .office-gallery{position:relative;display:flex;align-items:flex-start;justify-content:flex-start;width:100%;height:100%;min-width:0;min-height:0;overflow:hidden;background:transparent}
-.office-gallery img{position:absolute;z-index:1;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:left center;transform:none;user-select:none}
-.office-gallery img.office-page-compact{top:50%;bottom:auto;left:0;right:auto;width:100%;height:auto;object-fit:contain;object-position:left center;transform:translateY(-50%)}
+.office-gallery object{position:absolute;z-index:1;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:left center;transform:none;user-select:none;border:0}
+.office-gallery object.office-page-compact{top:50%;bottom:auto;left:0;right:auto;width:100%;height:auto;object-fit:contain;object-position:left center;transform:translateY(-50%)}
 .office-gallery-arrow{position:absolute;z-index:3;top:50%;display:grid;place-items:center;width:38px;height:54px;padding:0;transform:translateY(-50%);border:1px solid #e7c98288;border-radius:9px;background:#10202777;color:#f2d58c;font:700 29px/1 Georgia,serif;cursor:pointer;backdrop-filter:blur(2px);box-shadow:0 2px 8px #0005;transition:background .15s,opacity .15s}
 .office-gallery-arrow:hover:not(:disabled){background:#102027bb}.office-gallery-arrow:focus-visible{outline:2px solid #e7c982;outline-offset:2px}.office-gallery-arrow:disabled{opacity:.34;cursor:default}
 #officePrev{left:10px}#officeNext{right:10px}
@@ -402,7 +402,7 @@ header.game-header .header-phase-text{
 <section class="panel board-wrap">
 <div class="statusline"><span id="turnLabel">Preparing game</span><span id="deckLabel">TALENT SCOUT: 38</span><span id="roundLabel">Round 1</span></div>
 <div class="board" id="board" role="img" aria-label="THE NEXT BIG THING-spelplan med 14 positioner, fyra NEXT GEN-rutor, Apple Home och Microsoft Home"></div><p class="muted" style="text-align:center">NEXT GEN spaces · TECH EXPO · APPLE HOME · MICROSOFT HOME</p>
-<section class="office-layout" id="officeLayout"><div class="office-board"><div class="office-gallery" aria-label="Officebilder"><img id="officePageImage" src="assets/the-next-big-thing/office-pages/01-brainiac-cut-corners-secretary.svg?v=17" alt="Brainiac, Cut Corners och The Secretary" draggable="false"><button type="button" class="office-gallery-arrow" id="officePrev" aria-label="Föregående officebild" title="Föregående">‹</button><button type="button" class="office-gallery-arrow" id="officeNext" aria-label="Nästa officebild" title="Nästa">›</button></div><aside class="office-changers"><h3>GAME CHANGERS</h3><div id="ownActiveChangers" aria-live="polite"></div></aside></div></section>
+<section class="office-layout" id="officeLayout"><div class="office-board"><div class="office-gallery" aria-label="Officebilder"><object id="officePageImage" data="assets/the-next-big-thing/office-pages/01-brainiac-cut-corners-secretary.svg?v=18" type="image/svg+xml" aria-label="Brainiac, Cut Corners och The Secretary" title="Brainiac, Cut Corners och The Secretary"></object><button type="button" class="office-gallery-arrow" id="officePrev" aria-label="Föregående officebild" title="Föregående">‹</button><button type="button" class="office-gallery-arrow" id="officeNext" aria-label="Nästa officebild" title="Nästa">›</button></div><aside class="office-changers"><h3>GAME CHANGERS</h3><div id="ownActiveChangers" aria-live="polite"></div></aside></div></section>
 <div class="controls new-game-controls" id="newGameControls" hidden></div><p class="muted" id="newGameStatus" aria-live="polite">Select each player room and confirm the new game.</p>
 </section>
 <div class="right">
@@ -536,14 +536,40 @@ function agentOfficeImage(a){
  return 'assets/the-next-big-thing/'+slug+'/'+slug+'-office.webp';
 }
 const OFFICE_PAGES=[
- {src:"assets/the-next-big-thing/office-pages/01-brainiac-cut-corners-secretary.svg?v=17",alt:"Brainiac, Cut Corners och The Secretary"},
- {src:"assets/the-next-big-thing/office-pages/02-it-security-daddys-girl-leak.svg?v=17",alt:"IT Security, Daddy’s Girl och The Leak"},
- {src:"assets/the-next-big-thing/office-pages/03-the-mole-lucky-one.svg?v=17",alt:"The Mole och The Lucky One"}
+ {src:"assets/the-next-big-thing/office-pages/01-brainiac-cut-corners-secretary.svg?v=18",alt:"Brainiac, Cut Corners och The Secretary"},
+ {src:"assets/the-next-big-thing/office-pages/02-it-security-daddys-girl-leak.svg?v=18",alt:"IT Security, Daddy’s Girl och The Leak"},
+ {src:"assets/the-next-big-thing/office-pages/03-the-mole-lucky-one.svg?v=18",alt:"The Mole och The Lucky One"}
 ];
 let officePageIndex=0;
+const OFFICE_EFFECT_SLOTS=[
+ [
+  {id:"office-effect-0",agent:"BRAINIAC",threshold:1},{id:"office-effect-1",agent:"BRAINIAC",threshold:2},{id:"office-effect-2",agent:"BRAINIAC",threshold:3},
+  {id:"office-effect-3",agent:"CUT CORNERS",threshold:1},{id:"office-effect-4",agent:"CUT CORNERS",threshold:2},{id:"office-effect-5",agent:"CUT CORNERS",threshold:3},
+  {id:"office-effect-6",agent:"THE SECRETARY",threshold:1},{id:"office-effect-7",agent:"THE SECRETARY",threshold:2},{id:"office-effect-8",agent:"THE SECRETARY",threshold:3}
+ ],
+ [
+  {id:"office-effect-9",agent:"IT SECURITY",threshold:1},{id:"office-effect-10",agent:"IT SECURITY",threshold:2},{id:"office-effect-11",agent:"IT SECURITY",threshold:3},
+  {id:"office-effect-12",agent:"DADDY'S GIRL",threshold:1},{id:"office-effect-13",agent:"DADDY'S GIRL",threshold:2},{id:"office-effect-14",agent:"DADDY'S GIRL",threshold:3},
+  {id:"office-effect-15",agent:"THE LEAK",threshold:1},{id:"office-effect-16",agent:"THE LEAK",threshold:2},{id:"office-effect-17",agent:"THE LEAK",threshold:3}
+ ],
+ [
+  {id:"office-effect-18",agent:"THE MOLE",threshold:1},{id:"office-effect-19",agent:"THE LUCKY ONE",threshold:1}
+ ]
+];
+function refreshOfficeEffectStates(){
+ const doc=$("officePageImage")?.contentDocument;
+ if(!doc)return;
+ const player=state?.players?.[roomView];
+ for(const slot of OFFICE_EFFECT_SLOTS[officePageIndex]||[]){
+  const panel=doc.getElementById(slot.id);
+  if(!panel)continue;
+  const count=player?.Employees?.filter(name=>name===slot.agent).length||0;
+  panel.style.filter=count>=slot.threshold?"":"grayscale(1) brightness(.6)";
+ }
+}
 function renderOfficeGallery(){
  const page=OFFICE_PAGES[officePageIndex];
- const image=$("officePageImage");if(image){image.src=page.src;image.alt=page.alt;image.classList.toggle("office-page-compact",officePageIndex===2);}
+ const image=$("officePageImage");if(image){const src=new URL(page.src,location.href).href;image.title=page.alt;image.setAttribute("aria-label",page.alt);image.onload=refreshOfficeEffectStates;if(image.data!==src)image.data=src;image.classList.toggle("office-page-compact",officePageIndex===2);}refreshOfficeEffectStates();
  const prev=$("officePrev"),next=$("officeNext");if(prev)prev.disabled=false;if(next)next.disabled=false;
 }
 function changeOfficePage(delta){officePageIndex=(officePageIndex+delta+OFFICE_PAGES.length)%OFFICE_PAGES.length;renderOfficeGallery();}
